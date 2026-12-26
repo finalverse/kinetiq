@@ -3,35 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GNM Head Prediction | GNM Ecosystem</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3C/svg%3E"
-  />
+  <title>KINETIQ Perception — Finalverse</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <meta
     name="description"
-    content="GNM Head Prediction: 729-landmark regression (GLR), feed-forward 3D mesh reconstruction (GMR), multi-stage JAX fitting, and 68 OpenXR facial blendshapes for real-time avatars."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
+    content="KINETIQ Perception: 729-landmark regression (GLR), feed-forward 3D mesh reconstruction (GMR), multi-stage JAX fitting, and 68 OpenXR facial blendshapes for real-time avatars."
   />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="./prediction.css" />
+  <link rel="stylesheet" href="../research.css" />
 </head>
 <body id="top" data-asset-root="..">
   <!-- Floating Translucent Glassmorphic Pill Navigation -->
   <header class="floating-nav-wrap">
-    <nav class="floating-nav" aria-label="GNM Prediction sections">
+    <nav class="floating-nav" aria-label="KINETIQ Perception sections">
       <a class="nav-brand nav-back-arrow" href="../index.html#perception-stack">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5" />
           <path d="m11 18-6-6 6-6" />
         </svg>
-        <span>GNM Ecosystem</span>
+        <img width="24" height="24" src="../symbol.svg" alt=""><span>KINETIQ</span>
       </a>
       <span class="nav-divider" aria-hidden="true"></span>
       <div class="nav-items">
@@ -40,7 +31,7 @@
         <a class="nav-pill-link" href="#sec3" data-scrollspy="sec3">Fitting</a>
         <a class="nav-pill-link" href="#sec-pose" data-scrollspy="sec-pose">Pose Stability</a>
         <a class="nav-pill-link" href="#sec4" data-scrollspy="sec4">OpenXR</a>
-        <a class="nav-pill-link" href="#sec5" data-scrollspy="sec5">For Everyone</a>
+        <a class="nav-pill-link" href="#sec5" data-scrollspy="sec5">Examples</a>
         <a class="nav-pill-link" href="#sec6" data-scrollspy="sec6">Try It</a>
       </div>
     </nav>
@@ -50,14 +41,14 @@
     <!-- Hero Title, Actions, Full-Width Preview Teaser, & Overview -->
     <section class="head-hero" aria-labelledby="pred-title">
       <div class="head-hero-header">
-        <h1 class="head-hero-title" id="pred-title">GNM Head Prediction</h1>
+        <h1 class="head-hero-title" id="pred-title">KINETIQ Perception</h1>
         <p class="head-hero-subtitle">
           From images and video to 3D GNM Heads
         </p>
         <div class="head-hero-actions">
           <a
             class="btn btn-primary"
-            href="https://github.com/google/GNM"
+            href="https://github.com/finalverse/kinetiq"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -78,7 +69,7 @@
         </div>
       </div>
 
-      <figure class="hero-teaser" aria-label="GNM Head Prediction overview video">
+      <figure class="hero-teaser" aria-label="KINETIQ Perception overview video">
         <div class="hero-teaser-stage">
           <video
             id="hero-teaser-video"
@@ -91,36 +82,37 @@
             preload="none"
           ></video>
         </div>
+        <figcaption class="origin">Original GNM research demonstration · Google</figcaption>
       </figure>
 
-      <ul class="head-toc" aria-label="GNM Prediction sections overview">
+      <ul class="head-toc" aria-label="KINETIQ Perception sections overview">
         <li>
           <a class="head-toc-link" href="#sec1">Pipeline</a>
-          <span>A look at each stage of GNM Prediction, from detecting dense facial landmarks to fitting.</span>
+          <span>A look at each stage of KINETIQ Perception, from detecting dense facial landmarks to fitting.</span>
         </li>
         <li>
           <a class="head-toc-link" href="#sec2">Models</a>
-          <span>Take a look at our GNM Landmark Regressor (GLR) and our feed-forward GNM Mesh Regressor (GMR).</span>
+          <span>Take a look at the GNM Landmark Regressor (GLR) and our feed-forward GNM Mesh Regressor (GMR).</span>
         </li>
         <li>
           <a class="head-toc-link" href="#sec3">Fitting</a>
-          <span>Our JAX fitter refines the feed-forward GMR predictions with dense facial landmarks from GLR and enforces a shared GNM identity across a video, alongside other anatomical constraints, to provide consistent GNM parameters.</span>
+          <span>The JAX fitter refines the feed-forward GMR predictions with dense facial landmarks from GLR and enforces a shared GNM identity across a video, alongside other anatomical constraints, to provide consistent GNM parameters.</span>
         </li>
         <li>
           <a class="head-toc-link" href="#sec-pose">Pose Stability</a>
-          <span>GNM Prediction offers stable tracking across diverse viewpoints.</span>
+          <span>KINETIQ Perception offers stable tracking across diverse viewpoints.</span>
         </li>
         <li>
           <a class="head-toc-link" href="#sec4">OpenXR Avatars</a>
           <span>Convert GNM expressions to 68 OpenXR blendshapes to drive your favorite avatar.</span>
         </li>
         <li>
-          <a class="head-toc-link" href="#sec5">Is For Everyone</a>
-          <span>GNM Prediction is for everyone and works across diverse ethnicities, expressions, and ages.</span>
+          <a class="head-toc-link" href="#sec5">Is Examples</a>
+          <span>KINETIQ Perception examples across portraits, expressions and age groups.</span>
         </li>
         <li>
           <a class="head-toc-link" href="#sec6">Try It</a>
-          <span>Get started with GNM Prediction with our Python quickstart guide, interactive Colab, and example scripts.</span>
+          <span>Get started with KINETIQ Perception with our Python quickstart guide, interactive Colab, and example scripts.</span>
         </li>
       </ul>
     </section>
@@ -135,7 +127,7 @@
           <span class="sec-title-name">Pipeline</span>
         </h2>
         <p class="sec-lead">
-          GNM Head Prediction combines four modular components that work together to give you the highest quality GNM parameters from images and video.
+          KINETIQ Perception combines four modular components that work together to give you the highest quality GNM parameters from images and video.
         </p>
       </div>
 
@@ -153,7 +145,7 @@
         <article class="pred-stage-card">
           <span class="pred-stage-kicker">Stage 3 &middot; JAX Fitter</span>
           <h3>Fitter</h3>
-          <p>Our JAX-based optimization pipeline refines the feed-forward GNM estimates with a shared video identity, collision penalties, and temporal smoothness constraints.</p>
+          <p>The JAX-based optimization pipeline refines the feed-forward GNM estimates with a shared video identity, collision penalties, and temporal smoothness constraints.</p>
         </article>
         <article class="pred-stage-card">
           <span class="pred-stage-kicker">Stage 4 &middot; OpenXR</span>
@@ -281,7 +273,7 @@
           </div>
           <div class="pred-tier-body">
             <p class="pred-tier-desc">
-              Single-pass feed-forward GNM mesh regressor maps a single cropped RGB image directly to GNM Head identity, expression, and camera-space pose. We recommend using GMR outputs as an initialization to our fitter.
+              Single-pass feed-forward GNM mesh regressor maps a single cropped RGB image directly to GNM Head identity, expression, and camera-space pose. We recommend using GMR outputs as an initialization to the fitter.
             </p>
           </div>
         </article>
@@ -346,7 +338,7 @@
         </div>
 
         <div class="pred-explorer-footer" id="sec3-footer">
-          <span>Tip: Drag the slider to compare the output of feed-forward regression with our fitter.</span>
+          <span>Tip: Drag the slider to compare the output of feed-forward regression with the fitter.</span>
         </div>
       </div>
     </section>
@@ -361,7 +353,7 @@
           <span class="sec-title-name">Pose Stability</span>
         </h2>
         <p class="sec-lead">
-          GNM Prediction offers stable tracking across diverse viewpoints.
+          KINETIQ Perception offers stable tracking across diverse viewpoints.
         </p>
       </div>
 
@@ -419,7 +411,7 @@
           <span class="sec-title-name">OpenXR Avatars</span>
         </h2>
         <p class="sec-lead">
-          We provide a GNM &rarr; OpenXR mapper that converts the outputs of our fitter directly to 68 standard OpenXR facial blendshapes along with head pose and eye gaze.
+          We provide a GNM &rarr; OpenXR mapper that converts the outputs of the fitter directly to 68 standard OpenXR facial blendshapes along with head pose and eye gaze.
         </p>
       </div>
 
@@ -477,17 +469,17 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 6: GNM Prediction is for everyone
+         SECTION 6: Reconstruction examples
          ===================================================================== -->
     <section class="head-section" id="sec5" aria-labelledby="sec5-heading">
       <div class="sec-head">
         <h2 class="sec-title" id="sec5-heading">
           <span class="sec-title-num">06</span>
-          <span class="sec-title-name">GNM Prediction is for everyone</span>
+          <span class="sec-title-name">Reconstruction examples</span>
         </h2>
         <p class="sec-lead">
           Built to generalize across diverse ages, ethnicities, facial geometries, lighting conditions, and expressive performances,
-          GNM Prediction provides consistent 3D reconstruction for everyone and every scenario.
+          KINETIQ Perception can be evaluated across different inputs. These examples do not establish accuracy across populations.
         </p>
       </div>
 
@@ -510,7 +502,7 @@
         <div class="pred-ood-head">
           <div>
             <h3>Out-of-Domain Generalization</h3>
-            <p>GNM Prediction also reasonably generalizes to humanoid faces, including sculpted busts and digital characters.</p>
+            <p>KINETIQ Perception also reasonably generalizes to humanoid faces, including sculpted busts and digital characters.</p>
           </div>
           <div class="pred-ood-controls">
             <div class="pred-pill-group" role="tablist" aria-label="Filter portrait domain" id="sec5-ood-cat-tabs">
@@ -520,7 +512,7 @@
               <button type="button" role="tab" aria-selected="false" class="pred-pill" data-cat="cartoon3d">3D Characters</button>
             </div>
             <div class="pred-pill-group" role="tablist" aria-label="Select OOD visualization modality" id="sec5-ood-mod-tabs">
-              <button type="button" role="tab" aria-selected="true" class="pred-pill pred-pill--teal is-active" data-mod="fit">GNM Fit</button>
+              <button type="button" role="tab" aria-selected="true" class="pred-pill pred-pill--teal is-active" data-mod="fit">Head fit</button>
               <button type="button" role="tab" aria-selected="false" class="pred-pill pred-pill--teal" data-mod="landmarks">Dense Landmarks</button>
               <button type="button" role="tab" aria-selected="false" class="pred-pill pred-pill--teal" data-mod="input">Input Image</button>
             </div>
@@ -529,42 +521,42 @@
 
         <div class="pred-ood-grid" id="sec5-ood-grid">
           <article class="pred-ood-card" data-id="sculpture_bust_008" data-cat="sculpture" data-title="Bronze Bust" tabindex="0" role="button" aria-label="Toggle visualization for Bronze Bust">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_008_fit.jpg" alt="Bronze Bust (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_008_fit.jpg" alt="Bronze Bust (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="sculpture_bust_007" data-cat="sculpture" data-title="Terracotta Bust" tabindex="0" role="button" aria-label="Toggle visualization for Terracotta Bust">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_007_fit.jpg" alt="Terracotta Bust (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_007_fit.jpg" alt="Terracotta Bust (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="sculpture_bust_002" data-cat="sculpture" data-title="Neoclassical Bust" tabindex="0" role="button" aria-label="Toggle visualization for Neoclassical Bust">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_002_fit.jpg" alt="Neoclassical Bust (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_002_fit.jpg" alt="Neoclassical Bust (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="sculpture_bust_005" data-cat="sculpture" data-title="Baroque Bust" tabindex="0" role="button" aria-label="Toggle visualization for Baroque Bust">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_005_fit.jpg" alt="Baroque Bust (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/sculpture_bust_005_fit.jpg" alt="Baroque Bust (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
 
           <article class="pred-ood-card" data-id="cartoon_2d_003" data-cat="cartoon2d" data-title="Illustrated Smile" tabindex="0" role="button" aria-label="Toggle visualization for Illustrated Smile">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_003_fit.jpg" alt="Illustrated Smile (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_003_fit.jpg" alt="Illustrated Smile (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="cartoon_2d_004" data-cat="cartoon2d" data-title="Comic Half-Smirk" tabindex="0" role="button" aria-label="Toggle visualization for Comic Half-Smirk">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_004_fit.jpg" alt="Comic Half-Smirk (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_004_fit.jpg" alt="Comic Half-Smirk (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="cartoon_2d_006" data-cat="cartoon2d" data-title="Storybook Smile" tabindex="0" role="button" aria-label="Toggle visualization for Storybook Smile">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_006_fit.jpg" alt="Storybook Smile (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_006_fit.jpg" alt="Storybook Smile (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="cartoon_2d_009" data-cat="cartoon2d" data-title="Hand-Drawn Scowl" tabindex="0" role="button" aria-label="Toggle visualization for Hand-Drawn Scowl">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_009_fit.jpg" alt="Hand-Drawn Scowl (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_2d_009_fit.jpg" alt="Hand-Drawn Scowl (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
 
           <article class="pred-ood-card" data-id="cartoon_3d_002" data-cat="cartoon3d" data-title="3D Glasses Laugh" tabindex="0" role="button" aria-label="Toggle visualization for 3D Glasses Laugh">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_002_fit.jpg" alt="3D Glasses Laugh (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_002_fit.jpg" alt="3D Glasses Laugh (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="cartoon_3d_006" data-cat="cartoon3d" data-title="Caricature Frown" tabindex="0" role="button" aria-label="Toggle visualization for Caricature Frown">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_006_fit.jpg" alt="Caricature Frown (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_006_fit.jpg" alt="Caricature Frown (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="cartoon_3d_014" data-cat="cartoon3d" data-title="3D Fearful Look" tabindex="0" role="button" aria-label="Toggle visualization for 3D Fearful Look">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_014_fit.jpg" alt="3D Fearful Look (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_014_fit.jpg" alt="3D Fearful Look (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
           <article class="pred-ood-card" data-id="cartoon_3d_022" data-cat="cartoon3d" data-title="Claymation Smile" tabindex="0" role="button" aria-label="Toggle visualization for Claymation Smile">
-            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_022_fit.jpg" alt="Claymation Smile (GNM Fit)" loading="lazy"><span class="pred-ood-mode">GNM Fit</span></div>
+            <div class="pred-ood-img-wrap"><img src="./assets/ood/cartoon_3d_022_fit.jpg" alt="Claymation Smile (Head fit)" loading="lazy"><span class="pred-ood-mode">Head fit</span></div>
           </article>
         </div>
       </div>
@@ -577,10 +569,10 @@
       <div class="sec-head">
         <h2 class="sec-title" id="sec6-heading">
           <span class="sec-title-num">07</span>
-          <span class="sec-title-name">Try GNM Prediction now!</span>
+          <span class="sec-title-name">Run KINETIQ Perception</span>
         </h2>
         <p class="sec-lead">
-          Our repository includes examples to run dense facial landmark detection with GLR, feed-forward GMR, multi-stage JAX fitting, OpenXR conversion, and visualization helpers. GNM Prediction runs completely locally. Try this in your own Python 3.12+ environment, or run it on Google Colab.
+          Our repository includes examples to run dense facial landmark detection with GLR, feed-forward GMR, multi-stage JAX fitting, OpenXR conversion, and visualization helpers. KINETIQ Perception runs completely locally. Try this in your own Python 3.12+ environment, or run it on Google Colab.
         </p>
       </div>
 
@@ -608,10 +600,10 @@
             <h3>Quick Start</h3>
             <button type="button" class="citation-copy-btn" id="copy-quickstart-btn">Copy</button>
           </div>
-          <pre class="pred-code-pre"><code id="quickstart-code"># 1. Clone and install GNM Prediction (+ Mitsuba studio renderer)
+          <pre class="pred-code-pre"><code id="quickstart-code"># 1. Clone and install KINETIQ Perception (+ Mitsuba studio renderer)
 # Requires Python 3.12+ (and ffmpeg on PATH for video examples)
-git clone https://github.com/google/GNM.git
-cd GNM && pip install -e ".[predict,mitsuba]"
+git clone https://github.com/finalverse/kinetiq.git
+cd kinetiq && pip install -e ".[predict,mitsuba]"
 
 # 2. Run 729-landmark tracking, feed-forward GMR, or full 3D fit
 python gnm/prediction/examples/run_landmarks_on_image.py --output=landmarks.png
@@ -620,7 +612,7 @@ python gnm/prediction/examples/fit_gnm_to_video.py --output=fit.mp4</code></pre>
           <div class="pred-try-actions">
             <a
               class="btn btn-primary"
-              href="https://colab.research.google.com/github/google/GNM/blob/main/gnm/prediction/demos/gnm_prediction_demo.ipynb"
+              href="https://colab.research.google.com/github/finalverse/kinetiq/blob/main/gnm/prediction/demos/gnm_prediction_demo.ipynb"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -690,16 +682,16 @@ python gnm/prediction/examples/fit_gnm_to_video.py --output=fit.mp4</code></pre>
       <div class="report-coming-body">
         <div class="report-coming-head">
           <h2 class="report-coming-title" id="report-heading">Technical Report</h2>
-          <span class="report-coming-badge">Coming Soon</span>
+          <span class="report-coming-badge">Model cards</span>
         </div>
         <p class="report-coming-text">
-          A dedicated technical report detailing GNM Prediction (GLR, GMR, the multi-stage JAX fitter, and OpenXR expression mapping) is coming soon.
-          Full BibTeX citation details will be posted here and in the GitHub repository upon publication.
+          The upstream release does not include a separate GNM Prediction report.
+          See the GLR, GMR and OpenXR model cards for method details.
         </p>
       </div>
       <a
         class="btn btn-secondary"
-        href="https://github.com/google/GNM"
+        href="https://github.com/finalverse/kinetiq"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -712,11 +704,11 @@ python gnm/prediction/examples/fit_gnm_to_video.py --output=fit.mp4</code></pre>
     <div class="site-footer-inner">
       <div class="footer-brand">
         <span class="nav-brand-dot" aria-hidden="true"></span>
-        <span>GNM Head Prediction &middot; Part of the GNM Ecosystem</span>
+        <span>KINETIQ Perception &middot; Part of the Finalverse KINETIQ</span>
       </div>
       <div class="footer-links">
-        <a href="../index.html#perception-stack">&larr; GNM Ecosystem</a>
-        <a href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html#perception-stack">&larr; Finalverse KINETIQ</a>
+        <a href="https://github.com/finalverse/kinetiq" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span>Apache 2.0</span>
       </div>
     </div>

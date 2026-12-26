@@ -585,7 +585,7 @@
 
     const loadingEl = document.createElement('div');
     loadingEl.className = 'gb4-loading';
-    loadingEl.textContent = 'Initializing GNM Body WebGL viewer…';
+    loadingEl.textContent = 'Initializing KINETIQ Shape WebGL viewer…';
     canvasWrap.appendChild(loadingEl);
 
     // State

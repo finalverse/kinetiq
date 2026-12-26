@@ -67,6 +67,8 @@
    * <img> swaps, flashing blank between clips.
    */
   function loadImageBlob(url, priority = 'low') {
+    // In a local review, media elements can open files but fetch cannot.
+    if (location.protocol === 'file:') return Promise.resolve(url);
     const cached = imageBlobs.get(url);
     if (cached) return Promise.resolve(cached);
     const pending = imageInflight.get(url);
@@ -381,6 +383,9 @@
       acquire(url, { signal, onProgress } = {}) {
         if (signal && signal.aborted) {
           return Promise.reject(makeAbortError());
+        }
+        if (location.protocol === 'file:') {
+          return Promise.resolve(makeLease(url, { blobUrl: url, size: 0, refs: 0 }));
         }
         const existing = cache.get(url);
         if (existing) {
@@ -1973,7 +1978,7 @@
 
     const OOD_MOD_ORDER = ['fit', 'landmarks', 'input'];
     const OOD_MOD_LABELS = {
-      fit: 'GNM Fit',
+      fit: 'Head fit',
       landmarks: 'Dense Landmarks',
       input: 'Input Image',
     };

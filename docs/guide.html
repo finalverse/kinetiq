@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developer guide · Finalverse KINETIQ</title>
+<meta name="description" content="Install KINETIQ, export a mesh, reconstruct a portrait and use JSON recipes from a local agent.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="wrap"><a class="brand" href="index.html"><img alt="" width="36" height="36" src="symbol.svg">KINETIQ</a>
+<nav><a href="index.html#human-models">Models</a><a href="#examples">Tutorials</a><a href="#architecture">Architecture</a></nav></header>
+<main class="wrap guide">
+<p class="eyebrow"><i></i>FINALVERSE / PYTHON SDK</p>
+<h1>Build your first <em>mesh.</em></h1>
+<p>Open a terminal in the KINETIQ checkout. Use Python 3.12 or 3.13 with a new environment. Leave any previous google-gnm installation in its original environment.</p>
+<pre><code>python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+kinetiq capabilities</code></pre>
+<p>On Windows use <code>py -3.12 -m venv .venv</code> and <code>.venv\Scripts\Activate.ps1</code> in PowerShell.</p>
+<h2 id="examples">01 · Shape to Studio</h2>
+<p>Head is a parametric model. Each named coefficient changes part of its geometry. This recipe uses a few of those coefficients. Run it once per new output path.</p>
+<pre><code>kinetiq inspect head --names
+kinetiq run --output head.glb --preview head.html &lt; examples/head.json</code></pre>
+<p>In PowerShell pipe <code>Get-Content -Raw examples/head.json</code> to <code>kinetiq run --preview head.html</code>. Open the resulting HTML. Drag to rotate, use + and − to zoom, then switch to Topology to see the triangulation. Try the <a href="index.html#studio">identity slider</a> with two precomputed heads.</p>
+<h2>02 · Pose a body</h2>
+<p>The preview uses bone-aligned local rotations. Inspect the joint names before addressing one by index. This example rotates the root about its local Y axis.</p>
+<pre><code>import numpy as np
+import kinetiq as k
+
+body = k.load_shape(k.ShapeConfig("body"))
+pose = np.zeros((body.num_joints, 3))
+pose[0, 1] = 0.25
+mesh = k.generate(body, rotations=pose)
+k.preview(mesh, "body.html")</code></pre>
+<h2>03 · Reconstruct a portrait</h2>
+<p>Start with the synthetic image included with the repository. The first inference downloads large weights. Allow several GB for the cache.</p>
+<pre><code>python -m pip install ".[perception]"
+python examples/portrait.py</code></pre>
+<p>The example estimates 729 landmarks and saves a camera-space head as a browsable HTML file. The image stays local. Only process media you have permission to use.</p>
+<h2 id="architecture">Architecture</h2>
+<p>The SDK delegates geometry to <a href="head/index.html">Head</a> and <a href="body/index.html">Body</a>. <a href="prediction/index.html">Perception</a> estimates parameters for Head. Studio consumes mesh data directly. No Finalverse account or service is required.</p>
+<p>For an agent, read <code>kinetiq capabilities</code>. Choose coefficients from <code>kinetiq inspect head --names</code> and send a recipe to <code>kinetiq run</code> on standard input. The host chooses the cache and output files.</p>
+<h2 id="roadmap">Research directions</h2>
+<p>Longer-term work includes identity-conditioned generation, supervised agent workflows and real-time embodiment. These remain research proposals. The existing Body preview produces geometry and has no trained pose correctives.</p>
+<p><a href="https://github.com/finalverse/kinetiq">Source and community ↗</a> &nbsp; · &nbsp; <a href="index.html">Return to KINETIQ</a></p>
+</main></body></html>

@@ -837,7 +837,7 @@
     var panel = document.createElement('div');
     panel.className = 'gnm-sec3-panel';
     panel.setAttribute('role', 'region');
-    panel.setAttribute('aria-label', 'Interactive GNM Anatomical Breakdown');
+    panel.setAttribute('aria-label', 'KINETIQ Shape · Anatomical Breakdown');
 
     var canvasWrap = document.createElement('div');
     canvasWrap.className = 'gnm-sec3-canvas-wrap';
