@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import argparse
 import re
 import sys
 from urllib.parse import urlsplit, unquote
@@ -23,7 +24,7 @@ class Links(HTMLParser):
                 self.links.append(value)
 
 
-def check():
+def check(distribution=Path("dist")):
     errors = []
     n = 0
     root = Path.cwd().resolve()
@@ -66,13 +67,14 @@ def check():
         ElementTree.parse(mark)
         if not mark.with_suffix(".png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
             errors.append(f"Missing raster for {mark}")
-    wheels = list(Path("dist").glob("*.whl"))
+    wheels = list(distribution.glob("*.whl"))
     if not wheels or not Path("_site/index.html").exists():
         errors.append("Build the wheel and site first")
     for wheel in wheels:
         with ZipFile(wheel) as archive:
             names = set(archive.namelist())
-            for path in ("kinetiq/recipe.schema.json", "kinetiq/studio.js", "kinetiq/py.typed",
+            for path in ("kinetiq/recipe.schema.json", "kinetiq/human.schema.json", "kinetiq/asset.schema.json",
+                         "kinetiq/atelier.html", "kinetiq/checkpoints.json", "kinetiq/mcp_server.py", "kinetiq/studio.js", "kinetiq/py.typed",
                          "gnm/shape/gnm_numpy.py", "gnm/prediction/predictors/gmr.py"):
                 if path not in names:
                     errors.append(f"Missing {path}")
@@ -93,4 +95,6 @@ def check():
 
 
 if __name__ == "__main__":
-    sys.exit(check())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dist", type=Path, default=Path("dist"))
+    sys.exit(check(parser.parse_args().dist))

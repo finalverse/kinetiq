@@ -97,3 +97,38 @@ def test_private_roots(tmp_path):
         agent.Session(tmp_path / "out", cache=tmp_path)
     with pytest.raises(FileExistsError):
         agent.Session(tmp_path)
+
+
+def test_consumer_detects_corruption(session):
+    from kinetiq.assets import inspect_asset
+    asset = session.review(PROJECT)["export"]
+    path = session.directory / asset["file"]
+    receipt = path.with_suffix(".json")
+    doc = inspect_asset(receipt)
+    assert doc["provenance"]["source"] == "generated"
+    path.write_bytes(b"!" * asset["bytes"])
+    with pytest.raises(ValueError, match="digest"):
+        inspect_asset(receipt)
+    doc["asset"]["file"] = "../mesh.glb"
+    receipt.write_text(json.dumps(doc), "utf8")
+    with pytest.raises(ValueError, match="receipt"):
+        inspect_asset(receipt)
+
+
+def test_export_quota(session):
+    handle = session.call("generate", PROJECT)["mesh"]
+    for _ in range(16):
+        session.call("export", dict(mesh=handle, format="npz"))
+    with pytest.raises(agent.JobError, match="16"):
+        session.call("visualize", {"mesh": handle})
+
+
+def test_changed_cache_same_length(tmp_path, monkeypatch):
+    key = "test.npz"
+    monkeypatch.setitem(checkpoints.PINS, key, {"bytes": 4, "sha256": hashlib.sha256(b"good").hexdigest()})
+    path = tmp_path / key
+    path.write_bytes(b"good")
+    assert checkpoints.verified(tmp_path.resolve(), key) == path.resolve()
+    path.write_bytes(b"evil")
+    with pytest.raises(k.ModelError):
+        checkpoints.verified(tmp_path.resolve(), key)

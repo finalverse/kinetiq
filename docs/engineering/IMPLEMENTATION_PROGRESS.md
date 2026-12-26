@@ -62,3 +62,7 @@
   invalid-project recovery and reset in offline Chrome at 1390 and 390 px.
   Compared the initial display OBJ with the saved project evaluated by the SDK.
   Inspected both widths and softened blown highlights before rerunning.
+- Added a versioned asset receipt and consumer-side checks for digest, file
+  pairing, preview status and frame. Both synthetic portrait receipts passed.
+  Tested corruption with same-length bytes, output quotas and directory
+  boundaries. The offline suite reached 59 passes.

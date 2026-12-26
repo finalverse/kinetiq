@@ -57,12 +57,24 @@ def _run(args):
         else:
             mesh = execute(project, **options)
     else:
-        import cv2
+        try:
+            import cv2
+        except ImportError as exc:
+            raise ModelError("Install the image extra to reconstruct portraits.") from exc
+        import numpy as np
 
-        bgr = cv2.imread(str(args.image), cv2.IMREAD_COLOR)
-        if bgr is None:
-            raise ValueError("Could not read portrait")
-        mesh = Perception(PerceptionConfig(**options)).reconstruct(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+        if not args.image.is_file() or not 0 < args.image.stat().st_size <= 16 * 1024**2:
+            raise ValueError("Use a nonempty local portrait up to 16 MiB")
+        try:
+            # Read with pathlib so non-ASCII Windows paths survive the native boundary.
+            data = np.frombuffer(args.image.read_bytes(), np.uint8)
+            bgr = cv2.imdecode(data, cv2.IMREAD_COLOR)
+            if bgr is None or bgr.shape[0] * bgr.shape[1] > 12_000_000:
+                raise ValueError("Choose a readable portrait up to 12 megapixels")
+            rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        except cv2.error as exc:
+            raise ValueError("Could not decode portrait") from exc
+        mesh = Perception(PerceptionConfig(**options)).reconstruct(rgb)
     if args.output:
         mesh.save(args.output)
     if args.preview:
