@@ -22,3 +22,8 @@
   Chrome. Fixed local file loading for Body textures and Perception posters.
 - Built the distribution and verified SDK tests from a separate directory.
   Checked the website, attribution, migration and release documentation.
+- A repeat mobile run exposed an intermittent external script failure. Staged
+  Three.js r134 and OrbitControls only after matching the npm digest and both
+  original script integrity hashes. Included the original MIT license. Rechecked
+  the product and research pages offline, including Perception video readiness.
+  A corrupted media archive was rejected before extraction.

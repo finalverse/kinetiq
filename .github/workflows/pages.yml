@@ -50,6 +50,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release download website-assets --repo google/GNM --pattern gnm-website-media.tar.gz
+          npm pack --ignore-scripts three@0.134.0
           python tools/site.py gnm-website-media.tar.gz
 
       - name: Configure Pages

@@ -10,6 +10,7 @@ async function check() {
   try {
     for (const width of [1440,390]) {
       const page = await browser.newPage({viewport:{width,height:900}});
+      await page.context().setOffline(true);
       page.on('pageerror', e => errors.push(e.message));
       page.on('requestfailed', r => {
         if (!r.failure().errorText.includes('ABORTED')) errors.push(r.url().slice(0,160));

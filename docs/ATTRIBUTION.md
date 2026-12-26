@@ -28,7 +28,8 @@ for the intended distribution and data use before publishing.
   [media release](https://github.com/google/GNM/releases/tag/website-assets)
   and [avatar release](https://github.com/google/GNM/releases/tag/openxr-avatars-v1)
   remain external. The local site stages the reviewed media archive without
-  committing it. Advanced widgets retain the upstream Three.js CDN dependency.
+  committing it. Staging includes Three.js r134 and OrbitControls alongside their original
+  MIT notice under vendor/three. Both scripts match the upstream integrity hashes.
   Review those assets, model terms and third-party dependencies before public
   redistribution. No new proprietary dataset has been added.
 - Name, domain, registry availability and trademark clearance remain open.

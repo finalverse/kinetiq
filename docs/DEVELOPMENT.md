@@ -69,14 +69,15 @@ SHA-256 digest before extraction and refuses to merge into an existing target.
 ```sh
 gh release download website-assets --repo google/GNM \
   --pattern gnm-website-media.tar.gz --dir /tmp
-python tools/site.py /tmp/gnm-website-media.tar.gz
+npm pack --ignore-scripts --pack-destination /tmp three@0.134.0
+python tools/site.py /tmp/gnm-website-media.tar.gz --three /tmp/three-0.134.0.tgz
 python tools/check_release.py
 python -m http.server 8090 --bind 127.0.0.1 --directory _site
 ```
 
 Visit [the local preview](http://127.0.0.1:8090/). Double-clicking the staged
-index also works. The research WebGL tools request Three.js and OrbitControls
-from jsDelivr. The Studio homepage and SDK exports need no CDN. The staging
+index also works. The site build checks the npm archive and original script hashes, then
+stages Three.js, OrbitControls and their license for offline review. The staging
 script keeps the Body texture usable under file URLs. Perception uses direct
 file URLs locally and retains reference-counted streaming over HTTP.
 

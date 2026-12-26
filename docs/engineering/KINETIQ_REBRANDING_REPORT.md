@@ -68,7 +68,8 @@ included dtype conversion, deprecations and edge-case numerical inputs.
    A previously completed model was reused from cache. The HTTP and Kaggle
    loaders independently loaded Head, Body, GLR Edge and GMR Large.
 4. A local browser run exposed blocked file fetches. The local media paths
-   were corrected. A camera-space portrait initially appeared inverted.
+   were corrected. Intermittent CDN failures on a later run prompted local
+   staging of the exact Three.js scripts and license. A camera-space portrait initially appeared inverted.
    Corrected display orientation was visually checked and covered by a test.
 
 ### Additional checks
@@ -113,5 +114,5 @@ The ignored _site directory holds the staged site with the original licensed
 media separate from version control. Locally generated camera.html, blend.html
 and body.html are standalone Studio examples. The dist directory holds the
 wheel, source distribution and a verification directory with logs and neutral
-mesh comparisons. The release check examined 304 local targets, all 12 brand
+mesh comparisons. The release check examined 308 local targets, all 12 brand
 pairs and the wheel. These local outputs are outside the commits.
