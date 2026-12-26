@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 
+from kinetiq import profile
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
@@ -30,6 +31,11 @@ async def run(folder):
         print(await step("validate", ref))
         print(await step("visualize", ref))
         print(await step("export", dict(ref, format="glb")))
+        if "perform" in names:
+            result = await step("perform", dict(profile=profile(), phase=.5))
+            assert result["state"]["validation"]["status"] == "pass"
+            assert (await step("validate", {"mesh": result["mesh"]}))["tiny_triangles"] == 0
+            print(result["state"]["validation"])
 
 
 if __name__ == "__main__":
