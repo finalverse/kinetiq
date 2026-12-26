@@ -1,0 +1,146 @@
+[
+  {
+    "file": "video/set_01/clip_01.mp4",
+    "subject": "set_01",
+    "sha256": "d956a3e23cd7ead4bb032182ff119a0dbf415ed803c93e6246f96b3c85bcc9e3",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "video/set_02/clip_01.mp4",
+    "subject": "set_02",
+    "sha256": "69db0a093568a01890af4e23d10c3853a9cd1d22f852ec1437dd6a094f2a48b7",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "video/set_03/clip_01.mp4",
+    "subject": "set_03",
+    "sha256": "de9e5a2e562ea67d542d807e345967a6355f0b3bb501c1a22353d946722c59c5",
+    "split": "evaluation",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "video/set_04/clip_01.mp4",
+    "subject": "set_04",
+    "sha256": "048f054b804fb68205739d21621ea324876a7bc59ee4731bbce05717edaf3940",
+    "split": "evaluation",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_01/image_01.jpg",
+    "subject": "set_01",
+    "sha256": "8f0b20aa4375b3ebc80ac21c9cd50f116be9ea6af012cdb3159d2c9d11db8f95",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_01/image_02.jpg",
+    "subject": "set_01",
+    "sha256": "774920a691beac7fbeb4ff953db34d774fa1d360e9e4c3f5aa48be963c4e3d77",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_01/image_03.jpg",
+    "subject": "set_01",
+    "sha256": "e7a1f7305fce52109ad51d9e8038762cbf63290eb3d0efc42890a810d04ca7db",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_01/image_04.jpg",
+    "subject": "set_01",
+    "sha256": "90e82dce7f5a4d1126f5364ecbc13b8986f69ca2ff128d72eb5b986774840914",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_02/image_01.jpg",
+    "subject": "set_02",
+    "sha256": "14cd99863635c183aa521680cf30c62b985058ff591eff9c13fc56278ee1ad5c",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_02/image_02.jpg",
+    "subject": "set_02",
+    "sha256": "7b7de5b1c35e009805a15358974ee2d0c883007f965141b56f2f2d7a4307db43",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_02/image_03.jpg",
+    "subject": "set_02",
+    "sha256": "f0d035911597107dab4f26a92f6a4bde641e9ecb6611a51c213efede67ca1552",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  },
+  {
+    "file": "same_person_images/set_02/image_04.jpg",
+    "subject": "set_02",
+    "sha256": "ed25e40beed0d4585f38e6918d9866bff7ccd14c9d31f3397993ef99f7069df0",
+    "split": "development",
+    "source": "Google LLC (GNM Team) / Veo",
+    "license": "Apache-2.0",
+    "synthetic": true,
+    "grants": [
+      "local-evaluation"
+    ]
+  }
+]
