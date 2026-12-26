@@ -27,3 +27,8 @@
   original script integrity hashes. Included the original MIT license. Rechecked
   the product and research pages offline, including Perception video readiness.
   A corrupted media archive was rejected before extraction.
+
+## Phase 02 · Intelligence
+
+- Started at 44650ab. Recorded the [independent audit](KINETIQ_PHASE_02_AUDIT.md)
+  after SDK, asset, offline browser, NumPy and renderer regression checks.
