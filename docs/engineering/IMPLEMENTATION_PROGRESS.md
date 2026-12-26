@@ -11,3 +11,14 @@
   metadata. Retained scientific filenames where they are APIs. Drew a vector
   identity and rendered 12 PNG counterparts. Verified the upstream media
   archive digest and both HTTP and Kaggle loads for GLR Edge and GMR Large.
+- Isolated native runtime tests after the original combined process crashed.
+  Verified the installed research classes through all four backend loaders.
+- Added the SDK, CLI schema, offline inspector, recipes, export and synthetic
+  portrait examples. Corrected camera Y and Z for display without changing
+  saved scientific arrays. Added a regression for both frames.
+- Resolved the Mac offscreen resize and shader lookup. Tested with a local
+  OpenGL overlay. Kept both the original parity tolerance and Mitsuba code.
+- Staged the hash-checked media. Exercised the homepage and older demos in
+  Chrome. Fixed local file loading for Body textures and Perception posters.
+- Built the distribution and verified SDK tests from a separate directory.
+  Checked the website, attribution, migration and release documentation.
