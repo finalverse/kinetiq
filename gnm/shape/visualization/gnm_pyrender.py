@@ -20,6 +20,7 @@ arguments; call `render_gnm.render_gnm` or `GNMMeshRenderer` rather than
 """
 
 from collections.abc import Callable, Mapping
+import ctypes
 import dataclasses
 import functools
 import os
@@ -37,10 +38,26 @@ import numpy as np
 import numpy.typing as npt
 
 # Finalverse modification. Let PyRender use the native context on macOS.
-if sys.platform != 'darwin' and 'PYOPENGL_PLATFORM' not in os.environ:
+if sys.platform.startswith('linux') and 'PYOPENGL_PLATFORM' not in os.environ:
   os.environ['PYOPENGL_PLATFORM'] = 'osmesa'
 import pyrender  # pylint: disable=wrong-import-position,ungrouped-imports
 
+def _register_byref_handler() -> None:
+  """PyOpenGL 3.1.0 expects builtins.CArgObject, now _ctypes.CArgObject."""
+  import OpenGL  # pylint: disable=import-outside-toplevel
+  if OpenGL.__version__ != '3.1.0':
+    return
+  from OpenGL.arrays import arraydatatype  # pylint: disable=import-outside-toplevel
+  from OpenGL.arrays import ctypesparameters  # pylint: disable=import-outside-toplevel
+
+  pointer = ctypes.byref(ctypes.c_uint())
+  try:
+    arraydatatype.ArrayDatatype.getHandler(pointer)
+  except TypeError:
+    ctypesparameters.CtypesParameterHandler().register([type(pointer)])
+
+
+_register_byref_handler()
 enpt = gnm_typing.enpt
 
 # Light direction for shading, in camera-space.

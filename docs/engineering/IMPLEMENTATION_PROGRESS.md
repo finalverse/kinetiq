@@ -32,3 +32,10 @@
 
 - Started at 44650ab. Recorded the [independent audit](KINETIQ_PHASE_02_AUDIT.md)
   after SDK, asset, offline browser, NumPy and renderer regression checks.
+- Reproduced glGenTextures failure without the overlay. Scoped registration to
+  the missing byref type in PyOpenGL 3.1.0. Passed six parity, 174 other raster
+  and 75 Mitsuba tests after making FFmpeg available. No tolerance changes.
+- Compared nonzero v4 batches and derivative probes in four CPU processes.
+  Maximum coordinate difference 4.77e-7 m. Windows binary-only resolution for
+  all + dev succeeded for CPython 3.12 and 3.13. Moved SDK checks into the
+  required matrix and added real-model probes to the Linux 3.12 Shape job.
