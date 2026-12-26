@@ -19,7 +19,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finalverse-kinetiq"
-version = "0.2.0.dev0"
+version = "0.3.0.dev0"
 description = "Finalverse KINETIQ | Parametric human geometry, image-based head reconstruction and interactive 3D inspection"
 readme = "README.md"
 requires-python = ">=3.12"

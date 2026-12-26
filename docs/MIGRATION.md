@@ -2,7 +2,7 @@
 
 | Existing workflow | KINETIQ development build |
 | --- | --- |
-| google-gnm 3.0.0 wheel | Install finalverse-kinetiq 0.2.0.dev0 from the checkout |
+| google-gnm 3.0.0 wheel | Install finalverse-kinetiq 0.3.0.dev0 from the checkout |
 | `from gnm.shape import gnm_numpy` | Unchanged, or use `kinetiq.load_shape()` |
 | `gnm.prediction` | Unchanged, or use Perception for one portrait |
 | predict, predict-all, shape-all, all, dev extras | Retained. perception aliases predict. render is optional |
