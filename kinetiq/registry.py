@@ -3,6 +3,7 @@
 from copy import deepcopy
 from .human import SCHEMA
 from .shape import VARIANTS
+from .state import PROFILE, STATE, UNIT
 
 
 def record(**fields):
@@ -30,6 +31,10 @@ def registry():
          record(identity=names, expression=names, joints=names), ["Shape"]),
         ("generate", "Compose one v4 project. Body is a preview.", deepcopy(SCHEMA),
          record(mesh=mesh, **summary), ["Shape"]),
+        ("perform", "Fit a synthetic Head to Body and sample a greeting. Preview geometry only.",
+         record(profile=deepcopy(PROFILE), phase=UNIT),
+         record(mesh=mesh, state=deepcopy(STATE), **summary),
+         ["Shape Head", "Shape Body", "Shape OpenXR Head"]),
         ("analyze", "Detect landmarks in the operator-granted portrait.", record(),
          record(width=number, height=number, landmarks=number), ["GLR Edge"]),
         ("reconstruct", "Regress a camera-space Head from the granted portrait.", record(),
@@ -46,6 +51,7 @@ def registry():
              "inputSchema": inputs, "outputSchema": outputs,
              "dependencies": ["finalverse-kinetiq"] + (["image"] if "GLR Edge" in models else []),
              "models": models, "hardware": "CPU" if name != "visualize" else "CPU, WebGL2 to view",
+             "validation": "schema and session limits", "provenance": "session job and input digest",
              "constraints": {"local_only": True, "consent": "GLR Edge" in models,
                              "max_input_bytes": 16384, "max_meshes": 8, "max_files": 16},
              "errors": ["invalid", "denied", "limit", "unavailable", "cancelled", "busy"]}

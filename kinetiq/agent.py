@@ -133,10 +133,20 @@ class Session:
             check()
             return dict(width=self._rgb.shape[1], height=self._rgb.shape[0],
                         landmarks=len(points.image_coordinates[0]))
-        if name in ("generate", "reconstruct"):
+        if name in ("generate", "reconstruct", "perform"):
             if len(self._meshes) >= 8:
                 raise JobError("limit", "Eight meshes retained. Start a new session.")
-            if name == "generate":
+            extras = {}
+            if name == "perform":
+                from .performer import Performer
+                if not hasattr(self, "_performer"):
+                    self._performer = Performer(loader=self._model)
+                sample = self._performer.bind(args["profile"]).at(args["phase"])
+                if sample.state["validation"]["status"] != "pass":
+                    raise JobError("invalid", "Facial registration failed the held-out check.")
+                mesh, source, variant = sample.mesh, "generated", "body"
+                extras["state"] = sample.state
+            elif name == "generate":
                 mesh = compose(args, model=self._model(args["variant"]))
                 source, variant = "generated", args["variant"]
             else:
@@ -148,7 +158,7 @@ class Session:
                         version="4.0", units="m", frame=mesh.frame, job=event["job"],
                         input_sha256=event["input_sha256"], checkpoint_manifest_sha256=_digest(PINS))
             self._meshes[handle] = mesh, info
-            return dict(mesh=handle, **mesh.summary())
+            return dict(mesh=handle, **mesh.summary(), **extras)
         if args["mesh"] not in self._meshes:
             raise JobError("invalid", "Use a mesh returned by this session.")
         mesh, info = self._meshes[args["mesh"]]
