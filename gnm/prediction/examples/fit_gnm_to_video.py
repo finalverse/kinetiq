@@ -229,7 +229,7 @@ def main(argv: Sequence[str]) -> None:
           fitter,
       )
   )
-  logging.info('Running video GNM Head fitting...')
+  logging.info('KINETIQ Perception · Fitting a head to video...')
   observations, fitted_parameters = pipeline.process(
       collection_module.Collection(),
       parameters_module.FittingParameters(),

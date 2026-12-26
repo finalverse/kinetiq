@@ -15,6 +15,7 @@
 """Visualization utilities for GNM."""
 
 from collections.abc import Callable
+import sys
 from typing import Any
 
 from gnm.shape import gnm_numpy
@@ -35,7 +36,9 @@ def render_gnm(
     image_size: tuple[int, int] = render_common.DEFAULT_IMAGE_SIZE,
     triangles: render_common.TriangleGroups = '~eye_exteriors',
     texture: render_common.Texture = render_common.DEFAULT_TEXTURE,
-    multisample_antialiasing: int = 2,
+    # Finalverse modification. Replace macOS Retina's implicit 2x resize
+    # with explicit linear-space supersampling at the same pixel budget.
+    multisample_antialiasing: int = 4 if sys.platform == 'darwin' else 2,
     background_color: render_common.ColorOrImage = (
         render_common.DEFAULT_BACKGROUND_COLOR
     ),
@@ -98,8 +101,8 @@ def render_gnm(
       keys should be UDIM tiles (see `gnm_udim.UdimTile`; GNM part names are
       deprecated), and the values should be arrays. All arrays should be float32
       [0-1], (..., H, W, 3).
-    multisample_antialiasing: Internally render with e.g., double resolution,
-      and then downsample for anti-aliasing.
+    multisample_antialiasing: Render at higher resolution (4x on macOS,
+      2x elsewhere) and then downsample for anti-aliasing.
     background_color: Color for the background. Can either be float (gray), an
       RGB tuple, or a background image (..., H, W, 3).
     alpha: An optional float value in [0, 1] range. If provided, it will be used

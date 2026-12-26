@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KINETIQ Shape recipe v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "variant"],
+  "properties": {
+    "schema": {"const": "kinetiq.shape/1"},
+    "variant": {"enum": ["head", "body"]},
+    "identity": {"$ref": "#/$defs/weights"},
+    "expression": {"$ref": "#/$defs/weights"}
+  },
+  "$defs": {
+    "weights": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {"pattern": "^[a-zA-Z0-9_]{1,80}$"},
+      "additionalProperties": {"type": "number", "minimum": -3, "maximum": 3}
+    }
+  }
+}

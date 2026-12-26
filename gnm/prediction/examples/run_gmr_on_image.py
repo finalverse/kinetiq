@@ -167,7 +167,7 @@ def main(argv: Sequence[str]) -> None:
     raise ValueError('No face detected in image.')
   roi = gmr_model.roi_from_box(boxes[0])
   intrinsics = camera.PinholeIntrinsics.from_image_sizes([(width, height)])
-  logging.info('Predicting GNM Head parameters...')
+  logging.info('KINETIQ Perception · Predicting head parameters...')
   prediction = gmr_model.predict_from_rois(
       [image],
       [roi],
@@ -183,7 +183,7 @@ def main(argv: Sequence[str]) -> None:
   )
 
   # 4. Pose GNM Head mesh, render onto the image, and save.
-  logging.info('Rendering predicted GNM Head mesh with Mitsuba...')
+  logging.info('KINETIQ Perception · Rendering head with Mitsuba...')
   vertices = gnm_model(
       identity=prediction.identity[0],
       expression=prediction.expression[0],

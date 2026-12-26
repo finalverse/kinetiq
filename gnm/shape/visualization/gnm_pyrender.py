@@ -23,6 +23,7 @@ from collections.abc import Callable, Mapping
 import dataclasses
 import functools
 import os
+import sys
 import tempfile
 import types
 from typing import Any, ClassVar, Self
@@ -35,7 +36,8 @@ from gnm.shape.visualization import render_common
 import numpy as np
 import numpy.typing as npt
 
-if 'PYOPENGL_PLATFORM' not in os.environ:
+# Finalverse modification. Let PyRender use the native context on macOS.
+if sys.platform != 'darwin' and 'PYOPENGL_PLATFORM' not in os.environ:
   os.environ['PYOPENGL_PLATFORM'] = 'osmesa'
 import pyrender  # pylint: disable=wrong-import-position,ungrouped-imports
 
@@ -49,7 +51,7 @@ _LIGHT_INTENSITY = 3.34  # Empirically chosen.
 # Transparent black background for correct alpha blending.
 _BLACK = (0.0, 0.0, 0.0, 0.0)
 
-DEFAULT_RENDERER_FACTORY = pyrender.OffscreenRenderer
+DEFAULT_RENDERER_FACTORY: Callable[..., Any] = pyrender.OffscreenRenderer
 
 
 class ProjectionMatrixCamera(pyrender.Camera):
@@ -556,7 +558,9 @@ def render(
 @functools.cache
 def _custom_fragment_file(fragment_shader: str) -> str:
   """Returns a custom fragment shader file with modified diffuse lighting."""
-  filepath = pyrender.shader_program.get_shader_path(fragment_shader)
+  # The PyPI build exposes resolved shader paths on ShaderProgram.
+  resolve = getattr(pyrender.shader_program, 'get_shader_path', None)
+  filepath = resolve(fragment_shader) if resolve else fragment_shader
   with open(filepath, 'r', encoding='utf-8') as f:
     mesh_frag_shader = f.readlines()
 
@@ -616,7 +620,9 @@ class CustomShaderCache(pyrender.shader_program.ShaderProgramCache):
     # Create new program with custom fragment shader
     program = pyrender.shader_program.ShaderProgram(
         vertex_shader=original_program.vertex_shader,
-        fragment_shader=_custom_fragment_file(fragment_shader),
+        fragment_shader=_custom_fragment_file(
+            getattr(original_program, 'fragment_shader', fragment_shader)
+        ),
         geometry_shader=original_program.geometry_shader,
         defines=original_program.defines,
     )
@@ -628,6 +634,10 @@ def _override_shader_cache(renderer: pyrender.OffscreenRenderer) -> None:
   """Overrides the shader cache with a custom cache."""
   # pylint: disable=protected-access
   if r := renderer._renderer:
+    # PyRender applies a Retina window scale and bilinear resize even to
+    # offscreen buffers. The requested size already includes supersampling.
+    if sys.platform == 'darwin' and hasattr(r, 'dpscale'):
+      r.dpscale = 1
     cache = r._program_cache
     r._program_cache = CustomShaderCache(cache)
   # pylint: enable=protected-access

@@ -12,14 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Finalverse for the KINETIQ distribution and SDK.
 [build-system]
 requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "google-gnm"
-version = "3.0.0"
-description = "GNM: Generative aNthropometric Model"
+name = "finalverse-kinetiq"
+version = "1.0.0.dev0"
+description = "Finalverse KINETIQ | Parametric human geometry, image-based head reconstruction and interactive 3D inspection"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -45,7 +46,17 @@ dependencies = [
     "typing_extensions",
 ]
 
+[project.urls]
+Repository = "https://github.com/finalverse/kinetiq"
+Documentation = "https://github.com/finalverse/kinetiq/tree/main/docs"
+Research = "https://arxiv.org/abs/2607.23687"
+
+[project.scripts]
+kinetiq = "kinetiq.cli:main"
+
 [project.optional-dependencies]
+render = ["pyrender", "pyglet>=2.1,<3"]
+perception = ["finalverse-kinetiq[predict]"]
 jax = [
     "jax",
 ]
@@ -57,7 +68,7 @@ mitsuba = [
     "mitsuba",
 ]
 shape-all = [
-    "google-gnm[jax,pytorch,mitsuba]",
+    "finalverse-kinetiq[jax,pytorch,mitsuba]",
 ]
 predict = [
     "ai-edge-litert",
@@ -71,10 +82,10 @@ predict = [
     "pygltflib",
 ]
 predict-all = [
-    "google-gnm[predict,mitsuba]",
+    "finalverse-kinetiq[predict,mitsuba]",
 ]
 all = [
-    "google-gnm[shape-all,predict-all]",
+    "finalverse-kinetiq[shape-all,predict-all]",
 ]
 dev = [
     "huggingface-hub",
@@ -85,7 +96,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["gnm*"]
+include = ["gnm*", "kinetiq*"]
 exclude = [
     "gnm.prediction.demos",
     "gnm.prediction.demos.*",
@@ -94,6 +105,7 @@ exclude = [
 ]
 
 [tool.setuptools.package-data]
+"kinetiq" = ["*.js", "*.json", "py.typed"]
 "gnm.shape" = [
     "data/**/*.png",
     "data/**/*.jpg",
