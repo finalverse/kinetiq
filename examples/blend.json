@@ -1,0 +1,8 @@
+{
+  "schema": "kinetiq.human/1", "variant": "openxr_head",
+  "identity": {"head_000": -1.65, "head_001": 0.9},
+  "target": {"head_000": 1.7, "head_002": -1.3},
+  "mix": 0.35,
+  "expression": {"lip_corner_puller_l": 0.7, "lip_corner_puller_r": 0.7, "jaw_drop": 0.08},
+  "pose": {"head": [0.03, -0.18, 0.03]}
+}

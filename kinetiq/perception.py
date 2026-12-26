@@ -102,3 +102,21 @@ class Perception:
         mesh = generate(self._head, identity=p.identity[0], expression=p.expression[0],
                         rotations=p.rotations[0], translation=p.translation[0])
         return replace(mesh, frame="camera")
+
+    def agreement(self, rgb: np.ndarray, mesh: Mesh) -> dict:
+        """Compare GLR pixels with projected v4 GMR vertices, without ground truth."""
+        from gnm.prediction.predictors.core.camera import PinholeIntrinsics
+
+        if mesh.frame != "camera" or not np.array_equal(mesh.faces, self._head.triangles):
+            raise ValueError("Expected a camera-space v4 Head")
+        landmarks = self.landmarks(rgb).image_coordinates[0]
+        indices = self._glr.decoder.metadata.landmark_indices
+        if len(indices) != len(landmarks) or not len(indices):
+            raise ModelError("Missing vertex correspondence")
+        camera = PinholeIntrinsics.from_image_sizes([(rgb.shape[1], rgb.shape[0])])
+        xyz = mesh.vertices[list(indices)] @ camera.camera_to_image[0].T
+        if np.any(xyz[:, 2] <= 0) or not np.isfinite(landmarks).all():
+            raise ValueError("Invalid landmark projection")
+        delta = np.linalg.norm(xyz[:, :2] / xyz[:, 2:] - landmarks, axis=1)
+        return {"matched": len(delta), "median_px": float(np.median(delta)),
+                "p95_px": float(np.percentile(delta, 95))}

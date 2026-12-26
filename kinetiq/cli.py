@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import __version__, capabilities, execute, load_shape, ModelError, Perception
+from . import __version__, capabilities, compose, execute, load_shape, ModelError, Perception
 from . import PerceptionConfig, preview, ShapeConfig
 from .shape import SOURCES, VARIANTS
 
@@ -51,7 +51,11 @@ def _run(args):
         data = sys.stdin.read(16385)
         if len(data) > 16384:
             raise ValueError("Recipe exceeds 16384 characters")
-        mesh = execute(json.loads(data), **options)
+        project = json.loads(data)
+        if isinstance(project, dict) and project.get("schema") == "kinetiq.human/1":
+            mesh = compose(project, **options)
+        else:
+            mesh = execute(project, **options)
     else:
         import cv2
 

@@ -47,3 +47,8 @@
 - Ubuntu ARM64 generated Head and Body and built the site. A 2 GiB VM ended
   large portrait inference with status 137. An isolated 9 GiB VM completed
   the same synthetic reconstruction. Mesa EGL produced a finite CPU raster.
+- Added v4 Head, OpenXR and preview Body projects with named pose controls,
+  identity interpolation, identity-locked easing and geometry diagnostics.
+  Verified endpoints and nine-frame trajectories against actual checkpoints.
+  Added GLR/GMR reprojection agreement as a separate diagnostic. 41 SDK
+  tests passed. Reran 2441 Shape and 1540 Prediction tests with 14 skips.
