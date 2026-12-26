@@ -51,7 +51,8 @@ _LIGHT_INTENSITY = 3.34  # Empirically chosen.
 # Transparent black background for correct alpha blending.
 _BLACK = (0.0, 0.0, 0.0, 0.0)
 
-DEFAULT_RENDERER_FACTORY: Callable[..., Any] = pyrender.OffscreenRenderer
+# Public constant retained for compatibility with existing renderer factories.
+DEFAULT_RENDERER_FACTORY = pyrender.OffscreenRenderer  # pylint: disable=invalid-name
 
 
 class ProjectionMatrixCamera(pyrender.Camera):

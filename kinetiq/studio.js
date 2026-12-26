@@ -158,11 +158,13 @@ function KinetiqStudio(root, mesh, start = {}) {
     zoom=Math.min(4,Math.max(.5,zoom+('=+'.includes(k)?.15:k==='-'?-.15:0)));
     request();
   };
-  reset();
-  new ResizeObserver(()=>{
+  function resize(){
     const ratio=Math.min(window.devicePixelRatio,2);
     canvas.width=Math.max(1,Math.round(canvas.clientWidth*ratio));
     canvas.height=Math.max(1,Math.round(canvas.clientHeight*ratio));
     request();
-  }).observe(canvas);
+  }
+  resize();
+  reset();
+  new ResizeObserver(resize).observe(canvas);
 }
