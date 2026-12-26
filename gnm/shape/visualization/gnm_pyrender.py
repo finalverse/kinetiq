@@ -37,9 +37,13 @@ from gnm.shape.visualization import render_common
 import numpy as np
 import numpy.typing as npt
 
-# Finalverse modification. Let PyRender use the native context on macOS.
-if sys.platform.startswith('linux') and 'PYOPENGL_PLATFORM' not in os.environ:
-  os.environ['PYOPENGL_PLATFORM'] = 'osmesa'
+# Finalverse modification. Keep native desktop contexts. PyRender 0.1.45's
+# pinned PyOpenGL lacks OSMesaCreateContextAttribs. Use EGL for headless Linux.
+if sys.platform.startswith('linux') and not os.getenv('DISPLAY'):
+  os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
+  if os.environ['PYOPENGL_PLATFORM'] == 'egl':
+    os.environ.setdefault('PYGLET_HEADLESS', 'true')
+    os.environ.setdefault('EGL_PLATFORM', 'surfaceless')
 import pyrender  # pylint: disable=wrong-import-position,ungrouped-imports
 
 def _register_byref_handler() -> None:

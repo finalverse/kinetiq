@@ -39,3 +39,11 @@
   Maximum coordinate difference 4.77e-7 m. Windows binary-only resolution for
   all + dev succeeded for CPython 3.12 and 3.13. Moved SDK checks into the
   required matrix and added real-model probes to the Linux 3.12 Shape job.
+- Separated lightweight NumPy, portrait, TensorFlow, notebook, agent and
+  renderer installations. Locked dependencies and generated a CycloneDX
+  inventory. Two clean installs from the first repeatable wheel and source
+  archive passed 28 offline tests each. The strict audit reported Pillow
+  GHSA-rr9w-vmjp-9cg9 without a listed fix. Keep the release gate open.
+- Ubuntu ARM64 generated Head and Body and built the site. A 2 GiB VM ended
+  large portrait inference with status 137. An isolated 9 GiB VM completed
+  the same synthetic reconstruction. Mesa EGL produced a finite CPU raster.
