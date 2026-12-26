@@ -52,3 +52,8 @@
   Verified endpoints and nine-frame trajectories against actual checkpoints.
   Added GLR/GMR reprojection agreement as a separate diagnostic. 41 SDK
   tests passed. Reran 2441 Shape and 1540 Prediction tests with 14 skips.
+- Added ten local operations, a stdio MCP adapter and versioned receipts.
+  A real client discovered the tools, rejected a path and generated an
+  OpenXR Head, report, HTML and GLB. All six synthetic portrait stages
+  completed with 729 correspondences. Median projected GLR/GMR discrepancy
+  was 16.05 px. This is cross-model agreement. 56 offline tests passed.

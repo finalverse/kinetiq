@@ -8,13 +8,14 @@ import re
 import numpy as np
 
 from . import __version__
+from .registry import registry
 from .shape import BACKENDS, SOURCES, VARIANTS, Mesh, ShapeConfig, generate, load_shape
 
 
 def capabilities() -> dict:
     """Describe supported contracts without importing backends or fetching models."""
     return {
-        "schema": "kinetiq.capabilities/1", "version": __version__,
+        "tools": registry(), "schema": "kinetiq.capabilities/1", "version": __version__,
         "shape": {"v3": ["head", "openxr_head"], "v4": list(VARIANTS), "preview": ["body"],
                   "backends": list(BACKENDS), "sources": list(SOURCES)},
         "perception": {"extra": "perception", "input": "uint8[H,W,3] RGB",

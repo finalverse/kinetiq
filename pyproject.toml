@@ -50,6 +50,7 @@ Research = "https://arxiv.org/abs/2607.23687"
 
 [project.scripts]
 kinetiq = "kinetiq.cli:main"
+kinetiq-mcp = "kinetiq.mcp_server:main"
 
 [project.optional-dependencies]
 notebooks = ["notebook", "ipywidgets"]
