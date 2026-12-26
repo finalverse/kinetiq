@@ -11,7 +11,7 @@ toolkit, built on Google’s open GNM research.
 
 [Installation](docs/INSTALLATION.md) · [SDK reference](docs/SDK.md) ·
 [Examples](examples) · [Build the interactive site](docs/DEVELOPMENT.md#website) ·
-[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_REBRANDING_REPORT.md)
+[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_02_REPORT.md)
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
 
@@ -22,7 +22,7 @@ toolkit, built on Google’s open GNM research.
 | [Shape · Head](gnm/shape/README_HEAD.md) | Identity, localized expression, eyes, teeth and tongue | v4 Head and OpenXR Head, with historical v3 loaders |
 | [Shape · Body](gnm/shape/README_BODY.md) | Full body, head and hands with skeletal and soft-tissue controls | v4 preview, no trained pose correctives |
 | [Perception](gnm/prediction/README.md) | Single-portrait SDK, dense landmarks, mesh regression | Multi-image fitting and video tracking via research API |
-| [Studio](docs/guide.html) | Interactive surface, topology, point cloud and two-shape blend | Local WebGL 2 viewer, with advanced research widgets in the staged site |
+| [Studio](docs/guide.html) | Interactive identity and expression editing, displacement maps and OBJ export | Local WebGL 2 viewer, with advanced research widgets in the staged site |
 | [SDK](docs/SDK.md) | Native backend loaders, OBJ, GLB, NPZ, JSON recipes and command line | Local Python API, no model service required |
 
 ## Installation
@@ -39,6 +39,15 @@ kinetiq capabilities
 
 [Windows, optional backends and model cache](docs/INSTALLATION.md) ·
 [Development and rendering setup](docs/DEVELOPMENT.md)
+
+## Try the expression editor
+
+Open [Studio](docs/atelier.html) from the checkout with WebGL 2. Move the
+identity and expression sliders, choose Change to see displacement in
+millimetres, then save a project. Use the project as input to
+`kinetiq run` for full-precision geometry. The [six workflows](examples/README.md)
+include a real stdio [MCP client](examples/agent.py) and a local, pinned
+portrait review. The 0.2 development build has [open verification gates](docs/engineering/PLATFORM_COMPATIBILITY.md).
 
 ## Quick start
 
@@ -64,7 +73,7 @@ k.preview(body, "body.html")
 ### Reconstruct a synthetic portrait
 
 ```sh
-python -m pip install ".[perception]"
+python -m pip install ".[image]"
 python examples/portrait.py
 ```
 
@@ -77,7 +86,7 @@ GB for model downloads. For moving footage start with the
 
 The SDK calls the same NumPy, JAX, PyTorch and TensorFlow model classes as
 the [research interface](gnm/shape/README.md). The CLI accepts
-[bounded JSON](kinetiq/recipe.schema.json) for agent workflows. The caller
+[Shape recipes](kinetiq/recipe.schema.json) and [v4 projects](kinetiq/human.schema.json). The caller
 controls file paths and downloads. Studio takes mesh arrays and needs no
 running AI service. See [integration boundaries](docs/architecture/FINALVERSE_INTEGRATION.md)
 and the [research roadmap](docs/ROADMAP.md).

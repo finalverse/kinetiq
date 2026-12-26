@@ -89,3 +89,40 @@ frame, vertices, triangles and two XYZ bounds. Handled runtime errors exit 1
 and report an error and message on stderr alongside native diagnostics.
 Syntax errors exit 2. Existing outputs are never overwritten. Multiple
 output writes are independent.
+
+## 0.2 projects and evaluation
+
+The [human project](../kinetiq/human.schema.json) adds v4 OpenXR Head,
+two identities, mix and per-joint axis-angle pose. Use `kinetiq run` with
+either input format. Read the [parameter limits](architecture/GENERATIVE_ARCHITECTURE.md).
+Use this from a checkout after installation.
+
+```python
+import json
+from pathlib import Path
+import kinetiq as k
+
+end = json.loads(Path("examples/blend.json").read_text())
+model = k.load_shape(k.ShapeConfig(end["variant"]))
+start = dict(end, expression={}, pose={})
+frames = list(k.performance(model, start, end, frames=9))
+print(k.quality(frames[-1], frames[0]))
+print(k.coefficients(model, end)["rotations"].shape)
+k.compose(end, model=model).save("performance-end.glb")
+k.editor("expression-study.html", model=model)
+```
+
+The portable editor is a fixed OpenXR study. Load project accepts JSON saved
+by that study with its specific endpoints and paired controls. The CLI and
+Python accept the broader project schema. The OBJ represents display geometry.
+For full precision, feed a saved JSON file into `kinetiq run --output result.glb`.
+
+`Perception.agreement(rgb, mesh)` requires the matching image and camera-space
+v4 topology. It reports the count, median and 95th percentile pixel distance
+between projected GMR vertices and GLR landmarks. Keep measurements separate
+from independent ground truth. The local CLI caps portraits at 16 MiB and
+12 megapixels. Select the image extra for this feature.
+
+For host integration, [ten local tools](architecture/AGENTIC_ARCHITECTURE.md)
+use the same schemas announced by capabilities. See the [stdio setup](architecture/MCP_INTEGRATION.md)
+and [six workflows](../examples/README.md).

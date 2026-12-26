@@ -32,32 +32,21 @@ wheel on Shape CI. Remote CI and Pages have separate permissions.
 
 ## Mac rendering
 
-Studio HTML needs WebGL 2. It is independent of this optional Python renderer.
-Mitsuba uses Homebrew LLVM on this machine. The installed PyRender 0.1.45 pins
-PyOpenGL 3.1.0, which fails to marshal a texture argument under Python 3.12
-on this Mac. Use the tested project-local overlay only for the legacy renderer.
-Use pyglet 2.1.19, available in the render extra. From the checkout with an
-active virtual environment, run once per new environment
-
-```sh
-uv pip install --target .venv/gl PyOpenGL==4.0.0
-```
-
-Before the rendering tests on macOS, run
+Use a logged-in display for PyRender. No GL overlay is needed. Unset old
+PYTHONPATH overrides, install the render extra in a clean environment, and
+make LLVM and FFmpeg available for the full suite. The FFmpeg executable
+can also come from imageio-ffmpeg on a local test PATH.
 
 ```sh
 unset PYOPENGL_PLATFORM
-export PYTHONPATH="$PWD/.venv/gl${PYTHONPATH:+:$PYTHONPATH}"
 export DRJIT_LIBLLVM_PATH="$(brew --prefix llvm)/lib/libLLVM.dylib"
 export TF_NUM_INTRAOP_THREADS=2 TF_NUM_INTEROP_THREADS=1 OMP_NUM_THREADS=2
+python tools/check_raster.py
 ```
 
-Run from the checkout or a clean working directory. Starting inside
-site-packages can put the older pinned dependency ahead of the overlay.
-A logged-in graphics session is needed for PyRender. Combining the TensorFlow,
-JAX and renderer tests into one interpreter exposed native crashes in the
-original build. Separate processes are the verified configuration. A supported
-PyRender dependency resolution should replace the overlay before release.
+Use the [verified platform matrix](engineering/PLATFORM_COMPATIBILITY.md)
+and [release procedure](engineering/RELEASE_ENGINEERING.md). Run native
+framework groups separately to isolate third-party runtime interactions.
 
 ## Website
 
@@ -93,10 +82,19 @@ in a Python 3.12+ kernel first. The notebooks use the installed build so a
 remote default branch cannot silently replace local code.
 
 Run `python tools/verify_models.py numpy` and repeat with jax, pytorch and
-tensorflow. Each invocation compares Head and Body neutral vertices against
+tensorflow. Each invocation compares Head and Body neutral shapes, seeded nonzero batches and selected derivatives against
 the underlying NumPy model. This is a consistency check, not an accuracy study.
 
 With Chrome and the Playwright Node module available, run
 `node tools/check_site.cjs` to exercise desktop and mobile widths against
 the staged pages. This checks renderer controls, research canvases and
 Perception video readiness. Playwright is a test-only dependency.
+
+Run `python -m tools.study_data` from a reviewed checkout to regenerate
+docs/atelier.html and docs/expressions.js. Check the site editor or a portable
+export with `node tools/check_studio.cjs docs/atelier.html`. An optional second
+argument names an existing output directory for screenshots, OBJ and project.
+
+With a browser evidence folder, run `python tools/check_study.py FOLDER`
+to compare every exported face and vertex against the full-precision SDK.
+The 20 micrometre threshold applies only to that initial preset.

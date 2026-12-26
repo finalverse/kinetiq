@@ -1,6 +1,17 @@
 # Change history
 
-## Finalverse KINETIQ 1.0.0.dev0 · Unreleased
+## Finalverse KINETIQ 0.2.0.dev0 · Local development
+
+- The unpublished rebrand build used 1.0.0.dev0. Install this 0.2 milestone in
+  a fresh environment because package managers order it below the old placeholder.
+- Added named v4 projects, identity-preserving motion, local MCP, verified
+  asset receipts and a portable OpenXR expression editor.
+- Moved large runtimes to extras. Use tensorflow for the TensorFlow backend,
+  notebooks for Jupyter and image for single-portrait regression.
+- Changed the headless Linux raster default to EGL. Repaired the ctypes
+  handshake in pinned PyOpenGL on macOS. See the Phase 02 platform matrix.
+
+## Finalverse KINETIQ 1.0.0.dev0 · Historical internal build
 
 - Introduced Shape, Perception, Studio, a local CLI and versioned JSON recipes.
 - Added offline inspection, two-shape blending and explicit mesh coordinate frames.

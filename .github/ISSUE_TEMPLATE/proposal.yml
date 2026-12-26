@@ -1,0 +1,15 @@
+name: Propose a capability
+description: Describe a human modeling or integration need
+body:
+  - type: textarea
+    attributes:
+      label: Intended workflow
+      description: Who uses this and where does the existing interface fall short?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Evaluation
+      description: Suggest an acceptance test, reference assets, rights and resource constraints. Exclude private data.
+    validations:
+      required: true

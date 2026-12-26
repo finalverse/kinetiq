@@ -1,40 +1,49 @@
 # Finalverse integration boundaries
 
-## Running today
+KINETIQ owns parameter resolution, deformation, measurement and rendering
+previews. A host owns participant authorization, identity binding, scheduling,
+artifact storage, world revisions and rollback. The SDK works without the
+other Finalverse repositories.
 
 ```text
-Host / agent → JSON recipe → validation → Shape → mesh → Studio, OBJ, GLB, NPZ
-Local RGB → GLR → face ROI → GMR + camera → Head parameters → Shape → mesh
-Research tools → temporal fitter → OpenXR expression conversion → rig channels
+Host → bounded project → local Session or stdio MCP → v4 Shape → mesh handle
+Host → approved RGB → GLR / GMR + intrinsics → camera Head → mesh handle
+Mesh handle → validate / evaluate → preview or export → asset and receipt
+Trusted receiver → inspect_asset → host review and explicit grant → optional import
 ```
 
-The integration surface is local Python and a subprocess protocol. No other
-Finalverse repository, account, hosted inference, network daemon or world
-store is required. The host supplies a trusted model source and cache. The
-first load can reach an external model host. The offline viewer contains
-coordinates and topology. It does not include an inference runtime.
+## Working contracts
 
-A host reads `kinetiq capabilities`, validates the
-[recipe schema](../../kinetiq/recipe.schema.json), and passes a named set of
-v4 weights to `execute` or the CLI. Model vocabulary is checked at execution.
-Save the recipe, model version, artifact digest, package commit, framework
-versions and coordinate frame alongside any derived asset. Set input limits,
-time budgets and storage policy outside the SDK. A file export grants no
-permission to identify a person, create a resident or modify a world.
+- [Human project](../../kinetiq/human.schema.json) or legacy
+  [shape recipe](../../kinetiq/recipe.schema.json). The latter is supported
+  by execute and the CLI. MCP generate uses only the new project schema.
+- [Registry](../../kinetiq/registry.py) and [MCP setup](MCP_INTEGRATION.md).
+  Tool results expose session references and summaries. An opaque handle
+  expires at process exit and is never a resident identifier.
+- [Asset receipt](../../kinetiq/asset.schema.json) with the local payload.
+  The native mesh uses metres. Inspect the supplied frame. An artifact
+  digest proves consistency with a trusted receipt, not authorship or rights.
+
+```python
+from pathlib import Path
+from kinetiq.assets import inspect_asset
+
+for receipt in Path("agent-review").glob("*.json"):
+    doc = inspect_asset(receipt)
+    if doc["provenance"]["preview"]:
+        continue
+    print(doc["asset"]["file"], doc["provenance"]["frame"])
+```
 
 ## Proposed adapters
 
-| Consumer | Proposed handoff | Required before integration |
+| Consumer | Handoff | Still required |
 | --- | --- | --- |
-| Studio and headless Blender | GLB preview plus topology and frame metadata | Validate scale, axis conversion, material handling and asset permissions |
-| Storm and Viewer X | Indexed mesh and a separate rig binding | Measure frame time, validate rest pose, bounds and level-of-detail transitions |
-| Conductor and civilization services | Read-only recipe proposal and result summary | Scope per resident, require consent, revision checks, preview and rollback |
-| Digital identity services | Opaque asset IDs and explicit grants | Separate identifiers from body data, expire access and support deletion |
-| MCP clients | Typed wrappers around capabilities, inspect and execute | Restrict paths and resources at the host, authenticate and audit writes |
+| Studio and headless Blender | GLB with trusted metadata | Axis conversion, appearance, scale and rig binding |
+| Storm and Viewer X | Indexed geometry and future binding | Rest transforms, frame time, bounds and level-of-detail transitions |
+| Conductor and civilization services | Read-only project proposal | Per-resident grants, revision checks, preview and rollback |
+| Digital identity services | Opaque local asset reference | Expiry, deletion, revocation and separate identity records |
+| Embodied simulation | Unrigged geometry in a disposable experiment | Retargeting, collision, contact and physical validation |
 
-## Future research
-
-Fit time-varying expressions with measured temporal consistency and test
-retargeting on multiple rigs before allowing live motion. Compare confidence
-against held-out, consented observations. No MCP server, autonomous character
-generator, resident memory or live engine connection ships here.
+No adapter writes to an existing world or assigns behavior. A generated
+surface cannot establish a person's identity or physical capabilities.

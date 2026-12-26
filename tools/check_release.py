@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import argparse
+import tomllib
 import re
 import sys
 from urllib.parse import urlsplit, unquote
@@ -67,7 +68,8 @@ def check(distribution=Path("dist")):
         ElementTree.parse(mark)
         if not mark.with_suffix(".png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
             errors.append(f"Missing raster for {mark}")
-    wheels = list(distribution.glob("*.whl"))
+    version = tomllib.loads(Path("pyproject.toml").read_text("utf8"))["project"]["version"]
+    wheels = list(distribution.rglob(f"finalverse_kinetiq-{version}-*.whl"))
     if not wheels or not Path("_site/index.html").exists():
         errors.append("Build the wheel and site first")
     for wheel in wheels:

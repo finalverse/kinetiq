@@ -66,3 +66,8 @@
   pairing, preview status and frame. Both synthetic portrait receipts passed.
   Tested corruption with same-length bytes, output quotas and directory
   boundaries. The offline suite reached 59 passes.
+- Installed all locked extras and ran the research
+  test processes, with the original dependency pin and no GL overlay. Passed
+  all five research groups in separate processes. Verified the final release
+  wheel on Ubuntu 3.12 and macOS 3.13, including real MCP calls on both.
+  Validated Unicode CLI input and the camera and generated asset receipts.

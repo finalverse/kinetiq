@@ -2,7 +2,7 @@
 
 | Existing workflow | KINETIQ development build |
 | --- | --- |
-| google-gnm 3.0.0 wheel | Install finalverse-kinetiq 1.0.0.dev0 from the checkout |
+| google-gnm 3.0.0 wheel | Install finalverse-kinetiq 0.2.0.dev0 from the checkout |
 | `from gnm.shape import gnm_numpy` | Unchanged, or use `kinetiq.load_shape()` |
 | `gnm.prediction` | Unchanged, or use Perception for one portrait |
 | predict, predict-all, shape-all, all, dev extras | Retained. perception aliases predict. render is optional |
@@ -25,5 +25,10 @@ Numerical model evaluation is unchanged. Raster edges may differ.
 
 The package declares Python 3.12+. The original workflow targets 3.12 and
 3.13 on Linux, macOS and Windows. Only the host and configurations in the
-[verification report](engineering/KINETIQ_REBRANDING_REPORT.md) were tested
+[verification report](engineering/KINETIQ_PHASE_02_REPORT.md) were tested
 locally. Availability of third-party wheels limits future Python versions.
+
+0.2 supersedes the **unpublished** 1.0.0.dev0 rebrand build. Use a clean
+environment. NumPy is the default. Select the tensorflow, notebooks or image
+extras as needed. The agent extra adds stdio MCP. Existing single-shape
+recipes continue to work. New composition uses kinetiq.human/1.

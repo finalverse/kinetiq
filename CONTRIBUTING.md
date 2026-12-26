@@ -15,3 +15,14 @@ For contributions directed to the original Google research project, consult
 [its contribution process](https://github.com/google/GNM/blob/main/CONTRIBUTING.md),
 including its Google CLA and community guidelines. The fork's process is
 independent.
+
+## Community practice
+
+Welcome first-time contributors and explain technical decisions in plain
+language. Critique methods and evidence. Avoid harassment, personal attacks,
+unwanted identification and unsolicited private datasets. Flag harmful
+content to maintainers privately. Reviewers should ask for a synthetic test,
+an updated schema or example for interface changes, and evidence for any
+accuracy or portability claim. Include keyboard and small-screen checks for
+interactive changes. Re-run the [release checks](docs/engineering/RELEASE_ENGINEERING.md)
+when changing package contents.

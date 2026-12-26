@@ -35,3 +35,9 @@ for the intended distribution and data use before publishing.
 - Name, domain, registry availability and trademark clearance remain open.
   See the [Apache license](https://www.apache.org/licenses/LICENSE-2.0)
   and the unchanged local notices.
+
+Phase 02 also changes the headless Linux context and registers the existing
+PyOpenGL handler for Python's byref type. docs/expressions.js stores evaluated
+v4 OpenXR Head meshes and quantized differences from ten calls. See
+[the generator](../tools/study_data.py). The named coefficients, derivative
+data and media require distribution review. Checkpoint bytes remain external.

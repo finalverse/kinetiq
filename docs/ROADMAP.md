@@ -1,14 +1,12 @@
-# Research roadmap
+# KINETIQ roadmap
 
-These are evaluation proposals with no promised release dates.
+| Phase | Evidence and next decision |
+| --- | --- |
+| 01 · Foundation | Original research namespace and [rebrand baseline](engineering/KINETIQ_REBRANDING_REPORT.md) retained |
+| 02 · Intelligence | [Current report](engineering/KINETIQ_PHASE_02_REPORT.md). Named v4 composition, short motion, local agent tools and Studio. Before public use, clear the dependency advisory, run native Windows and hosted matrices, verify CUDA and review redistribution |
+| 03 · Digital humans | Compare a learned conditional prior against the current linear model on consented multiview scans. Measure per-region surface and motion error, diversity and group coverage. Validate [Body promotion gates](architecture/UNIFIED_HUMAN_REPRESENTATION.md) before attaching performance, appearance or wardrobe |
+| 04 · Embodied intelligence | Test a read-only [Finalverse adapter](architecture/FINALVERSE_INTEGRATION.md) in simulation. Measure coordinate drift, contact error, LOD transitions, end-to-end latency and rollback. Separate geometry, grants, animation and behavior |
 
-| Horizon | First experiment and decision measure | Data and rights | Compute and effort |
-| --- | --- | --- | --- |
-| 1.x · dependable tools | Reproduce the Mac suite on Linux and Windows, test versioned checkpoint manifests and renderer packaging | Pin reviewed public models and synthetic fixtures | CPU CI, native display runners, moderate packaging effort |
-| 2.0 · generative human intelligence | Compare an identity-conditioned prior against the linear baseline. Score held-out geometry error, expression range and temporal drift in multi-view reconstruction | Diverse consented scans, synchronized views and motion. Require training and derivative rights | GPU training, storage and evaluation infrastructure. High research effort |
-| 3.0 · agentic digital humans | Trial a bounded character editor using signed-off recipes. Measure invalid proposals, recreation error and human acceptance across DCC tools | Permissioned assets, artist decisions and opt-in evaluation logs | CPU execution with optional inference accelerators. High integration and safety effort |
-| 4.0 · human digital foundation | Prototype real-time appearance and motion in one simulated space. Evaluate latency, motion stability and transfer across devices and rigs | Separately cleared appearance, movement and interaction datasets. Address revocation and interoperability before identity transfer | Multi-device GPU profiling, simulation and distributed training. Very high cross-team effort |
-
-Do not infer physical properties, identity or behavioral agency from a surface
-mesh. Start robotics research in simulation. Budget for representative
-evaluation and independent rights review before committing to data collection.
+New training requires appropriate derivative rights, representative evaluation
+and compute planning. A mesh grants no identity, resident or behavior rights.
+Keep local use independent of Finalverse services.
