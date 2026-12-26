@@ -67,3 +67,51 @@ background:#ff7048;border-color:transparent}}input{{accent-color:#ff7048}}
 <input aria-label="Blend" type="range" min="0" max="100" value="0"></label>
 <button data-reset>Reset</button><span role="status">Drag to rotate · + / − to zoom</span></footer>
 </main><script>{script}\nKinetiqStudio(document.querySelector('main'),{payload})</script></html>""")
+
+
+_CHANNELS = {
+    "Smile": ["lip_corner_puller_l", "lip_corner_puller_r"],
+    "Jaw opening": ["jaw_drop"],
+    "Brow lift": ["inner_brow_raiser_l", "inner_brow_raiser_r"],
+    "Blink": ["eyes_closed_l", "eyes_closed_r"],
+}
+
+
+def _study(model):
+    """Precompute a bounded OpenXR study. No checkpoint or texture is embedded."""
+    from .human import compose
+
+    project = dict(schema="kinetiq.human/1", variant="openxr_head",
+                   identity={"head_000": -1.65, "head_001": .9},
+                   target={"head_000": 1.7, "head_002": -1.3}, mix=0)
+    a, b = [compose(dict(project, mix=t), model=model) for t in (0, 1)]
+    data = json.loads(_pack(a, b))
+    lo, hi = a.vertices.min(0), a.vertices.max(0)
+    scale = float((hi-lo).max())
+    data.update(center=((lo+hi)/2).tolist(), scale=scale, layers=[],
+                channels=_CHANNELS, project=project)
+    for names in _CHANNELS.values():
+        pair = []
+        for t, mesh in enumerate((a, b)):
+            active = compose(dict(project, mix=t, expression=dict.fromkeys(names, 1)), model=model)
+            offset = (active.vertices - mesh.vertices) / scale
+            if np.abs(offset).max() > 1:
+                raise ValueError("Expression exceeds display range")
+            pair.append(_encode(np.rint(offset * 32767), "<i2"))
+        data["layers"].append(pair)
+    return data
+
+
+def editor(path: str | Path, *, model=None):
+    """Build a portable OpenXR Head editor from ten real parameter evaluations."""
+    from .shape import ShapeConfig, load_shape
+    path = Path(path)
+    if path.suffix.lower() != ".html" or path.exists():
+        raise ValueError("Choose a fresh .html file")
+    if model is None:
+        model = load_shape(ShapeConfig("openxr_head"))
+    template = files("kinetiq").joinpath("atelier.html").read_text("utf8")
+    script = files("kinetiq").joinpath("studio.js").read_text("utf8")
+    data = json.dumps(_study(model), separators=(",", ":"))
+    with path.open("x", encoding="utf8") as stream:
+        stream.write(template.replace("/*RENDERER*/", script).replace("/*MESH*/", data))

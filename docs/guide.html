@@ -22,7 +22,7 @@ kinetiq capabilities</code></pre>
 <p>Head is a parametric model. Each named coefficient changes part of its geometry. This recipe uses a few of those coefficients. Run it once per new output path.</p>
 <pre><code>kinetiq inspect head --names
 kinetiq run --output head.glb --preview head.html &lt; examples/head.json</code></pre>
-<p>In PowerShell pipe <code>Get-Content -Raw examples/head.json</code> to <code>kinetiq run --preview head.html</code>. Open the resulting HTML. Drag to rotate, use + and − to zoom, then switch to Topology to see the triangulation. Try the <a href="index.html#studio">identity slider</a> with two precomputed heads.</p>
+<p>In PowerShell pipe <code>Get-Content -Raw examples/head.json</code> to <code>kinetiq run --preview head.html</code>. Open the resulting HTML. Drag to rotate, use + and − to zoom, then switch to Topology to see the triangulation. Open the <a href="atelier.html">expression study</a> to blend identities, adjust facial controls and save an editable project. Pipe the saved JSON into the same CLI command.</p>
 <h2>02 · Pose a body</h2>
 <p>The preview uses bone-aligned local rotations. Inspect the joint names before addressing one by index. This example rotates the root about its local Y axis.</p>
 <pre><code>import numpy as np
@@ -42,6 +42,6 @@ python examples/portrait.py</code></pre>
 <p>The SDK delegates geometry to <a href="head/index.html">Head</a> and <a href="body/index.html">Body</a>. <a href="prediction/index.html">Perception</a> estimates parameters for Head. Studio consumes mesh data directly. No Finalverse account or service is required.</p>
 <p>For an agent, read <code>kinetiq capabilities</code>. Choose coefficients from <code>kinetiq inspect head --names</code> and send a recipe to <code>kinetiq run</code> on standard input. The host chooses the cache and output files.</p>
 <h2 id="roadmap">Research directions</h2>
-<p>Longer-term work includes identity-conditioned generation, supervised agent workflows and real-time embodiment. These remain research proposals. The existing Body preview produces geometry and has no trained pose correctives.</p>
+<p>Use the agent extra and kinetiq-mcp for local tool discovery. Live embodiment and learned v4 priors remain research proposals. The existing Body preview produces geometry and has no trained pose correctives.</p>
 <p><a href="https://github.com/finalverse/kinetiq">Source and community ↗</a> &nbsp; · &nbsp; <a href="index.html">Return to KINETIQ</a></p>
 </main></body></html>

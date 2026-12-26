@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expression study · KINETIQ Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#151a20;--paper:#f6f5f0;--orange:#ff7048;--muted:#636969;--line:#d8d9d4}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(340px,29vw,426px)}
+header,.row,.brand,.tools,nav,.readout{display:flex;align-items:center;gap:10px}
+header,.row,.readout{justify-content:space-between}
+header{grid-column:1/-1;padding:15px 27px;background:#11151a;border-bottom:1px solid #ffffff20}
+.brand{letter-spacing:.09em;font-size:18px;font-weight:730}
+.brand svg{width:32px}
+.brand span{font-weight:400;letter-spacing:-.02em;color:#cad1d3;border-left:1px solid #50545b;padding-left:16px;margin-left:6px}
+button{color:inherit;font:inherit;font-size:14px;font-weight:550;background:none;padding:10px 15px;cursor:pointer;border:1px solid #ffffff36;border-radius:8px;transition:background .16s}
+button:hover{background:#ffffff14}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #1ca6da;outline-offset:4px}
+.primary{background:var(--orange);color:#14181c;border-color:transparent}
+.primary:hover{background:#ff956d}
+.tools small{color:#c6d1d2;margin-right:10px}
+.tools small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#81d8b2;margin-right:8px}
+section{position:relative;min-height:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 44%,#394451,#232b34 54%,#191f26)}
+section:before{content:"";position:absolute;inset:0;background:radial-gradient(#bac6d533 1px,transparent 1px) center/22px 22px;mask-image:radial-gradient(ellipse,transparent 38%,black);z-index:-1}
+section:after{content:"";position:absolute;left:34%;width:32%;height:5%;bottom:11%;background:#090e16aa;filter:blur(19px);border-radius:50%;z-index:-1}
+canvas{display:block;position:absolute;inset:5% 0 9%;width:100%;height:86%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.readout,nav,[data-key]{position:absolute;left:26px;right:26px}
+.readout{top:22px;pointer-events:none}
+.readout div{pointer-events:auto}
+small,output,.meta,.marker{font:12px ui-monospace,"SFMono-Regular",Consolas,monospace}
+.marker{color:#c7d0db;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+nav{justify-content:center;bottom:24px;gap:3px;background:#10161ce8;border:1px solid #64707c70;border-radius:12px;margin:auto;width:max-content;max-width:96%;padding:5px}
+nav button{border-color:transparent;color:#c9d3dd}
+nav button[aria-pressed=true]{background:#e9edea;color:var(--ink)}
+[data-key]{bottom:94px;margin:auto;width:192px;font-size:12px;text-align:center;color:#fff}
+[data-key]:after{content:"";display:block;margin:6px auto;height:5px;background:linear-gradient(90deg,#192b42,#29c7ca 48%,#ffca45 72%,#ff3d14);border-radius:4px}
+aside{background:var(--paper);color:var(--ink);overflow:auto;padding:clamp(22px,2.2vw,34px);display:flex;flex-direction:column}
+.meta{font-size:11px;letter-spacing:.12em;font-weight:bold;color:#934120}
+h1{font-size:clamp(26px,2.15vw,34px);letter-spacing:-.05em;font-weight:600;margin:9px 0}
+h2{font-size:16px;font-weight:640;letter-spacing:-.015em;margin:0}
+p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+fieldset{min-width:0;padding:20px 0 0;border:0;border-top:1px solid var(--line);margin:21px 0 0}
+aside button{border:1px solid #c4c7c2;padding:9px 14px}
+aside button:hover{background:#e3e4df}
+label{display:block;margin-top:15px;font-size:14px}
+output{font-variant-numeric:tabular-nums;color:#373d41}
+input[type=range]{display:block;appearance:none;width:100%;cursor:pointer;background:linear-gradient(to right,#ea5e36 var(--progress),#d9dcd6 var(--progress)) center/100% 4px no-repeat;height:24px;margin:2px 0}
+input::-webkit-slider-thumb{appearance:none;background:#252b31;border:2px solid white;border-radius:50%;width:17px;height:17px;box-shadow:0 1px 3px #0003}
+input::-moz-range-thumb{background:#252b31;border:2px solid white;border-radius:50%;width:14px;height:14px}
+.text{border:0;padding:4px;color:#545a60;font-size:13px}
+footer{margin-top:auto;padding-top:22px}
+footer button{flex:1}
+[role=status]{min-height:37px;font-size:12px;line-height:1.5;color:#50595b;margin-top:13px}
+@media(max-width:760px){
+main{height:auto;grid-template-columns:100%;grid-template-rows:auto clamp(355px,50svh,540px) auto}
+header{padding:11px 14px}
+.tools small,.brand span{display:none}
+.brand{font-size:15px;gap:4px}
+.brand svg{width:25px}
+nav{left:0;right:0;bottom:11px}
+button{padding:8px 10px;font-size:13px}
+.readout{top:12px;left:14px;right:14px}
+.marker{font-size:10px}
+canvas{top:8%;height:79%}
+[data-key]{bottom:61px}
+section{position:sticky;top:0;z-index:1}
+aside{overflow:visible}
+}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 100 100" fill="#ff7048" aria-hidden="true"><circle cx="31" cy="19" r="12"/><path d="M9 40H30L23 72Q20 85 6 90ZM30 87L37 53Q40 39 51 32L84 10L94 25L58 49L85 87H61L45 62Q42 82 30 87Z"/></svg>KINETIQ<span>Studio</span></div>
+<div class="tools"><small>Local session</small><button data-reset>Reset</button><button class="primary" id="export">Export OBJ ↓</button></div></header>
+<section aria-label="Model viewport">
+<canvas tabindex="0" aria-label="Interactive mesh. Drag or press arrows to rotate. Scroll or use plus and minus to zoom."></canvas>
+<div class="readout"><span class="marker">OpenXR Head &nbsp; / &nbsp; v4.0</span><div><button data-angle="0">Front</button> <button data-angle="-1.5707963">Profile</button></div></div>
+<div data-key hidden>0 – 20 mm+ from neutral A</div>
+<nav aria-label="Shading"><button data-mode="0">Surface</button><button data-mode="1">Topology</button><button data-mode="2">Points</button><button data-mode="3">Change</button></nav>
+</section>
+<aside>
+<div class="meta">SHAPE &nbsp; / &nbsp; 01</div>
+<h1>Expression study</h1>
+<p>17,821 vertices &nbsp;·&nbsp; 35,324 triangles</p>
+<fieldset aria-label="Identity">
+<div class="row"><h2>Identity</h2><button class="text" id="compare" aria-pressed="false">Show neutral A</button></div>
+<label><span class="row">Blend A → B <output data-value="mix"></output></span>
+<input type="range" id="mix" min="0" max="100" value="35"></label>
+</fieldset>
+<fieldset id="expression" aria-label="Expression">
+<div class="row"><h2>Expression</h2><button class="text" id="neutral">Clear</button></div>
+</fieldset>
+<footer>
+<div class="row"><button id="open">Load project</button><button id="save">Save project</button></div>
+<input type="file" accept=".json" hidden>
+<div role="status">Drag to orbit. Scroll to zoom. Save a project for full precision in the SDK. OBJ uses display geometry.</div>
+</footer>
+</aside></main>
+<script>
+/*RENDERER*/
+const study=/*MESH*/;
+const select=s=>document.querySelector(s);
+const groups=Object.entries(study.channels);
+const controls=groups.map(([name],i)=>{
+  const label=document.createElement('label');
+  label.innerHTML='<span class="row">'+name+' <output data-value="s'+i+'"></output></span>'+
+    '<input type="range" data-channel id="s'+i+'" min="0" max="100" value="'+[48,7,12,0][i]+'">';
+  select('#expression').append(label);
+  return label.querySelector('input');
+});
+const statusLine=select('[role=status]');
+function start(){
+  const editor=KinetiqStudio(select('main'),study,{yaw:-.42,pitch:.035,zoom:1.82});
+  if(!editor)throw Error();
+  const compare=select('#compare');
+  function reference(on){
+    compare.setAttribute('aria-pressed',on);
+    compare.textContent=on?'Return to edit':'Show neutral A';
+    editor.compare(on);
+  }
+  compare.onclick=()=>reference(compare.ariaPressed!=='true');
+  select('[data-reset]').addEventListener('click',()=>reference(false));
+  for(const control of [select('#mix'),...controls])control.addEventListener('input',()=>reference(false));
+  select('#neutral').onclick=()=>{controls.forEach(c=>c.value=0);reference(false);editor.refresh()};
+  function download(data,name){
+    const link=document.createElement('a');
+    link.download=name;
+    link.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+    link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    statusLine.textContent='Prepared '+name+' for download.';
+  }
+  select('#export').onclick=()=>download(editor.obj(),'kinetiq-display.obj');
+  select('#save').onclick=()=>{
+    const expression={};
+    const comparing=compare.ariaPressed==='true';
+    groups.forEach(([,names],i)=>names.forEach(n=>expression[n]=comparing?0:+controls[i].value/100));
+    const project={...study.project,mix:comparing?0:+select('#mix').value/100,expression};
+    download(JSON.stringify(project,null,2),'kinetiq-project.json');
+  };
+  const input=select('input[type=file]');
+  select('#open').onclick=()=>input.click();
+  input.onchange=async()=>{
+    try{
+      const file=input.files[0];
+      if(!file||file.size>16384)throw Error();
+      const {mix,expression,...other}=JSON.parse(await file.text());
+      const {mix:unused,...expected}=study.project;
+      const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&
+        !Array.isArray(a)&&Object.keys(a).length===Object.keys(b).length&&
+        Object.keys(b).every(key=>Object.hasOwn(a,key)&&same(a[key],b[key])));
+      const valid=n=>typeof n==='number'&&n>=0&&n<=1&&Math.round(n*100)/100===n;
+      const names=groups.flatMap(([,keys])=>keys);
+      if(!same(other,expected)||!valid(mix)||!expression||Object.keys(expression).length!==names.length||
+          names.some(n=>!valid(expression[n]))||
+          groups.some(([,keys])=>keys.some(n=>expression[n]!==expression[keys[0]])))throw Error();
+      controls.forEach((c,i)=>c.value=Math.round(expression[groups[i][1][0]]*100));
+      select('#mix').value=Math.round(mix*100);reference(false);editor.refresh();
+      statusLine.textContent='Loaded project. Use the SDK for full precision.';
+    }catch{statusLine.textContent='Choose a JSON project saved by this expression study.'}
+    input.value='';
+  };
+}
+try{start()}catch{
+  statusLine.textContent='Studio could not start. Enable WebGL 2 and reload.';
+  document.querySelectorAll('input,button').forEach(el=>el.disabled=true);
+}
+</script></html>

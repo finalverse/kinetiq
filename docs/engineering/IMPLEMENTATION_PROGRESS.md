@@ -57,3 +57,8 @@
   OpenXR Head, report, HTML and GLB. All six synthetic portrait stages
   completed with 729 correspondences. Median projected GLR/GMR discrepancy
   was 16.05 px. This is cross-model agreement. 56 offline tests passed.
+- Built a portable Studio expression editor from ten OpenXR model evaluations.
+  Verified all five sliders, comparison, camera presets, OBJ export, JSON load,
+  invalid-project recovery and reset in offline Chrome at 1390 and 390 px.
+  Compared the initial display OBJ with the saved project evaluated by the SDK.
+  Inspected both widths and softened blown highlights before rerunning.
