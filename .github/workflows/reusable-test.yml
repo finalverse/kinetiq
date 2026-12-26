@@ -41,7 +41,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: "pip"
 
-      - name: Install google-gnm package
+      - name: Install finalverse-kinetiq package
         env:
           EXTRAS: ${{ inputs.extras }}
         run: |

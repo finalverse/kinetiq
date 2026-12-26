@@ -7,3 +7,7 @@
   OpenGL loader and Homebrew LLVM. Downloaded v4 Head, Body and GLR Edge to
   a separate cache and checked dimensions.
 - Created feat/finalverse-kinetiq-rebrand. Kept both origins and main intact.
+- Reframed guides, example entry points, notebooks, workflow names and package
+  metadata. Retained scientific filenames where they are APIs. Drew a vector
+  identity and rendered 12 PNG counterparts. Verified the upstream media
+  archive digest and both HTTP and Kaggle loads for GLR Edge and GMR Large.

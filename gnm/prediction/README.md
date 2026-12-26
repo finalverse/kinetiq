@@ -1,25 +1,27 @@
-# GNM Prediction
+# KINETIQ Perception
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/google/gnm/blob/main/LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://github.com/google/gnm/blob/main/pyproject.toml)
+[Finalverse KINETIQ](../../README.md) · [SDK reference](../../docs/SDK.md) · [Installation](../../docs/INSTALLATION.md)
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/finalverse/kinetiq/blob/main/LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://github.com/finalverse/kinetiq/blob/main/pyproject.toml)
 [![Report](https://img.shields.io/badge/Report-Coming_Soon-lightgrey.svg)](#citation)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google/gnm/blob/main/gnm/prediction/demos/gnm_prediction_demo.ipynb)
-[![CI Linux](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml)
-[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml)
-[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml)
-[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/finalverse/kinetiq/blob/main/gnm/prediction/demos/gnm_prediction_demo.ipynb)
+[![CI Linux](https://github.com/finalverse/kinetiq/actions/workflows/ci-prediction-linux.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/ci-prediction-linux.yml)
+[![CI macOS](https://github.com/finalverse/kinetiq/actions/workflows/ci-prediction-macos.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/ci-prediction-macos.yml)
+[![CI Windows](https://github.com/finalverse/kinetiq/actions/workflows/ci-prediction-windows.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/ci-prediction-windows.yml)
+[![Lint](https://github.com/finalverse/kinetiq/actions/workflows/lint.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/lint.yml)
 
-**GNM Prediction** is an open-source inference and optimization suite for the
-[GNM Ecosystem](https://github.com/google/gnm). It converts unconstrained RGB
+**KINETIQ Perception** is an open-source inference and optimization suite for the
+[Finalverse KINETIQ](https://github.com/finalverse/kinetiq). It converts unconstrained RGB
 images and monocular video into expressive 3D GNM Head meshes.
 
-![GNM Prediction teaser: Input Video to 2D Landmarks, Fitted 3D GNM Head, and OpenXR Character](assets/teaser.png)
+![KINETIQ Perception teaser: Input Video to 2D Landmarks, Fitted 3D GNM Head, and OpenXR Character](assets/teaser.png)
 
 ## Key Features
 
 This release includes four composable components built around GNM Head:
 
-* **GNM Landmarks Regressor (GLR):** Our landmark models predict
+* **GNM Landmarks Regressor (GLR):** The GLR models predict
   729 dense 2D facial and intraoral landmarks with per-point uncertainty
   estimates. Choose between the high-accuracy `vit_large` preset and the
   lightweight `edge_xxs` preset. An uncertainty-guided tracker follows the face
@@ -46,7 +48,7 @@ This release includes four composable components built around GNM Head:
 
 The pipeline runs in four stages:
 
-![GNM Prediction pipeline diagram](assets/pipeline.png)
+![KINETIQ Perception pipeline diagram](assets/pipeline.png)
 
 1. **GNM Landmarks Regressor (GLR)** (`LandmarkModel`) predicts dense 2D
    landmarks from an image or video.
@@ -59,7 +61,7 @@ The pipeline runs in four stages:
 
 ## Data Provenance and Privacy
 
-* **Consented and Synthetic Data Only:** All GNM Prediction models use only
+* **Consented and Synthetic Data Only:** All KINETIQ Perception models use only
   consented or synthetic data. The pipelines that generate landmarks and process
   data follow the same rule. No non-consented data was used.
 * **Non-Identifying Representation:** GNM Head represents general 3D head
@@ -87,32 +89,32 @@ downloads and caches the `.tflite` model.
 
 ## Installation
 
-The root `google-gnm` package requires **Python 3.12+** (tested on **Python
+The root `finalverse-kinetiq` package requires **Python 3.12+** (CI targets **Python
 3.12** and **3.13**). See the
-[root README](https://github.com/google/gnm/blob/main/README.md#installation)
+[root README](https://github.com/finalverse/kinetiq/blob/main/README.md#installation)
 for additional environment options.
 
 1. Create and activate a Python 3.12 virtual environment (for example, with
    `mamba`, `conda`, `venv`, or `uv`):
 
    ```bash
-   mamba create -n gnm python=3.12
-   mamba activate gnm
+   mamba create -n kinetiq python=3.12
+   mamba activate kinetiq
    ```
 
-2. Clone the repository and install `google-gnm` with the `[predict-all]` extra
+2. Clone the repository and install `finalverse-kinetiq` with the `[predict-all]` extra
    (which includes JAX and Mitsuba for rendering 3D meshes in the examples and
    `GNMMeshVisualizer`):
 
    ```bash
-   git clone https://github.com/google/gnm.git
-   cd gnm
+   git clone https://github.com/finalverse/kinetiq.git
+   cd kinetiq
    pip install -e ".[predict-all]"
    ```
 
 ### Runtime Prerequisites (LLVM and `ffmpeg`)
 
-GNM Prediction uses Mitsuba for 3D mesh and avatar rendering
+KINETIQ Perception uses Mitsuba for 3D mesh and avatar rendering
 (`GNMMeshVisualizer`, `GNMStudioVisualizer`, `OpenXRAvatarVisualizer`, and the
 GMR and Fitter examples). By default, Mitsuba runs on Dr.Jit's `llvm_ad_rgb` CPU
 backend, which requires LLVM (unless you pass `device=RenderDevice.GPU` on an
@@ -135,7 +137,7 @@ NVIDIA CUDA GPU):
   in `libllvm-c19`, not `libllvm19`, and places it on `PATH` by default):
 
   ```powershell
-  mamba install -n gnm -c conda-forge libllvm-c19
+  mamba install -n kinetiq -c conda-forge libllvm-c19
   ```
 
   If needed, set
@@ -145,7 +147,7 @@ NVIDIA CUDA GPU):
   `$env:DRJIT_LIBLLVM_PATH = "C:\Program Files\LLVM\bin\LLVM-C.dll"`.
 * **Video I/O:** The video examples use `mediapy`, which requires `ffmpeg` on
   `PATH` (e.g., `brew install ffmpeg` on macOS, `sudo apt-get install ffmpeg` on
-  Ubuntu/Debian, or `mamba install -n gnm -c conda-forge ffmpeg` on Windows).
+  Ubuntu/Debian, or `mamba install -n kinetiq -c conda-forge ffmpeg` on Windows).
 * **Kaggle downloads (optional):** Loading checkpoints with
   `GNMRemoteSource.KAGGLE` requires `pip install kagglehub`.
 
@@ -242,7 +244,7 @@ prediction = gmr_model.predict_from_rois(
     camera_to_image=intrinsics.crop([roi]),
 )
 
-# Evaluate the 3D mesh vertices for GNM Head with GNM Shape.
+# Evaluate the 3D mesh vertices for GNM Head with KINETIQ Shape.
 gnm_model = gnm_numpy.GNM.from_remote(
     version=gnm_numpy.GNMMajorVersion.V4,
     variant=gnm_numpy.GNMVariant.HEAD,
@@ -270,7 +272,7 @@ expression, and pose. To refine a fit against dense 2D landmarks, combine
 
 * **Single image:** [fit_gnm_to_image.py](examples/fit_gnm_to_image.py)
 * **Video:** [fit_gnm_to_video.py](examples/fit_gnm_to_video.py)
-* **Interactive notebook:** [gnm_prediction_demo.ipynb](demos/gnm_prediction_demo.ipynb) (under `demos/`) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google/gnm/blob/main/gnm/prediction/demos/gnm_prediction_demo.ipynb)
+* **Interactive notebook:** [gnm_prediction_demo.ipynb](demos/gnm_prediction_demo.ipynb) (under `demos/`) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/finalverse/kinetiq/blob/main/gnm/prediction/demos/gnm_prediction_demo.ipynb)
 
 The Fitter defines four scenarios in
 `gnm.prediction.fitter.scenarios.scenario.Scenario` with matching stage presets
@@ -291,8 +293,8 @@ into
 (`XR_ANDROID_face_tracking`, in `[0, 1]`). It runs a lightweight (~2.7 MB)
 TFLite model on outputs from either `GMRModel` or `FirstOrderFitter`, for single
 frames or batched videos. See the
-[conversion README](https://github.com/google/gnm/blob/main/gnm/shape/conversion/README.md) and the
-[OpenXR Expression Mapper model card](https://github.com/google/gnm/blob/main/gnm/shape/conversion/models/cards/v4/openxr_expression_mapper.md)
+[conversion README](https://github.com/finalverse/kinetiq/blob/main/gnm/shape/conversion/README.md) and the
+[OpenXR Expression Mapper model card](https://github.com/finalverse/kinetiq/blob/main/gnm/shape/conversion/models/cards/v4/openxr_expression_mapper.md)
 for details.
 
 ```python
@@ -423,7 +425,7 @@ gnm/prediction/
 │   ├── detectors/              # Iterative and sliding-window detectors and NMS
 │   ├── metadata/               # Model schema and metadata parsers
 │   └── trackers/               # Uncertainty-guided video trackers
-├── gnm_loader.py               # GNM Shape loader that registers vertex groups
+├── gnm_loader.py               # KINETIQ Shape loader that registers vertex groups
 └── README.md                   # Overview, quick start, and example guide
 ```
 
@@ -434,15 +436,15 @@ Report coming soon.
 ## Contributing
 
 We welcome patches and contributions. See
-[CONTRIBUTING.md](https://github.com/google/gnm/blob/main/CONTRIBUTING.md) for
+[CONTRIBUTING.md](https://github.com/finalverse/kinetiq/blob/main/CONTRIBUTING.md) for
 guidelines on submitting pull requests.
 
 ## License
 
 This project is licensed under the Apache License, Version 2.0. See the
-[LICENSE](https://github.com/google/gnm/blob/main/LICENSE) file for details.
+[LICENSE](https://github.com/finalverse/kinetiq/blob/main/LICENSE) file for details.
 
 ## Changelog
 
-* **Coming soon:** Technical report for GNM Prediction.
-* **2026-12:** Initial release of GNM Prediction for GNM Head.
+* **Coming soon:** Technical report for KINETIQ Perception.
+* **2026-12:** Initial release of KINETIQ Perception for GNM Head.

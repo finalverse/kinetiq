@@ -1,4 +1,4 @@
-# GNM Fitter Sample Media (Synthetic GenAI)
+# KINETIQ Perception · Fitter Sample Media (Synthetic GenAI)
 
 This directory contains synthetic portrait videos and extracted frames generated
 with Google Veo for demonstrating and testing GNM 2D landmark prediction, 3D

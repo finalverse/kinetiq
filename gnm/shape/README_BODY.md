@@ -1,6 +1,8 @@
-# GNM Body: Generative aNthropometric Model of the Human Body
+# KINETIQ Shape · Body preview
 
-**License:** [Apache 2.0](https://github.com/google/gnm/blob/main/LICENSE) • **Python:** [3.12+](https://github.com/google/gnm/blob/main/pyproject.toml) • **Webpage:** [google.github.io/GNM/body](https://google.github.io/GNM/body/index.html) • **Package:** [GNM Shape](README.md)
+[Finalverse KINETIQ](../../README.md) · [SDK reference](../../docs/SDK.md) · [Installation](../../docs/INSTALLATION.md)
+
+**License:** [Apache 2.0](https://github.com/finalverse/kinetiq/blob/main/LICENSE) • **Python:** [3.12+](https://github.com/finalverse/kinetiq/blob/main/pyproject.toml) • **Upstream demo:** [google.github.io/GNM/body](https://google.github.io/GNM/body/index.html) • **Package:** [KINETIQ Shape](README.md)
 
 **GNM Body** is an initial, purely linear, differentiable 3D parametric model of
 the full human body, head/face, and hands in one unified rig, extending
@@ -11,7 +13,7 @@ procedural swing-twist deformation rig across **NumPy**, **JAX**, **PyTorch**,
 and **TensorFlow** under the **Apache 2.0** license.
 
 <p align="center">
-  <img src="assets/readme/gnm_body_demo.gif" alt="Animated GNM Body meshes deforming across skeleton, body shape, and pose">
+  <img src="assets/readme/kinetiq_body_demo.gif" alt="Animated GNM Body meshes deforming across skeleton, body shape, and pose">
 </p>
 
 ## Key Features
@@ -30,8 +32,8 @@ and **TensorFlow** under the **Apache 2.0** license.
 
 ## Quick Start
 
-See the [GNM Shape README](README.md#installation-instructions) or
-[root README](https://github.com/google/gnm/blob/main/README.md#installation)
+See the [KINETIQ Shape README](README.md#installation-instructions) or
+[root README](https://github.com/finalverse/kinetiq/blob/main/README.md#installation)
 for installation instructions.
 
 ### Loading and Evaluating the Model
@@ -246,6 +248,6 @@ runs locally without telemetry.
 ## Contributing & License
 
 Contributions are welcome (see
-[CONTRIBUTING.md](https://github.com/google/gnm/blob/main/CONTRIBUTING.md)).
+[CONTRIBUTING.md](https://github.com/finalverse/kinetiq/blob/main/CONTRIBUTING.md)).
 Licensed under the Apache License, Version 2.0
-([LICENSE](https://github.com/google/gnm/blob/main/LICENSE)).
+([LICENSE](https://github.com/finalverse/kinetiq/blob/main/LICENSE)).

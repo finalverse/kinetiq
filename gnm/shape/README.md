@@ -1,11 +1,13 @@
-# GNM Shape
+# KINETIQ Shape
 
-[![CI Linux](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml)
-[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml)
-[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml)
-[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml)
+[Finalverse KINETIQ](../../README.md) · [SDK reference](../../docs/SDK.md) · [Installation](../../docs/INSTALLATION.md)
 
-**GNM** is a state-of-the-art parametric 3D statistical model of the human head
+[![CI Linux](https://github.com/finalverse/kinetiq/actions/workflows/ci-shape-linux.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/ci-shape-linux.yml)
+[![CI macOS](https://github.com/finalverse/kinetiq/actions/workflows/ci-shape-macos.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/ci-shape-macos.yml)
+[![CI Windows](https://github.com/finalverse/kinetiq/actions/workflows/ci-shape-windows.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/ci-shape-windows.yml)
+[![Lint](https://github.com/finalverse/kinetiq/actions/workflows/lint.yml/badge.svg)](https://github.com/finalverse/kinetiq/actions/workflows/lint.yml)
+
+**KINETIQ Shape** builds on GNM, a parametric 3D statistical model of the human head
 and body, learned from a large dataset of 3D scans. It provides fine-grained
 control over body and facial identity, facial expressions, and head and body
 pose. This package contains the core NumPy, JAX, PyTorch, and TensorFlow based
@@ -20,15 +22,15 @@ mapping, limitations, and citations, see the dedicated model guides:
 *   **[GNM Head](README_HEAD.md)** — High-fidelity parametric 3D statistical
     model of the human head with controllable facial skin, eyeballs, teeth, and
     tongue, plus semantic parameter sampling and interactive demos
-    ([Webpage](https://google.github.io/GNM/head/index.html) ·
+    ([Upstream demo](https://google.github.io/GNM/head/index.html) ·
     [Technical Report](https://arxiv.org/abs/2607.23687)).
 *   **[GNM Body (Preview)](README_BODY.md)** — Unified, purely linear 3D
     parametric model of the full human body, head/face, and hands with decoupled
     skeletal and soft-tissue identity, facial expressions, and an articulated
-    swing-twist rig ([Webpage](https://google.github.io/GNM/body/index.html)).
+    swing-twist rig ([Upstream demo](https://google.github.io/GNM/body/index.html)).
 
 <p align="center">
-  <img src="assets/readme/gnm_shape_teaser.gif" alt="Animated GNM Head and GNM Body meshes deforming across identity, expression, and pose">
+  <img src="assets/readme/kinetiq_shape_teaser.gif" alt="Animated GNM Head and GNM Body meshes deforming across identity, expression, and pose">
 </p>
 
 ## Project Structure
@@ -64,22 +66,22 @@ gnm/shape/
 ├── gnm_utils.py            # General shape model utility helpers
 ├── gnm_xnp.py              # Generic etils.enp-backed GNM implementation
 ├── semantic_sampler.py     # Semantic parameter sampling (identities/expressions)
-├── README.md               # GNM Shape overview, installation, and getting started
+├── README.md               # KINETIQ Shape overview, installation, and getting started
 ├── README_BODY.md          # GNM Body model guide and specification
 └── README_HEAD.md          # GNM Head model guide, demos, and specification
 ```
 
 ## Installation Instructions
 
-See the [root README](https://github.com/google/gnm/blob/main/README.md#1-environment)
+See the [root README](https://github.com/finalverse/kinetiq/blob/main/README.md#installation)
 for environment setup.
 
 Clone the repository and install the package using `pip` into your active
 environment. You can install only the backend frameworks you need:
 
 ```bash
-git clone https://github.com/google/gnm.git
-cd gnm
+git clone https://github.com/finalverse/kinetiq.git
+cd kinetiq
 ```
 
 *   **Core (NumPy + TensorFlow only):**
@@ -106,7 +108,7 @@ cd gnm
     pip install -e ".[mitsuba]"
     ```
 
-*   **All GNM Shape backends and Mitsuba:**
+*   **All KINETIQ Shape backends and Mitsuba:**
 
     ```bash
     pip install -e ".[shape-all]"
@@ -120,7 +122,7 @@ cd gnm
 
 ## Getting Started
 
-### Loading the GNM Model
+### Loading Shape through the research API
 
 The core models can be loaded as follows. Model weights are downloaded
 automatically on first use from remote CDNs (such as Hugging Face Hub or
@@ -213,10 +215,10 @@ specifications, interactive demos, UV mapping, limitations, and citations:
 
 ## Contributing
 We'd love to accept your patches and contributions to this project! See
-[CONTRIBUTING.md](https://github.com/google/gnm/blob/main/CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/finalverse/kinetiq/blob/main/CONTRIBUTING.md)
 for more information on how to get started and how we handle external
 contributions.
 
 ## License
 This project is licensed under the Apache License, Version 2.0. See the
-[LICENSE](https://github.com/google/gnm/blob/main/LICENSE) file for details.
+[LICENSE](https://github.com/finalverse/kinetiq/blob/main/LICENSE) file for details.

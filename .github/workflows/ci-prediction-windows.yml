@@ -1,4 +1,4 @@
-name: Prediction Windows
+name: KINETIQ Perception · Windows
 
 on:
   push:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   prediction-windows:
-    name: Prediction Windows
+    name: KINETIQ Perception · Windows
     uses: ./.github/workflows/reusable-test.yml
     with:
       os: windows-latest
