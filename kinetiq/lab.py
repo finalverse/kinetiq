@@ -52,7 +52,16 @@ def server(page, engine, *, handle=operation, limit=4096):
             self.end_headers()
             self.wfile.write(data)
 
+        def discard_small_body(self):
+            # Unread bytes can turn a normal close into a TCP reset on Windows.
+            # Never parse rejected input, or drain an unbounded or chunked stream.
+            raw = self.headers.get("Content-Length", "")
+            if ("Transfer-Encoding" not in self.headers and len(raw) <= 5 and
+                    raw.isascii() and raw.isdecimal() and int(raw) <= 8192):
+                self.rfile.read(int(raw))
+
         def do_GET(self):
+            self.discard_small_body()
             if self.headers.get("Host") != host or self.path != route:
                 return self.reply(404)
             self.reply(200, content, "text/html;charset=utf-8")
@@ -61,10 +70,12 @@ def server(page, engine, *, handle=operation, limit=4096):
             if (self.headers.get("Host") != host or self.headers.get("Origin") != origin
                     or self.headers.get("Content-Type") != "application/json"
                     or not secrets.compare_digest(self.headers.get("X-Studio", "").encode(), token.encode())):
+                self.discard_small_body()
                 return self.reply(403)
             try:
                 size = int(self.headers.get("Content-Length", "0"))
                 if not 0 < size <= limit or "Transfer-Encoding" in self.headers:
+                    self.discard_small_body()
                     return self.reply(413)
                 result = handle(engine, self.path, json.loads(self.rfile.read(size)))
                 payload = json.dumps(result, allow_nan=False, separators=(",", ":")).encode()

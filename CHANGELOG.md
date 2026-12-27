@@ -1,5 +1,12 @@
 # Change history
 
+## Finalverse KINETIQ 0.6.0.dev0 · The Last Ferry
+
+- Add a shared native roster, local decision barriers and a bounded two-person carry.
+- Verify signed receipts and motion against an external progress witness.
+- Freeze 32 matched cases and compare local model choices with deterministic utility.
+- Add an offline 3D review and disposable trial launcher. Keep v1 available.
+
 ## Finalverse KINETIQ 0.5.0.dev0 · Research preview
 
 - Add World Studio for a private pair, reversible lighting trials and two isolated editions.

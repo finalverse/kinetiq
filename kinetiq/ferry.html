@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>The Last Ferry · Kinetiq World Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d191e;color:#edece1;font:14px/1.5 system-ui,sans-serif;--sun:#ffca82;--line:#304148;--mint:#91e2c8}
+header,footer,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{padding:14px 22px;border-bottom:1px solid var(--line);justify-content:space-between}
+strong,small,.eyebrow{font:600 11px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint)}
+strong{color:white;letter-spacing:3px}h1,h2,p{margin:0}h1,h2{font:normal 25px Georgia,serif}h1{border-left:1px solid #506169;padding-left:16px;margin-left:6px}
+button,select{font:inherit;color:inherit;border:1px solid #40565c;border-radius:7px;background:#16262d;padding:8px 12px;cursor:pointer}select{max-width:100%}button:hover,button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}button:disabled{opacity:.5;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px}#stage{height:calc(100dvh - 161px);min-height:480px;position:relative;overflow:hidden;background:#234052}
+canvas{display:block}#view{width:100%;height:100%;touch-action:none}#timer,#tag,#caption,#loading{position:absolute;background:#0c191eee;top:18px;left:18px;border-radius:10px;padding:10px 15px;pointer-events:none}
+#clock{font:30px ui-monospace,monospace;color:var(--sun)}#tag{left:auto;right:18px}#caption{top:auto;bottom:20px;max-width:90%;font-size:16px}#caption b{display:block;font:26px Georgia,serif;color:var(--sun);margin-bottom:5px}
+#loading{top:44%;left:30%}aside{padding:20px;border-left:1px solid var(--line);display:flex;gap:14px;flex-direction:column}
+article{padding-top:12px;border-top:1px solid var(--line)}#map{width:100%;height:158px;background:#142831;border-radius:8px;margin-top:6px}
+#count{font-size:22px;color:var(--sun)}#event,#seen,#job{margin-top:5px;color:#c3d0cf}#event{min-height:42px}footer{border-top:1px solid var(--line);padding:16px 22px}input{flex:1;min-width:120px;accent-color:var(--sun)}#play{background:var(--sun);color:#0c191e;min-width:80px}
+#tick{font:14px monospace}#forks{margin-top:auto}.note{font-size:12px;color:#a3b7bc}#job{font-size:12px}
+@media(max-width:900px){main{display:flex;flex-direction:column}header,footer,aside{padding:12px}aside{border-left:0}#stage{height:55dvh;min-height:350px}#timer,#tag,#caption{padding:8px;top:10px;left:10px;font-size:12px}#tag{right:10px;left:auto}#clock{font-size:21px}#caption{bottom:10px;top:auto}#caption b{font-size:19px}footer{position:sticky;bottom:0;background:#0d191efa}input{min-width:42%}h1{font-size:21px}#map{height:175px}button,select{padding:7px 10px}}
+</style>
+<header><div class="row"><strong>Kinetiq</strong><h1>The Last Ferry</h1></div>
+<nav><select id="world" aria-label="World"></select><button id="swap">Switch planner</button></nav></header>
+<main><section><div id="stage"><canvas id="view" aria-label="Recorded pier in 3D"></canvas>
+<div id="timer"><small>Departure in</small><div id="clock"></div></div><div id="tag"></div><div id="caption"></div><div id="loading">Preparing eight performers…</div></div>
+<footer><button id="play">Play</button><input id="scrub" aria-label="Replay second" type="range" min="1" max="120" step=".1" value="1"><span id="tick"></span>
+<select id="camera" aria-label="Camera"><option value="lamp">Beacon</option><option value="follow">Follow</option><option value="air">Aerial</option><option value="ferry">Ferry</option></select>
+<button id="route" aria-pressed="true">Routes</button><button id="grip" aria-pressed="false">Grips</button></footer></section>
+<aside><div class="row"><small>On time</small><span id="count"></span></div>
+<div><h2>Matched crossing</h2><canvas id="map" width="600" height="324" aria-label="Synchronized plots of both routes"></canvas>
+<p class="note">Same clock and layout · amber marks the lamp</p></div>
+<article><div class="row"><select id="person" aria-label="Passenger"></select><button id="follow">Follow</button><button id="crew">Crew</button></div>
+<p id="event"></p><p id="seen" class="note"></p></article>
+<article><small>Jump to evidence</small><div class="row" id="jumps"></div></article>
+<article id="forks"><div class="row"><button id="fork">New private trial</button><button id="stop" hidden>Stop</button></div><p id="job"></p>
+<p class="note">Synthetic adults · recorded decisions · interpolated movement · kinematic grip estimates</p></article>
+</aside></main>
+<script>/*ENGINE*/</script>
+<script>const archive=/*DATA*/;</script>
+<script>/*APP*/</script>
+</html>

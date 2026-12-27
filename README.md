@@ -15,6 +15,15 @@ toolkit, built on Google’s open GNM research.
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
 
+## The Last Ferry
+
+**World Studio · 0.6.0.dev0** follows eight synthetic passengers on the same pier.
+Compare two local planners across 32 signed trials. Rewind a commitment, follow
+a traveller and see whether the light helped. The rules planner delivered more
+on-time arrivals in this study. See the [results](docs/engineering/KINETIQ_PHASE_06_REPORT.md)
+and [private replay procedure](docs/engineering/KINETIQ_PHASE_06_VERIFICATION.md).
+The source distribution excludes trial vaults, model files and review media.
+
 ## Meet two residents at Evening Pier
 
 **World Studio · 0.5.0.dev0** is a private experiment with two synthetic
