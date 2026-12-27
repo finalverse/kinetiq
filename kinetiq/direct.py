@@ -70,6 +70,7 @@ def interpret(prompt, *, model="vocabulary", locked=True, base=None, remote=None
         raise ValueError("Unknown adapter")
     current = profile() if base is None else base
     validate(PROFILE, current)
+    current = profile(**current)
     feedback = ""
     for attempt in (1, 2):
         if cancelled():

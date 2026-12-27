@@ -11,11 +11,12 @@ const legs=decode(study.offsets.legs,Float32Array), shoulders=decode(study.offse
 const reference=p.mix>.5?0:1;
 const rest = decode(study.rest, Float32Array), faces = decode(study.faces, Uint16Array);
 const zones = decode(study.zones, Uint8Array), N=rest.length;
-for (const t of tracks) {
+function unpack(t) {
   t.frames=decode(t.frames, Int16Array);
   t.smile=decode(t.smile, Int16Array);
   t.active=decode(t.active, Uint16Array);
 }
+tracks.forEach(unpack);
 const scene=new THREE.Scene(), canvas=$("scene"), camera=new THREE.PerspectiveCamera(27,1,.01,25);
 const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
 renderer.outputEncoding=THREE.sRGBEncoding;
@@ -208,6 +209,7 @@ $("reset").onclick=fit;
 function cancelEdit(){
   if(pending) $("proposal").textContent="Controls changed. Inspect the edit again.";
   pending=null; $("apply").disabled=true;
+  $("receipt").disabled=true; $("result").textContent="";
 }
 for(const name of ["mix","smile","legs","shoulders","seconds","light"]){
   $(name).oninput=e=>{
@@ -257,6 +259,59 @@ $("obj").onclick=()=>{
   for(let i=0;i<faces.length;i+=3) lines.push("f "+(faces[i]+1)+" "+(faces[i+1]+1)+" "+(faces[i+2]+1));
   save("study.obj",lines.join("\n"));
 };
+// The file build has no network permissions. Only the local launcher grants a session.
+if(location.hostname==="127.0.0.1" && location.hash.startsWith("#local=")){
+  const token=location.hash.slice(7);
+  $("model").textContent="Gemma 4 · Local";
+  $("status").textContent="Local Studio";
+  $("proposal").textContent="Describe a greeting. Inspect the proposed edits before applying them.";
+  $("localTools").hidden=false;
+  async function request(path,args){
+    const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Studio":token},
+      body:JSON.stringify(args),signal:AbortSignal.timeout(98000)});
+    if(!response.ok) throw Error("Request rejected");
+    return response.json();
+  }
+  async function guarded(task){
+    const panel=document.querySelector("aside");
+    panel.inert=true;panel.setAttribute("aria-busy","true");
+    try {await task();}
+    catch {cancelEdit();$("proposal").textContent="Check the instruction, Ollama and the local Studio session.";}
+    finally {panel.inert=false;panel.removeAttribute("aria-busy");}
+  }
+  $("plan").onclick=()=>guarded(async()=>{
+    cancelEdit(); $("proposal").textContent="Interpreting with local Gemma…";
+    const response=await request("/plan",{profile:p,prompt:$("prompt").value});
+    const edits=Object.entries(response.explanation.changes);
+    pending=response.profile;
+    const modifies=edits.some(([k,[a,b]])=>["legs","shoulders","mix"].includes(k) && a!==b);
+    $("proposal").textContent=edits.map(([k,[a,b]])=>k+" "+a+" → "+b).join(" · ")+
+      (modifies?". Identity will change.":". Identity preserved.");
+    $("apply").disabled=false;
+  });
+  $("apply").onclick=()=>guarded(async()=>{
+    if(!pending) return;
+    if(pending.wave!==p.wave || pending.turn!==p.turn){
+      $("proposal").textContent="Evaluating new poses…";
+      const data=await request("/motion",{profile:pending});
+      data.tracks.forEach(unpack);
+      tracks.splice(0,2,...data.tracks);
+    }
+    Object.assign(p,pending); sync(); cancelEdit();
+    $("proposal").textContent="Preview applied. Check motion to rehearse the edited profile.";
+  });
+  $("verify").onclick=()=>guarded(async()=>{
+    cancelEdit();
+    $("result").textContent="Checking 25 samples…";
+    const {checkpoint,approval,document:jsonFile}=await request("/check",{profile:p});
+    const repair=checkpoint.repairs.length?" Proposed duration "+checkpoint.profile.seconds+" s.":"";
+    $("result").textContent="25 samples · Peak wrist speed "+checkpoint.wrist_m_s.toFixed(2)+" m/s."+repair+
+      " Face error "+checkpoint.metrics.heldout_mm.toFixed(2)+" mm. Review key "+approval;
+    $("result").style.overflowWrap="anywhere";
+    $("receipt").disabled=false;
+    $("receipt").onclick=()=>save("checkpoint.json",jsonFile);
+  });
+}
 new ResizeObserver(fit).observe(canvas);
 sync();fit();requestAnimationFrame(draw);
 })();

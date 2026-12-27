@@ -13,13 +13,14 @@ Planner → discovery → MCP stdio or Session.call → schema and quota checks
 ```
 
 Read `kinetiq capabilities` offline. The registry in
-[registry.py](../../kinetiq/registry.py) supplies the same ten contracts used
+[registry.py](../../kinetiq/registry.py) supplies the same eleven contracts used
 by the MCP transport and Python dispatcher. Each tool has a version, input
 and output schema, runtime dependencies, resource constraints, error codes and
 model requirements. Only the operator can select a directory or image.
 
 | Path | Ordered steps |
 | --- | --- |
+| Synthetic performance | perform, validate, export. See [the rehearsal workflow](AGENTIC_KINETIQ_2.md) |
 | Generated | load, generate, validate, visualize, export |
 | Reconstructed | analyze, reconstruct, validate, evaluate, visualize, export |
 

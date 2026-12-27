@@ -54,7 +54,8 @@ def identity_key(p):
         a = b
     if a == b or t == 0:
         b, t = a, 0
-    return digest(["performer/1", a, b, round(t, 12), p["legs"], p["shoulders"]])
+    return digest(["performer/1", int(a), int(b), round(float(t), 12),
+                   float(p["legs"]) or 0., float(p["shoulders"]) or 0.])
 
 
 TEXT = {"type": "string", "minLength": 1, "maxLength": 128}

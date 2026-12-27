@@ -77,6 +77,9 @@ def check(distribution=Path("dist")):
             names = set(archive.namelist())
             for path in ("kinetiq/recipe.schema.json", "kinetiq/human.schema.json", "kinetiq/asset.schema.json",
                          "kinetiq/atelier.html", "kinetiq/checkpoints.json", "kinetiq/mcp_server.py", "kinetiq/studio.js", "kinetiq/py.typed",
+                         "kinetiq/state.py", "kinetiq/performer.py", "kinetiq/fixtures.json",
+                         "kinetiq/world.html", "kinetiq/world.js", "kinetiq/world.py", "kinetiq/lab.py",
+                         "kinetiq/sequence.py", "kinetiq/direct.py",
                          "gnm/shape/gnm_numpy.py", "gnm/prediction/predictors/gmr.py"):
                 if path not in names:
                     errors.append(f"Missing {path}")
