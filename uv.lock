@@ -860,10 +860,11 @@ wheels = [
 
 [[package]]
 name = "finalverse-kinetiq"
-version = "0.5.0.dev0"
+version = "0.6.0.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "absl-py" },
+    { name = "cryptography" },
     { name = "etils" },
     { name = "imageio" },
     { name = "immutabledict" },
@@ -995,6 +996,7 @@ requires-dist = [
     { name = "absl-py" },
     { name = "ai-edge-litert", marker = "extra == 'image'" },
     { name = "chex", marker = "extra == 'predict'" },
+    { name = "cryptography", specifier = ">=45,<52" },
     { name = "drjit", marker = "extra == 'mitsuba'" },
     { name = "einops", marker = "extra == 'predict'" },
     { name = "etils" },
