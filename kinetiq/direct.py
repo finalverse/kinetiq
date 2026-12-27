@@ -30,13 +30,18 @@ GRAPH = [["plan", "bind"], ["bind", "sample"], ["sample", "inspect"],
 OLLAMA = "gemma4:e2b"
 
 
-def local_language(prompt, schema, feedback):
+def local_language(prompt, schema, feedback, *, vocabulary=None):
     """Only a fixed local model. No redirects, proxy, auto-pull or tool grants."""
+    instruction = ("Choose only expressly requested edits to a synthetic avatar. Return JSON "
+                   "with actions from " + ", ".join(VOCAB) + ". " + feedback)
+    if vocabulary:
+        instruction = ("Direct a digital performer. Return an ordered JSON array of action strings. "
+                       "Greeting means wave. Explaining or speaking means present. Agree means nod. "
+                       "Attending means listen. Preserve order and omit unrequested actions. Choose from "
+                       + ", ".join(vocabulary))
     body = dict(model=OLLAMA, format=schema, stream=False, think=False,
                 options=dict(temperature=0, seed=17, num_predict=180),
-                messages=[dict(role="system", content=(
-                    "Choose only expressly requested edits to a synthetic avatar. Return JSON "
-                    "with actions from " + ", ".join(VOCAB) + ". " + feedback)),
+                messages=[dict(role="system", content=instruction),
                           dict(role="user", content=prompt)])
     client = HTTPConnection("127.0.0.1", 11434, timeout=45)
     try:

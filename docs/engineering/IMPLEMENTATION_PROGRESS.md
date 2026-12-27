@@ -81,3 +81,4 @@
 ## Phase 04 · Living Human Engine
 
 - Verified f061373 and branched from the clean Phase 03 tree. Reran the 73 contracts, rehearsal, model and browser probes. Recorded the [intake and blocker register](KINETIQ_PHASE_04_AUDIT.md).
+- Implemented the versioned clock, runtime lifecycle, CPU scheduler and motion score. Added scoped control, a sequence MCP operation, audio envelope grants and cancellation checks. Local Gemma selected wave, present, nod and listen in order. Corrected the RMS normalization floor after a full-scale fixture scored 252/255.

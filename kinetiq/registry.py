@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from .human import SCHEMA
+from .motion import SEQUENCE
 from .shape import VARIANTS
 from .state import PROFILE, STATE, UNIT
 
@@ -33,6 +34,10 @@ def registry():
          record(mesh=mesh, **summary), ["Shape"]),
         ("perform", "Fit a synthetic Head to Body and sample a greeting. Preview geometry only.",
          record(profile=deepcopy(PROFILE), phase=UNIT),
+         record(mesh=mesh, state=deepcopy(STATE), **summary),
+         ["Shape Head", "Shape Body", "Shape OpenXR Head"]),
+        ("sequence", "Sample a validated synthetic timeline. No live entity or audio grant.",
+         record(profile=deepcopy(PROFILE), cues=deepcopy(SEQUENCE), phase=UNIT),
          record(mesh=mesh, state=deepcopy(STATE), **summary),
          ["Shape Head", "Shape Body", "Shape OpenXR Head"]),
         ("analyze", "Detect landmarks in the operator-granted portrait.", record(),

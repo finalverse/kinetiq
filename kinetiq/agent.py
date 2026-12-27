@@ -133,15 +133,21 @@ class Session:
             check()
             return dict(width=self._rgb.shape[1], height=self._rgb.shape[0],
                         landmarks=len(points.image_coordinates[0]))
-        if name in ("generate", "reconstruct", "perform"):
+        if name in ("generate", "reconstruct", "perform", "sequence"):
             if len(self._meshes) >= 8:
                 raise JobError("limit", "Eight meshes retained. Start a new session.")
             extras = {}
-            if name == "perform":
+            if name in ("perform", "sequence"):
                 from .performer import Performer
                 if not hasattr(self, "_performer"):
                     self._performer = Performer(loader=self._model)
-                sample = self._performer.bind(args["profile"]).at(args["phase"])
+                if name == "sequence":
+                    from .runtime import Runtime, project
+                    doc = project(args["profile"])
+                    actor = Runtime(dict(doc, cues=args["cues"])).initialize(self._performer)
+                    sample = actor.sample(args["phase"]*actor.duration)
+                else:
+                    sample = self._performer.bind(args["profile"]).at(args["phase"])
                 if sample.state["validation"]["status"] != "pass":
                     raise JobError("invalid", "Facial registration failed the held-out check.")
                 mesh, source, variant = sample.mesh, "generated", "body"

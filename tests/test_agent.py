@@ -13,7 +13,7 @@ from kinetiq import agent, checkpoints
 
 def test_registry():
     tools = k.capabilities()["tools"]
-    assert len({t["id"] for t in tools}) == len(tools) == 11
+    assert len({t["id"] for t in tools}) == len(tools) == 12
     for item in tools:
         Draft202012Validator.check_schema(item["inputSchema"])
         Draft202012Validator.check_schema(item["outputSchema"])
