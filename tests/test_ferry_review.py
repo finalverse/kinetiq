@@ -1,5 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
+from shutil import copytree, ignore_patterns
+import sqlite3
 
 import pytest
 
@@ -65,14 +67,18 @@ def test_issuer_substitution(tmp_path, attack):
     t.close()
     other.close()
     if attack == "missing":
-        (anchors / t.world / "witness").unlink()
+        # Restore the entire trust directory except the progress database.
+        # On Windows SQLite can retain the creation handle until collection.
+        anchors = copytree(anchors, tmp_path / "incomplete", ignore=ignore_patterns("witness"))
+        assert not (anchors / t.world / "witness").exists()
     if attack == "edition":
         (path / "edition").write_text(other.world)
     if attack == "swapped":
         (path / "spec.json").write_bytes((other.path / "spec.json").read_bytes())
         (path / "edition").write_text(other.world)
         # Even a complete copy must not verify under a different existing witness.
-    import sqlite3
-
-    with pytest.raises((PermissionError, ValueError, sqlite3.OperationalError)):
-        Trial(path, anchors)
+    for readonly in (True, False):
+        with pytest.raises((PermissionError, ValueError, sqlite3.OperationalError)):
+            Trial(path, anchors, readonly=readonly)
+    if attack == "missing":
+        assert not (anchors / t.world / "witness").exists()
