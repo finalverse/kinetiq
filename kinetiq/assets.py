@@ -32,3 +32,30 @@ def inspect_asset(receipt: Path | str) -> dict:
         if hashlib.file_digest(stream, "sha256").hexdigest() != asset["sha256"]:
             raise ValueError("Artifact digest mismatch")
     return doc
+
+
+def motion_package(cues, *, origin):
+    """Freeze a private, actor-independent gesture library entry."""
+    from copy import deepcopy
+    from .checkpoints import PINS
+    from .motion import SEQUENCE, length
+    from .state import digest, validate
+
+    validate(SEQUENCE, cues)
+    if length(cues) > 24000 or origin not in ("authored", "local-model", "presets"):
+        raise ValueError("Check movement source and duration")
+    return dict(schema="kinetiq.gestures/1", license="private-review-only", origin=origin,
+                requires=dict(runtime="kinetiq.runtime/1", score="score/1",
+                              checkpoint_manifest=digest(PINS)),
+                cues=deepcopy(cues), cue_digest=digest(cues))
+
+
+def resolve_motion(package, *, expected):
+    """Require a host-pinned manifest, exact dependency set and closed metadata."""
+    from .state import digest
+    if not isinstance(package, dict):
+        raise ValueError("Expected a motion package")
+    canonical = motion_package(package.get("cues"), origin=package.get("origin"))
+    if canonical != package or digest(canonical) != expected:
+        raise ValueError("Incompatible or changed motion package")
+    return canonical["cues"]

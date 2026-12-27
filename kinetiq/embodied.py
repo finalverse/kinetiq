@@ -57,6 +57,14 @@ class Controller:
             self.audit.append(dict(event="denied", action=action))
             raise PermissionError(action)
 
+    def discover(self):
+        """Describe only this host-delegated entity. No global directory scan."""
+        self._allow("inspect")
+        doc = self.runtime.document
+        return dict(entity=doc["entity"], revision=doc["revision"], status=self.runtime.status,
+                    capabilities=sorted(self._grants), actions=sorted(ACTIONS),
+                    cursor=doc["cursor"], duration=self.runtime.duration)
+
     def inspect(self):
         self._allow("inspect")
         return dict(entity=self.runtime.document["entity"], status=self.runtime.status,

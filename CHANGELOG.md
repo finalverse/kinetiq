@@ -1,5 +1,13 @@
 # Change history
 
+## Finalverse KINETIQ 0.4.0.dev0 · Private development
+
+- Add a persistent synthetic runtime and a budgeted CPU scheduler.
+- Direct gestures, expressions and optional voice timing with scoped approvals.
+- Add the sequence MCP sampler and an editable local Creator Studio.
+- Export a textured 88-joint animated GLB and test deformation in Blender.
+- Keep the original SDK, research imports and offline Studio available.
+
 ## Finalverse KINETIQ 0.3.0.dev0 · Local development
 
 - Add a versioned synthetic performer state, registered Head transfer and looping articulation.

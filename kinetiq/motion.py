@@ -50,6 +50,14 @@ def envelope(samples, rate, *, consent=False, start=0):
     return result
 
 
+def from_provider(provider, *, consent=False, start=0):
+    """Invoke a trusted, zero-argument local adapter returning mono PCM16 and Hz."""
+    if consent is not True:
+        raise PermissionError("Consent required before requesting audio")
+    pcm, rate = provider()
+    return envelope(pcm, rate, consent=True, start=start)
+
+
 def from_wav(data, *, consent=False, start=0):
     if consent is not True:
         raise PermissionError("Acknowledge local use of the recording")

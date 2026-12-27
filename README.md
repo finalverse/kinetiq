@@ -11,9 +11,29 @@ toolkit, built on Google’s open GNM research.
 
 [Installation](docs/INSTALLATION.md) · [SDK reference](docs/SDK.md) ·
 [Examples](examples) · [Build the interactive site](docs/DEVELOPMENT.md#website) ·
-[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_03_REPORT.md)
+[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_04_REPORT.md)
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
+
+## Direct a performance
+
+The private **0.4.0.dev0** preview adds a persistent actor, four timed gestures,
+five animated facial controls and a skinned Blender-compatible GLB. Use the
+[verified v4 cache](docs/architecture/MCP_INTEGRATION.md) and the
+[Studio setup](docs/architecture/KINETIQ_STUDIO.md). Start with local rules.
+
+```sh
+python -m kinetiq.creator --loader /tmp/three-0.134.0.tgz
+```
+
+Try `wave, present, nod, listen` in Director, inspect the proposal and apply
+it. Save the project to resume edits. Export GLB for a baked take. Adding
+`--ollama` enables natural language when the local model is installed.
+
+[Runtime](docs/architecture/KINETIQ_RUNTIME.md) ·
+[Agent permissions](docs/architecture/KINETIQ_EMBODIED_AGENTS.md) ·
+[Blender and limitations](docs/architecture/KINETIQ_CONNECT.md) ·
+[How to verify](docs/engineering/KINETIQ_RUNTIME_VERIFICATION.md)
 
 ## Try the Human State Space
 

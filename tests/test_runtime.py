@@ -128,3 +128,42 @@ def test_neutral_joins():
         sample = direct(names, cues, t)
         assert np.allclose(sample.angles, direct(names, cues, 0).angles)
         assert not sample.face.any()
+
+
+def test_local_voice_adapter_is_gated_before_use():
+    from kinetiq.motion import from_provider
+    calls = []
+
+    def adapter():
+        calls.append(True)
+        return np.zeros(8000, dtype="<i2"), 8000
+
+    with pytest.raises(PermissionError):
+        from_provider(adapter)
+    assert not calls
+    assert from_provider(adapter,consent=True)["levels"] == [0]*26
+    assert len(calls) == 1
+
+
+def test_portable_motion_requires_compatible_pin():
+    from kinetiq.assets import motion_package, resolve_motion
+    cues = choreography("wave, listen")
+    package = motion_package(cues,origin="authored")
+    entry = resolve_motion(package,expected=digest(package))
+    entry.pop()
+    assert package["cues"] == cues
+    with pytest.raises(ValueError):
+        resolve_motion(package,expected="0"*64)
+    for patch in [dict(requires={}),dict(license="public"),dict(audio={}),dict(cue_digest="0"*64),
+                  dict(cues=[cue("wave",6000)]*6),dict(shell="bad")]:
+        with pytest.raises(ValueError):
+            resolve_motion(package | patch,expected=digest(package | patch))
+
+
+def test_discovery_is_scoped():
+    r = start()
+    with pytest.raises(PermissionError):
+        Controller(r).discover()
+    info = Controller(r,grants=["inspect"]).discover()
+    assert info["entity"] == r.document["entity"] and "profile" not in info
+    assert info["capabilities"] == ["inspect"]
