@@ -9,7 +9,7 @@
 | 04 · Living Human Engine | [Private report](engineering/KINETIQ_PHASE_04_REPORT.md). Restore actors, direct a scored performance, edit it locally and evaluate the baked take in Blender. [Verification](engineering/KINETIQ_RUNTIME_VERIFICATION.md) and [release blockers](engineering/KINETIQ_PHASE_04_AUDIT.md) govern promotion. |
 | 04 · Next evidence | Extend the [motion baseline](architecture/KINETIQ_MOTION.md) with a consented speech alignment study, contact diagnostics, head and neck excursion checks across extreme seeds and an independently measured engine importer. |
 | 05 · Human World Infrastructure | [World Studio](engineering/KINETIQ_PHASE_05_REPORT.md) runs two synthetic actors against scoped native adapters. See the [integration matrix](engineering/KINETIQ_PHASE_05_INTEGRATION_MATRIX.md) for limits. |
-| 06 · Autonomous Civilization | Require independent access and economic issuers, signed receipts, adversarial restore tests, per-resident scheduling, multi-session isolation and balanced longer-term policy trials before deployment. |
+| 06 · Autonomous Civilization | [The Last Ferry](engineering/KINETIQ_PHASE_06_REPORT.md) compares 32 matched editions. Next, test deadline-aware offers against utility on fresh seeds. Require external issuers, full swept body validation and longer independent trials before deployment. |
 | Later · Distributed worlds | Evaluate authority handoffs, spatial drift, LOD changes and load shedding across machines. Separate permission, streaming, animation and planning clocks. |
 
 New training requires appropriate derivative rights, representative evaluation
