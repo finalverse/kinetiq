@@ -25,7 +25,7 @@ jobs:
     name: KINETIQ Perception · macOS
     uses: ./.github/workflows/reusable-test.yml
     with:
-      os: macos-latest
+      os: macos-15
       extras: "predict,dev"
       test-path: "gnm/prediction"
       ignore-subdir: "fitter/visualization"

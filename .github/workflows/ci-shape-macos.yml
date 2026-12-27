@@ -25,7 +25,7 @@ jobs:
     name: macOS
     uses: ./.github/workflows/reusable-test.yml
     with:
-      os: macos-latest
+      os: macos-15
       extras: "shape-all,dev"
       test-path: "gnm/shape"
       ignore-subdir: "visualization"
