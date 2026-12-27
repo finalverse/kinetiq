@@ -234,7 +234,7 @@ struct Edition {
 };
 
 // Renderable light proposal with a bounded, typed rehearsal. No installation grant.
-void lamps(const Edition &e, uint64_t lease) {
+void lamps(const Edition &e, uint64_t lease, bool portable) {
   fc_owner *owner=nullptr;
   VERIFY(fc_create(FC_ABI,&owner)==FC_OK);
   uint64_t worldKey=0;
@@ -255,6 +255,7 @@ void lamps(const Edition &e, uint64_t lease) {
   node.seed=715;
   node.num["glow"]=5;
   node.points={{-2.6,-1.0},{2.6,-1.0}};
+  if(portable) node.points={{0,0}};
   auto candidate=storm::genesis::generate(node);
   VERIFY(candidate.ok && candidate.triangles && candidate.triangles<=5000);
   spdb_frame frame{sizeof(frame),e.world,e.region,"east,up,south",1};
@@ -264,6 +265,7 @@ void lamps(const Edition &e, uint64_t lease) {
   size_t offset=1;
   for(const auto &m:candidate.meshes) {
     vector<double> points(m.positions.begin(),m.positions.end());
+    if(portable) for(double &v:points) v*=.4;
     spdb_mesh_info stats{};
     CALL(spdb_measure_mesh(&frame,points.data(),points.size()/3,m.indices.data(),m.indices.size(),&stats));
     VERIFY(!stats.degenerate_triangles);
@@ -281,7 +283,7 @@ void lamps(const Edition &e, uint64_t lease) {
   cout<<",\"design\":{\"triangles\":"<<triangles<<",\"area\":"<<area
       <<",\"geometry\":\""<<storm::genesis::geometry_digest(candidate)<<"\",\"blockers\":[";
   for(size_t i=0;i<node.points.size();i++)
-    cout<<(i?",":"")<<"["<<node.points[i][0]<<","<<-node.points[i][1]<<",0.5,0.24,0,5.3]";
+    cout<<(i?",":"")<<"["<<node.points[i][0]<<","<<-node.points[i][1]<<(portable?",1.04,0.28,0,2.12]":",0.5,0.24,0,5.3]");
   cout<<"]}";
 }
 } // namespace
@@ -304,7 +306,7 @@ int main(int argc,char **argv) try {
     cout<<(i?",":"")<<"["<<p.position[0]<<","<<p.position[1]<<","<<p.position[2]<<"]";
   }
   cout<<"]";
-  if(op=="design") lamps(e,stoull(argv[7]));
+  if(op=="design" || op=="portable") lamps(e,stoull(argv[7]),op=="portable");
   cout<<"}\n";
   return 0;
 } catch(const std::exception &error) {
