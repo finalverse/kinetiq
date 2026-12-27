@@ -20,3 +20,32 @@ does not use ImageMath. Keep the audit finding visible until remediated and
 retested. The development branch is unsuitable for unattended, untrusted
 multi-tenant processing. Use private maintainer reporting for defects and
 exclude biometric material from bug reports.
+
+## Phase 03 boundaries
+
+The portable Studio embeds display geometry and reviewed Three scripts.
+It requires no server and its content policy blocks network connections.
+Downloaded profiles, NPZ files, HTML and OBJ exports are private user data.
+Use an operator-owned folder with restrictive permissions. For live review,
+--ollama launches an ephemeral loopback HTTP server. The page uses a random
+route. API calls require matching Host, Origin, a temporary session header,
+JSON and at most 4,096 bytes. The listener exposes only the page and three
+actions for proposals, motion evaluation and rehearsal. No open filesystem
+route, cross-origin grant, prompt log or arbitrary inference address is
+provided. Treat the full temporary URL as sensitive. Close the server and
+clear local history and downloads when finished. Browser extensions and
+other processes under the same account are within the trust boundary.
+
+Only synthetic design requests belong in the live planner. The local HTTP
+client addresses 127.0.0.1 port 11434 directly, caps responses at 64 KiB
+and does not auto-install models. Check the local service's logging and
+network policy separately. The SDK remote callback requires explicit opt-in
+and a trusted adapter. The entire entered text would be disclosed. Neither
+Studio nor MCP offers this remote callback.
+
+Use the rehearsal checkpoint, file hashes and existing session job events
+for review. A local digest cannot authenticate a malicious issuer. Retain
+the minimal aggregate measurements, remove the generated directory and
+browser copies when no longer needed, and review backups separately. No
+encryption at rest, cross-user access controls, secure erasure or OS sandbox
+is provided by this developer preview.

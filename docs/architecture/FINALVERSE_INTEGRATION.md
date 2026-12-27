@@ -47,3 +47,13 @@ for receipt in Path("agent-review").glob("*.json"):
 
 No adapter writes to an existing world or assigns behavior. A generated
 surface cannot establish a person's identity or physical capabilities.
+
+## Phase 03 read-only bridge
+
+A Finalverse consumer can invoke perform via the existing stdio session.
+Read the [state envelope](UNIFIED_HUMAN_REPRESENTATION.md), verify the mesh
+receipt and confirm triangle and position hashes against the returned NPZ.
+Preserve the model frame, pose phase and Body preview flag. Reject missing
+grants and unsupported rig versions. A session handle expires when the
+process exits. Map to a resident only in a separately authorized application
+transaction. No external world or identity registry is updated by KINETIQ.
