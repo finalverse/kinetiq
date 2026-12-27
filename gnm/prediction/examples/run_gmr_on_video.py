@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-r"""Predicts 3D GNM Head parameters on a video with GMR (GMRModel).
+r"""KINETIQ Perception.
+
+Predicts 3D GNM Head parameters on a video with GMR (GMRModel).
 
 Example usage:
   python gnm/prediction/examples/run_gmr_on_video.py \

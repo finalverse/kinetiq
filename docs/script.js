@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GNM Ecosystem — Shared Navigation, Scrollspy & Quick-Start
+   Finalverse KINETIQ — Shared Navigation, Scrollspy & Quick-Start
    ========================================================================== */
 
 (function () {
@@ -201,10 +201,10 @@
       suboptions: [],
       lines: [
         '# Clone the repository',
-        'git clone https://github.com/google/gnm.git',
-        'cd gnm',
+        'git clone https://github.com/finalverse/kinetiq.git',
+        'cd kinetiq',
         '',
-        '# Install the full GNM Ecosystem',
+        '# Install the full Finalverse KINETIQ',
         'pip install -e ".[all]"',
       ],
     },
@@ -215,8 +215,8 @@
           label: 'TensorFlow',
           lines: [
             '# Clone the repository',
-            'git clone https://github.com/google/gnm.git',
-            'cd gnm',
+            'git clone https://github.com/finalverse/kinetiq.git',
+            'cd kinetiq',
             '',
             '# Install Human Models with TensorFlow backend',
             'pip install -e .',
@@ -227,8 +227,8 @@
           label: 'JAX',
           lines: [
             '# Clone the repository',
-            'git clone https://github.com/google/gnm.git',
-            'cd gnm',
+            'git clone https://github.com/finalverse/kinetiq.git',
+            'cd kinetiq',
             '',
             '# Install Human Models with JAX backend',
             'pip install -e ".[jax]"',
@@ -239,8 +239,8 @@
           label: 'PyTorch',
           lines: [
             '# Clone the repository',
-            'git clone https://github.com/google/gnm.git',
-            'cd gnm',
+            'git clone https://github.com/finalverse/kinetiq.git',
+            'cd kinetiq',
             '',
             '# Install Human Models with PyTorch backend',
             'pip install -e ".[pytorch]"',
@@ -255,10 +255,10 @@
           label: 'JAX',
           lines: [
             '# Clone the repository',
-            'git clone https://github.com/google/gnm.git',
-            'cd gnm',
+            'git clone https://github.com/finalverse/kinetiq.git',
+            'cd kinetiq',
             '',
-            '# Install GNM Prediction (JAX)',
+            '# Install KINETIQ Perception (JAX)',
             'pip install -e ".[predict-all]"',
           ],
         },

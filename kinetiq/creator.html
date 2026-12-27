@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:">
+<title>KINETIQ · Creator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12171e;color:#edf1ef;--line:#303741;--mint:#91ebcf;--ink:#152a28;--panel:#191f28;--muted:#a1afb9;font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+button,select,textarea,input{font:inherit;color:inherit}button,select,.file{background:#282f39;border:1px solid #404650;font-weight:520;padding:9px 13px;border-radius:8px;cursor:pointer;font-size:13px}button:hover,.file:hover{background:#384350}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:700}button.primary:hover{background:#bcfce4}
+header,.row,.timeline,.group,.views,.track,.bar{display:flex;align-items:center;gap:10px}.grow{flex:1}header{height:66px;padding:0 24px;border-bottom:1px solid var(--line);background:#151b23}header svg{width:31px}header strong{letter-spacing:-.8px;font-size:21px;font-weight:790}.slash{color:#647080;margin:0 6px}.title{color:#c6d0d7;font-weight:500;font-size:15px}
+small,.muted{color:var(--muted);line-height:1.55;font-size:12px}#status{font-size:12px;font-weight:550;color:var(--mint);margin-right:10px}#status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:100%;margin-right:7px;background:var(--mint)}main{display:grid;grid-template-columns:minmax(0,1fr) 328px;height:calc(100dvh - 66px);min-height:690px}
+section{min-height:0;display:flex;flex-direction:column;position:relative;min-width:0}#stage{position:relative;flex:1;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 48% 45%,#d2d9d8,#a1b0b6 67%,#89969f)}
+#stage.night{background:radial-gradient(ellipse at 48% 45%,#4a626b,#1c293a 70%,#111924)}
+canvas{position:absolute;inset:0;z-index:0;cursor:grab;display:block;touch-action:none}canvas:active{cursor:grabbing}.views{z-index:2;position:absolute;top:18px;left:19px;right:19px;pointer-events:none}.views>*{pointer-events:auto}
+.group{border-radius:10px;padding:4px;gap:2px;background:#141d29de;box-shadow:0 2px 8px #33434e18}.group button{border:0;background:none;padding:8px 13px;color:#c2cbd3}button[aria-pressed=true],.group button[aria-pressed=true]{background:#ebefee;color:#172229}.group button:hover{color:var(--mint)}.group button[aria-pressed=true]:hover{color:#162024}
+#hint,#info{z-index:2;position:absolute;bottom:15px;background:#18222dbf;color:#f0f4f6;font-size:12px;line-height:1.6;backdrop-filter:blur(7px);padding:6px 10px;border-radius:7px}
+#hint{left:20px}#info{right:20px;font-variant-numeric:tabular-nums}aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;min-width:0}
+.panel{padding:19px 21px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.65px;font-weight:630;margin:7px 0}h2{font-size:15px;font-weight:610}p{font-size:13px;line-height:1.5;color:#bec7cf}.eyebrow,summary{font-size:10px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint)}
+.tabs{gap:5px;display:flex;margin-top:16px}.tabs button{flex:1;padding:9px 6px;border:0}.tabs button[aria-pressed=true]{background:#344b4a;color:#a4f7de}
+label.row{font-size:13px;margin:16px 0 7px}.row output,.mono,time{margin-left:auto;font:12px ui-monospace,monospace;color:#d1dde1}input[type=range]{width:100%;margin:0;height:15px;accent-color:var(--mint);cursor:pointer}input[type=number],textarea,select{background:#121920;border:1px solid #3a444e;padding:10px;border-radius:7px;min-width:0;width:100%}
+textarea{resize:vertical;font-size:14px;line-height:1.5;margin:14px 0 10px}.wide{width:100%}.top{margin-top:13px}.color{width:26px;height:26px;border:2px solid #1a242b;outline:1px solid #53616a;border-radius:100%;padding:0}.color[aria-pressed=true]{outline:2px solid white}
+footer{padding:14px 21px 19px;border-top:1px solid var(--line);background:#151b23}.timeline{gap:13px;margin-bottom:10px}#play{padding:0;width:38px;height:38px;border-radius:50%;font-size:16px}time{margin-left:0;font-variant-numeric:tabular-nums}#seek{height:17px;display:block}
+.track{overflow:auto;gap:4px;margin:5px 0}.track button{padding:9px 12px;background:#25363d;text-align:left;border:1px solid #354650;border-radius:6px;color:#dcebe8;min-width:63px;overflow:hidden;text-transform:capitalize}#cuts button[aria-pressed=true]{background:#315850;border-color:#80d8bd;color:#cbffeb}.track small{display:block;margin-top:4px;color:#a4babf;font-size:11px}
+#notice{color:#c1d7d7;font-size:12px;margin-top:10px;line-height:1.6;overflow-wrap:anywhere}.file input{display:none}
+button.quiet{border-color:transparent;background:none;color:#c2cdd7;padding:6px}.bar{gap:7px}.bar button{flex:1;padding:9px 5px}#loadMask{position:absolute;inset:0;display:grid;place-items:center;background:#141d28;color:#e4eff0;z-index:5}#loadMask[hidden],[hidden]{display:none!important}#meter{height:22px;border-bottom:1px solid #394854;display:flex;align-items:center;gap:1px}#meter i{flex:1;background:#edab74;border-radius:2px}
+summary{cursor:pointer}details p{margin-top:12px}.version{font-size:11px;letter-spacing:1px}#readout{overflow-wrap:anywhere}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) 290px}.panel{padding:15px}.desktop{display:none}.views{left:12px;right:12px}.group button{padding:8px}.track button{padding:9px 6px}}
+@media(max-width:730px){main{display:block;min-height:0;height:auto}header{padding:0 12px;height:57px;gap:6px}header strong{font-size:18px}header svg{width:25px}.extra,#info,.title,.slash{display:none}header button,.file{padding:8px;font-size:12px}section{height:77dvh;min-height:570px}.views{top:11px}.group button{font-size:12px;padding:7px}footer{padding:10px 14px}.timeline{gap:8px}.panel{padding:20px}#hint{left:12px;bottom:9px;font-size:11px}.track button{font-size:11px}aside{border:0}time{font-size:11px}}
+</style>
+<header><svg viewBox="0 0 100 100" fill="#ff7048" aria-hidden="true"><circle cx="31" cy="19" r="12"/><path d="M9 40H30L23 72Q20 85 6 90ZM30 87L37 53Q40 39 51 32L84 10L94 25L58 49L85 87H61L45 62Q42 82 30 87Z"/></svg><strong>KINETIQ</strong><span class="slash">/</span><span class="title">Creator Studio</span><div class="grow"></div><span id="status" class="extra">Private preview</span><button id="open" hidden>Open</button><input type="file" id="project" accept=".json" hidden><button id="save">Save<span class="extra"> project</span></button><button id="export" class="primary">Export GLB ↓</button></header>
+<main>
+<section>
+<div id="stage">
+<div class="views"><div class="group" id="cameras"><button value="full">Full body</button><button value="portrait">Portrait</button><button value="face">Face</button></div><div class="grow"></div><div class="group"><button id="night">Light</button><button id="grid">Wire</button><button id="reset" aria-label="Reset camera">↺</button></div></div>
+<div id="hint">Drag to orbit · Scroll to zoom</div><div id="info"></div><div id="loadMask">Loading the performance…</div></div>
+<footer>
+<div class="timeline"><button id="play" class="primary" aria-label="Play">▶</button><button id="start" aria-label="Rewind">↤</button><time id="clock"></time><div class="grow"></div><span id="motion" class="muted"></span><button id="loop">Loop</button></div>
+<input id="seek" aria-label="Performance playhead" type="range" min="0" value="0" step="1">
+<div class="track" id="cuts"></div><div id="meter" hidden></div>
+</footer>
+</section>
+<aside>
+<div class="panel"><div class="eyebrow">Living Human Engine &nbsp; / &nbsp; 04</div><h1>First encounter</h1><p id="byline">Synthetic performer · Body preview</p>
+<div class="tabs" id="tabs" hidden><button value="moves">Motion</button><button value="person">Character</button><button value="ai">Director</button></div></div>
+<div class="panel" id="offline" hidden><h2>Performance preview</h2><p class="top">Select a cue to jump to it. Switch cameras to inspect the pose, gaze and facial movement.</p><p class="top">Launch Creator on this Mac to edit the performer, direct a new sequence or attach a recording.</p></div>
+<div id="editor" hidden>
+<div class="panel" id="moves"><div class="row"><h2 id="cueTitle">Gesture</h2><div class="grow"></div><button id="remove" class="quiet">Remove</button><button id="add">+ Cue</button></div>
+<label class="row" for="action">Action</label><select id="action"><option value="wave">Wave</option><option value="present">Present</option><option value="nod">Nod</option><option value="listen">Listen</option></select>
+<div id="timing"></div><button id="applyCue" class="primary wide top">Apply motion</button>
+<details class="top"><summary>Voice timing</summary><p>Choose a mono PCM16 WAV you have permission to use. Only its timing curve and digest enter the project. Audio stays in this tab.</p><button id="voice" class="wide top">Use authorized WAV</button><input id="wav" hidden type="file" accept=".wav"><button class="wide top" id="detach">Remove timing</button></details></div>
+<div class="panel" id="person" hidden><h2>Identity</h2><div class="row top"><label>Seed<input type="number" id="seed" min="0" max="2147483647"></label><label>Blend with<input type="number" id="target" min="0" max="2147483647"></label></div><div id="shape"></div>
+<label class="row" for="garment">Wardrobe</label><select id="garment"><option value="studio">Studio jacket</option><option value="race">Race suit</option></select><div class="row top" id="palette">Fabric <div class="grow"></div><button value="ember" class="color" style="background:#ce4124" aria-label="Ember"></button><button value="jade" class="color" style="background:#147767" aria-label="Jade"></button><button value="cobalt" class="color" style="background:#3753cb" aria-label="Cobalt"></button></div>
+<p class="top">Seeds and proportions change identity. Wardrobe edits preserve it.</p><div class="bar top"><button id="new">New seed</button><button id="dress" class="primary">Apply character</button></div></div>
+<div class="panel" id="ai" hidden><div class="row"><h2>Creative direction</h2><div class="grow"></div><small id="model"></small></div>
+<textarea id="prompt" rows="4" maxlength="280" aria-label="Direction">Wave hello, explain the idea, then nod and listen.</textarea>
+<div class="bar"><button id="draft">Inspect plan</button><button id="accept" class="primary" disabled>Apply plan</button></div><div id="plan" class="top"></div>
+<p class="top">Only motion changes. Your character, outfit and existing voice timing stay in place.</p></div>
+<div class="panel" id="feedback"><p id="notice" role="status">Ready to edit. Select a cue below the viewport.</p></div>
+</div>
+<div class="panel"><details open><summary>Runtime inspector</summary><p id="readout"></p><small id="audioStatus"></small></details></div></aside>
+</main>
+<script>/*VENDOR*/</script>
+<script>const initial=/*INIT*/;</script>
+<script>/*APP*/</script>
+</html>

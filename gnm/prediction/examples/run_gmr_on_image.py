@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-r"""Predicts 3D GNM Head parameters on a single image with GMR (GMRModel).
+r"""KINETIQ Perception.
+
+Predicts 3D GNM Head parameters on a single image with GMR (GMRModel).
 
 Example usage:
   python gnm/prediction/examples/run_gmr_on_image.py \
@@ -165,7 +167,7 @@ def main(argv: Sequence[str]) -> None:
     raise ValueError('No face detected in image.')
   roi = gmr_model.roi_from_box(boxes[0])
   intrinsics = camera.PinholeIntrinsics.from_image_sizes([(width, height)])
-  logging.info('Predicting GNM Head parameters...')
+  logging.info('KINETIQ Perception · Predicting head parameters...')
   prediction = gmr_model.predict_from_rois(
       [image],
       [roi],
@@ -181,7 +183,7 @@ def main(argv: Sequence[str]) -> None:
   )
 
   # 4. Pose GNM Head mesh, render onto the image, and save.
-  logging.info('Rendering predicted GNM Head mesh with Mitsuba...')
+  logging.info('KINETIQ Perception · Rendering head with Mitsuba...')
   vertices = gnm_model(
       identity=prediction.identity[0],
       expression=prediction.expression[0],

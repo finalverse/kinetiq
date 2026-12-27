@@ -1,0 +1,42 @@
+# Change history
+
+## Finalverse KINETIQ 0.4.0.dev0 · Private development
+
+- Add a persistent synthetic runtime and a budgeted CPU scheduler.
+- Direct gestures, expressions and optional voice timing with scoped approvals.
+- Add the sequence MCP sampler and an editable local Creator Studio.
+- Export a textured 88-joint animated GLB and test deformation in Blender.
+- Keep the original SDK, research imports and offline Studio available.
+
+## Finalverse KINETIQ 0.3.0.dev0 · Local development
+
+- Add a versioned synthetic performer state, registered Head transfer and looping articulation.
+- Introduce bounded sequence fitting, held-out benchmarks and synthetic fixture grants.
+- Add the perform MCP tool, offline motion Studio and opt-in Ollama rehearsal.
+- Retain the 0.2 projects and the research namespace. Body remains a preview.
+
+## Finalverse KINETIQ 0.2.0.dev0 · Local development
+
+- The unpublished rebrand build used 1.0.0.dev0. Install this 0.2 milestone in
+  a fresh environment because package managers order it below the old placeholder.
+- Added named v4 projects, identity-preserving motion, local MCP, verified
+  asset receipts and a portable OpenXR expression editor.
+- Moved large runtimes to extras. Use tensorflow for the TensorFlow backend,
+  notebooks for Jupyter and image for single-portrait regression.
+- Changed the headless Linux raster default to EGL. Repaired the ctypes
+  handshake in pinned PyOpenGL on macOS. See the Phase 02 platform matrix.
+
+## Finalverse KINETIQ 1.0.0.dev0 · Historical internal build
+
+- Introduced Shape, Perception, Studio, a local CLI and versioned JSON recipes.
+- Added offline inspection, two-shape blending and explicit mesh coordinate frames.
+- Adapted the Mac PyRender path for native contexts and offscreen supersampling.
+- Rebuilt product identity, examples, site and installation guides. Verified
+  staged media against a pinned digest. Made Pages an explicit manual action.
+- Distribution changed from google-gnm. Research imports and model identifiers remain.
+
+## Inherited research milestones
+
+The GNM baseline at 69a73d4 includes the v4 Body preview, GNM Head Prediction
+and the Head technical report. Refer to the Git history and [research
+records](docs/ATTRIBUTION.md) for original authorship and versioning.

@@ -12,21 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: Deploy GNM Website to GitHub Pages
+# Finalverse modification. Deployment requires an explicit dispatch.
+name: KINETIQ research site
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "docs/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
-    inputs:
-      release_tag:
-        description: "GitHub Release tag containing gnm-website-media.tar.gz"
-        required: false
-        default: "website-assets"
 
 permissions:
   contents: read
@@ -50,24 +40,18 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Stage lightweight webpage sources
-        run: |
-          mkdir -p _site
-          cp -a docs/. _site/
-          touch _site/.nojekyll
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
 
-      - name: Download and extract media tarball from GitHub Release
+      - name: Verify and stage original research media
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ inputs.release_tag || 'website-assets' }}
         run: |
-          gh release download "${RELEASE_TAG}" \
-            --repo "${REPO}" \
-            --pattern "gnm-website-media.tar.gz" \
-            --dir /tmp/gnm_media \
-            --clobber
-          tar -xzf /tmp/gnm_media/gnm-website-media.tar.gz -C _site
+          gh release download website-assets --repo google/GNM --pattern gnm-website-media.tar.gz
+          npm pack --ignore-scripts three@0.134.0
+          python tools/site.py gnm-website-media.tar.gz
 
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # ratchet:actions/configure-pages@v5

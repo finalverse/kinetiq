@@ -1,0 +1,6 @@
+{
+  "schema": "kinetiq.shape/1",
+  "variant": "head",
+  "identity": {"head_000": 1.15, "head_001": -0.5},
+  "expression": {"left_eye_region_000": 0.35}
+}

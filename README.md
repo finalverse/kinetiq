@@ -1,150 +1,164 @@
-<h1 align="center">GNM: Generative aNthropometric Model and Ecosystem</h1>
+<p align="center"><img src="assets/brand/dark.svg" alt="KINETIQ" width="480"></p>
 
-<h3 align="center">
-  [ <a href="https://google.github.io/GNM/">🌐 Project Webpage</a> ]
-</h3>
+# Finalverse KINETIQ
 
-![GNM Teaser Image](assets/readme/gnm_logo.png)
+**Human Intelligence, in Motion.**
 
-Welcome to the **GNM Ecosystem** repository. GNM - pronounced as genome
-(/ˈdʒiː.noʊm/) in reference to the human genome - strives to be the most
-accurate and complete 3D parametric human model.
+Build a head or body from parameters. Recover a 3D head from a portrait.
+Hand the same mesh to a Python pipeline, an artist or an interactive viewer.
+KINETIQ is Finalverse's independent human modeling and digital embodiment
+toolkit, built on Google’s open GNM research.
 
-3D Morphable Models (3DMMs) are widely used across computer vision, computer
-graphics, and generative AI for representing human geometry and appearance. GNM
-introduces a state-of-the-art family of parametric statistical human models and
-its associated perception stack.
+[Installation](docs/INSTALLATION.md) · [SDK reference](docs/SDK.md) ·
+[Examples](examples) · [Build the interactive site](docs/DEVELOPMENT.md#website) ·
+[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_04_REPORT.md)
 
-Our roadmap includes releasing a comprehensive suite of statistical models
-complemented by perception and analysis technology. Our open-source release
-currently includes **GNM Shape** (**GNM Head**, our high-fidelity statistical 3D
-model of the human head, and a preview of **GNM Body**, our unified 3D model of
-the full human body, head, and hands) and **GNM Head Prediction**, our monocular
-inference and fitting suite.
+![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
 
-The ecosystem is released under the Apache 2.0 permissive license suitable for
-both non-commercial and commercial applications.
+## Direct a performance
 
-## News
+The private **0.4.0.dev0** preview adds a persistent actor, four timed gestures,
+five animated facial controls and a skinned Blender-compatible GLB. Use the
+[verified v4 cache](docs/architecture/MCP_INTEGRATION.md) and the
+[Studio setup](docs/architecture/KINETIQ_STUDIO.md). Start with local rules.
 
-  - [2026-12-21]: 🧍🏃🧘 We are proud to release a preview of the human body model! Check it out on our [webpage](https://google.github.io/GNM/body/index.html) and start building now with the [GNM Body guide](gnm/shape/README_BODY.md)!
-  - [2026-12-17]: ❄️🎄 The GNM Ecosystem keeps growing just in time for the holidays! Say hello to [GNM Prediction](gnm/prediction/README.md), the very first release in our perception stack — explore it and more on our [webpage](https://google.github.io/GNM/)!
-  - [2026-07-28]: Official [technical report](https://arxiv.org/abs/2607.23687) for the GNM Head released! 🚀🚀🚀
-
-## GNM Ecosystem Packages
-
-Here we list all the available GNM packages:
-
-| Package | Description | Status | Teaser |
-| :---: | :--- | :---: | :---: |
-| **[GNM Shape](gnm/shape/README.md)** | Parametric 3D statistical human shape models covering **[GNM Head](gnm/shape/README_HEAD.md)** (head and face geometry with controllable skin, eyeballs, teeth, and tongue, plus semantic parameter sampling) and **[GNM Body (Preview)](gnm/shape/README_BODY.md)** (unified full body, head, and hands geometry with decoupled skeletal and soft-tissue identity, facial expressions, and articulated pose). Includes multi-framework backend support for **NumPy**, **JAX**, **PyTorch**, and **TensorFlow**. <br><br>*Technical report (GNM Head)*: [GNM Head: A Generative aNthropometric Model of the human head](https://arxiv.org/abs/2607.23687) | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Head teaser](gnm/shape/assets/readme/gnm_head_teaser.gif)<br>![GNM Body teaser](gnm/shape/assets/readme/gnm_body_demo.gif) |
-| **[GNM Head Prediction](gnm/prediction/README.md)** | Inference and optimization suite for the GNM Ecosystem, which converts unconstrained RGB images and monocular video into expressive 3D GNM Head meshes. | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Prediction teaser: Input Video to 2D Landmarks, Fitted 3D GNM Head, and OpenXR Character](gnm/prediction/assets/teaser.png) |
-
-## Repository Structure
-
-```text
-gnm/
-├── gnm/
-│   ├── prediction/         # GNM Head Prediction inference and optimization suite
-│   └── shape/              # GNM Shape parametric 3D human model library
-├── assets/readme/          # Ecosystem documentation assets
-├── docs/                   # Project website (GitHub Pages)
-├── conftest.py             # Pytest configuration for parsing absl flags
-├── CONTRIBUTING.md         # Contribution guidelines
-├── LICENSE                 # Apache 2.0 license
-├── pyproject.toml          # Root package build & optional dependency configuration
-└── README.md               # Ecosystem overview & installation guide
+```sh
+python -m kinetiq.creator --loader /tmp/three-0.134.0.tgz
 ```
+
+Try `wave, present, nod, listen` in Director, inspect the proposal and apply
+it. Save the project to resume edits. Export GLB for a baked take. Adding
+`--ollama` enables natural language when the local model is installed.
+
+[Runtime](docs/architecture/KINETIQ_RUNTIME.md) ·
+[Agent permissions](docs/architecture/KINETIQ_EMBODIED_AGENTS.md) ·
+[Blender and limitations](docs/architecture/KINETIQ_CONNECT.md) ·
+[How to verify](docs/engineering/KINETIQ_RUNTIME_VERIFICATION.md)
+
+## Try the Human State Space
+
+In 0.3.0.dev0, fit a seeded Head to one articulated Body, change proportions
+and replay a greeting across identities. The Body model remains a research
+preview. Use the [local cache setup](docs/architecture/MCP_INTEGRATION.md) for
+v4 Head, OpenXR Head and Body. The SDK checks the cached weights before use.
+
+```python
+from kinetiq import profile
+from kinetiq.performer import Performer
+
+clip = Performer().bind(profile(seed=17, target=63, mix=.4, shoulders=.25))
+frame = clip.at(.5)
+print(frame.state["validation"])
+```
+
+After [staging the reviewed Three.js scripts](docs/DEVELOPMENT.md#website),
+run the first command to create a standalone editor or the second for live
+local assistance with an already installed Ollama and gemma4:e2b.
+
+```sh
+python -m kinetiq.world study.html
+python -m kinetiq.lab --ollama
+```
+
+Drag to orbit, compare two performers, adjust the smile and scrub the wave.
+Save a JSON profile for a [native rehearsal](docs/architecture/AGENTIC_KINETIQ_2.md).
+The portable editor uses interpolated display geometry. Its OBJ includes the
+suit silhouette. Native mesh exports contain the underlying model.
+
+## Create. Understand. Embody.
+
+| Component | Available in this development build | Scope |
+| --- | --- | --- |
+| [Shape · Head](gnm/shape/README_HEAD.md) | Identity, localized expression, eyes, teeth and tongue | v4 Head and OpenXR Head, with historical v3 loaders |
+| [Shape · Body](gnm/shape/README_BODY.md) | Full body, head and hands with skeletal and soft-tissue controls | v4 preview, no trained pose correctives |
+| [Perception](gnm/prediction/README.md) | Single-portrait SDK, dense landmarks, mesh regression | Multi-image fitting and video tracking via research API |
+| [Studio](docs/guide.html) | Interactive identity and expression editing, displacement maps and OBJ export | Local WebGL 2 viewer, with advanced research widgets in the staged site |
+| [SDK](docs/SDK.md) | Native backend loaders, OBJ, GLB, NPZ, JSON recipes and command line | Local Python API, no model service required |
 
 ## Installation
 
-### 1. Environment
+Start in this checkout on Python 3.12 with a **fresh** environment.
+The distribution provides both kinetiq and gnm. Keep google-gnm in a separate environment.
 
-GNM requires **Python 3.12+** (tested with Python 3.12 and 3.13). Before
-installing, create and activate a clean virtual environment using your preferred
-tool (e.g. mamba/conda, venv, uv, etc.):
-
-```bash
-mamba create -n gnm python=3.12
-mamba activate gnm
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+kinetiq capabilities
 ```
 
-### 2. Runtime Prerequisites (LLVM and `ffmpeg`)
+[Windows, optional backends and model cache](docs/INSTALLATION.md) ·
+[Development and rendering setup](docs/DEVELOPMENT.md)
 
-GNM Prediction uses Mitsuba for 3D mesh and avatar rendering
-(`GNMMeshVisualizer`, `GNMStudioVisualizer`, `OpenXRAvatarVisualizer`, and the
-GMR and Fitter examples). By default, Mitsuba runs on Dr.Jit's `llvm_ad_rgb` CPU
-backend, which requires LLVM (unless you pass `device=RenderDevice.GPU` on an
-NVIDIA CUDA GPU):
+## Try the expression editor
 
-*   **Linux:** Nothing special is usually needed; system LLVM (e.g., from
-    graphics/Mesa packages) is typically picked up automatically. On minimal or
-    headless containers without LLVM, install a packaged LLVM >= 15 (such as
-    `sudo apt-get install libllvm18`).
-*   **macOS:** Install Homebrew LLVM and point `DRJIT_LIBLLVM_PATH` to
-    `libLLVM.dylib`:
+Open [Studio](docs/atelier.html) from the checkout with WebGL 2. Move the
+identity and expression sliders, choose Change to see displacement in
+millimetres, then save a project. Use the project as input to
+`kinetiq run` for full-precision geometry. The [six workflows](examples/README.md)
+include a real stdio [MCP client](examples/agent.py) and a local, pinned
+portrait review. The 0.2 development build has [open verification gates](docs/engineering/PLATFORM_COMPATIBILITY.md).
 
-    ```bash
-    brew install llvm
-    export DRJIT_LIBLLVM_PATH="$(brew --prefix llvm)/lib/libLLVM.dylib"
-    ```
+## Quick start
 
-*   **Windows:** The PyPI `drjit`/`mitsuba` wheels do not bundle `LLVM-C.dll`.
-    Install `libllvm-c19` via `mamba`/`conda` (`conda-forge` packages
-    `LLVM-C.dll` in `libllvm-c19`, not `libllvm19`, and places it on `PATH` by
-    default):
-
-    ```powershell
-    mamba install -n gnm -c conda-forge libllvm-c19
-    ```
-
-    If needed, set
-    `$env:DRJIT_LIBLLVM_PATH = "<env_path>\Library\bin\LLVM-C.dll"`.
-    Alternatively, use the official Windows LLVM installer
-    (`winget install -e --id LLVM.LLVM`) and set
-    `$env:DRJIT_LIBLLVM_PATH = "C:\Program Files\LLVM\bin\LLVM-C.dll"`.
-*   **Video I/O:** The video examples use `mediapy`, which requires `ffmpeg` on
-    `PATH` (e.g., `brew install ffmpeg` on macOS, `sudo apt-get install ffmpeg`
-    on Ubuntu/Debian, or `mamba install -n gnm -c conda-forge ffmpeg` on
-    Windows).
-*   **Kaggle downloads (optional):** Loading checkpoints with
-    `GNMRemoteSource.KAGGLE` requires `pip install kagglehub`.
-
-### 3. Install GNM
-
-Install the full ecosystem using the commands below. If you prefer to install
-the independent ecosystem components, please see instructions on their
-designated README pages.
-
-```bash
-git clone https://github.com/google/gnm.git
-cd gnm
-pip install -e ".[all]"
+```sh
+kinetiq inspect head
+kinetiq run --output head.glb --preview head.html < examples/head.json
 ```
 
-## Citation
-If you use any part of the GNM Ecosystem in your work, please consider citing
-the corresponding package. Relevant bibtex entries are listed below as well as
-within the individual packages.
+Open head.html in a browser. Drag the mesh, change the shading and press Home
+to reset. The first model call downloads external weights. Outputs must use
+new paths. To edit a coefficient, run `kinetiq inspect head --names` and
+choose one from the model. See the [recipe](examples/head.json).
 
-**GNM Head**
+```python
+import kinetiq as k
 
-```bibtex
-@article{ploumpis2026gnmhead,
-  title={GNM Head: A Generative aNthropometric Model of the human head},
-  author={Ploumpis, S. and Bednarik, J. and Zoss, G. and Guseinov, R. and Prasso, L. and Chandran, P. and Boyne, O. and Choutas, V. and Bolkart, T. and Wang, D. and Chai, M. and Qiu, D. and Winberg, S. and Rainer, G. and Bridgeman, L. and Helminger, L. and Collins, E. and Vicini, D. and Riviere, J. and Boetzel, Y. and Koumis, A. and Moschoglou, S. and Busch, J. and Herrera, C. and Still, J. and Ysebert, S. and Lincoln, P. and Escolano, S. O. and Rhemann, C. and Wood, E. and Beeler, T. and Zafeiriou, S.},
-  year={2026},
-  eprint={2607.23687},
-  archivePrefix={arXiv},
-  url={https://arxiv.org/abs/2607.23687},
-}
+model = k.load_shape(k.ShapeConfig("body"))
+body = k.generate(model)
+print(body.summary())
+k.preview(body, "body.html")
 ```
 
-## Contributing
-We'd love to accept your patches and contributions to this project! See
-[CONTRIBUTING.md](CONTRIBUTING.md) for more information on how to get started
-and how we handle external contributions.
+### Reconstruct a synthetic portrait
 
-## License
-This project is licensed under the Apache License, Version 2.0. See the
-[LICENSE](LICENSE) file for details.
+```sh
+python -m pip install ".[image]"
+python examples/portrait.py
+```
+
+Open portrait.html to inspect the result. The example uses an included
+synthetic image, GLR Edge landmarks and GMR Large regression. Reserve several
+GB for model downloads. For moving footage start with the
+[tracking and fitting examples](gnm/prediction/README.md#examples).
+
+### Architecture
+
+The SDK calls the same NumPy, JAX, PyTorch and TensorFlow model classes as
+the [research interface](gnm/shape/README.md). The CLI accepts
+[Shape recipes](kinetiq/recipe.schema.json) and [v4 projects](kinetiq/human.schema.json). The caller
+controls file paths and downloads. Studio takes mesh arrays and needs no
+running AI service. See [integration boundaries](docs/architecture/FINALVERSE_INTEGRATION.md)
+and the [research roadmap](docs/ROADMAP.md).
+
+## Research and responsible use
+
+GNM stands for Generative aNthropometric Model. Original models, demos and
+research code are credited to Google and the upstream contributors. Finalverse
+maintains these changes independently. No Google endorsement is implied.
+
+Cite Ploumpis et al., [GNM Head](https://arxiv.org/abs/2607.23687), using the
+[original BibTeX and author list](gnm/shape/README_HEAD.md#citation). For
+predictors retain their model IDs and [model cards](gnm/prediction/models/cards).
+Use consented media and protect inputs, coefficients and exports. Training
+coverage is limited. Geometry and landmark uncertainty cannot establish
+identity, demographic fairness or fitness for a specific use.
+
+## Community and licensing
+
+[Contribute](CONTRIBUTING.md) · [Change history](CHANGELOG.md) ·
+[Brand kit](docs/brand/BRAND_GUIDELINES.md) · [Attribution](docs/ATTRIBUTION.md)
+
+Apache License 2.0. Preserve the [full license](LICENSE), including the
+MIT notice for the tongue mesh component. External assets have their own
+source records. This development build has no published release.

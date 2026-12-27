@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GNM Ecosystem — Shared Editorial Design System
+   Finalverse KINETIQ — Shared Editorial Design System
    Luminous, editorial visual architecture
    ========================================================================== */
 
@@ -14,7 +14,7 @@
   --bg-canvas: #ffffff;
   --bg-page: #f8fafc;
   --bg-subtle: #f1f5f9;
-  --bg-tint: #eff6ff;
+  --bg-tint: #fff1e8;
   --surface: #ffffff;
   --surface-glass: rgba(255, 255, 255, 0.82);
   --surface-glass-strong: rgba(255, 255, 255, 0.92);
@@ -25,14 +25,14 @@
   --ink-muted: #64748b;
   --ink-faint: #94a3b8;
 
-  /* GNM Cobalt / Google-Blue Accents */
-  --accent: #1a56db;
-  --accent-bright: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-deep: #143660;
-  --accent-soft: rgba(37, 99, 235, 0.08);
-  --accent-soft-hover: rgba(37, 99, 235, 0.14);
-  --accent-border: rgba(37, 99, 235, 0.24);
+  /* KINETIQ research accents */
+  --accent: #b63514;
+  --accent-bright: #ad381d;
+  --accent-hover: #962708;
+  --accent-deep: #572511;
+  --accent-soft: rgba(201, 68, 29, 0.08);
+  --accent-soft-hover: rgba(201, 68, 29, 0.14);
+  --accent-border: rgba(201, 68, 29, 0.24);
 
   /* Secondary Semantic Accents */
   --teal: #0f766e;
@@ -46,7 +46,7 @@
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
   --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 18px 40px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(37, 99, 235, 0.06);
+  --shadow-card-hover: 0 18px 40px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(201, 68, 29, 0.06);
   --shadow-pill: 0 8px 30px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(15, 23, 42, 0.05);
 
   /* Geometry */
@@ -165,8 +165,8 @@ a {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  background: linear-gradient(135deg, #ad381d 0%, #0ea5e9 100%);
+  box-shadow: 0 0 0 3px rgba(201, 68, 29, 0.16);
   flex-shrink: 0;
 }
 
@@ -248,7 +248,7 @@ a {
   align-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 18% 45%, rgba(37, 99, 235, 0.12) 0%, rgba(14, 165, 233, 0.05) 32%, transparent 60%),
+    radial-gradient(circle at 18% 45%, rgba(201, 68, 29, 0.12) 0%, rgba(14, 165, 233, 0.05) 32%, transparent 60%),
     radial-gradient(circle at 82% 24%, rgba(99, 102, 241, 0.08) 0%, transparent 48%),
     linear-gradient(108deg, #e7effc 0%, #f1f5fb 38%, #f8fafc 68%, #f4f7fe 100%);
   border-bottom: 1px solid var(--border);
@@ -729,7 +729,7 @@ a {
   justify-content: center;
   padding: 24px;
   background:
-    radial-gradient(circle at 30% 28%, rgba(37, 99, 235, 0.14), transparent 55%),
+    radial-gradient(circle at 30% 28%, rgba(201, 68, 29, 0.14), transparent 55%),
     radial-gradient(circle at 75% 75%, rgba(14, 165, 233, 0.12), transparent 52%),
     linear-gradient(135deg, #edf3ff 0%, #f8fafc 60%, #e9f0fd 100%);
 }
@@ -760,7 +760,7 @@ a {
 .card-status-badge--live {
   background: rgba(255, 255, 255, 0.9);
   color: var(--accent);
-  border: 1px solid rgba(37, 99, 235, 0.22);
+  border: 1px solid rgba(201, 68, 29, 0.22);
   box-shadow: var(--shadow-xs);
 }
 
@@ -841,7 +841,7 @@ a {
 
 .get-started-card {
   background:
-    radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.08), transparent 46%),
+    radial-gradient(circle at 0% 0%, rgba(201, 68, 29, 0.08), transparent 46%),
     radial-gradient(circle at 100% 100%, rgba(14, 165, 233, 0.07), transparent 45%),
     var(--surface);
   border: 1px solid var(--border);
@@ -1273,7 +1273,7 @@ a {
 .stub-badge--live {
   background: #ffffff;
   color: var(--accent);
-  border: 1px solid rgba(37, 99, 235, 0.28);
+  border: 1px solid rgba(201, 68, 29, 0.28);
   box-shadow: var(--shadow-xs);
 }
 

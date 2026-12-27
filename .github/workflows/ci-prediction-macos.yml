@@ -1,4 +1,4 @@
-name: Prediction macOS
+name: KINETIQ Perception · macOS
 
 on:
   push:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   prediction-macos:
-    name: Prediction macOS
+    name: KINETIQ Perception · macOS
     uses: ./.github/workflows/reusable-test.yml
     with:
       os: macos-latest

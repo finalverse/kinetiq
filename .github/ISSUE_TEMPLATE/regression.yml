@@ -1,0 +1,24 @@
+name: Report a regression
+description: Reproduce a failure with synthetic data
+body:
+  - type: markdown
+    attributes:
+      value: Keep private geometry, images, credentials and caches out of issues. Report security concerns privately.
+  - type: textarea
+    attributes:
+      label: Environment
+      description: Include commit, OS, architecture, Python, backend, model variant and version.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Minimal synthetic reproducer
+      description: Give exact steps and redacted diagnostics.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and observed behavior
+      description: Include units and tolerances when relevant.
+    validations:
+      required: true

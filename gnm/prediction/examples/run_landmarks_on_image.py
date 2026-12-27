@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-r"""Predicts dense 2D landmarks on a single image with GLR (LandmarkModel).
+r"""KINETIQ Perception.
+
+Predicts dense 2D landmarks on a single image with GLR (LandmarkModel).
 
 Example usage:
   python gnm/prediction/examples/run_landmarks_on_image.py \

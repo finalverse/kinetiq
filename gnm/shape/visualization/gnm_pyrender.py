@@ -20,9 +20,11 @@ arguments; call `render_gnm.render_gnm` or `GNMMeshRenderer` rather than
 """
 
 from collections.abc import Callable, Mapping
+import ctypes
 import dataclasses
 import functools
 import os
+import sys
 import tempfile
 import types
 from typing import Any, ClassVar, Self
@@ -35,10 +37,31 @@ from gnm.shape.visualization import render_common
 import numpy as np
 import numpy.typing as npt
 
-if 'PYOPENGL_PLATFORM' not in os.environ:
-  os.environ['PYOPENGL_PLATFORM'] = 'osmesa'
+# Finalverse modification. Keep native desktop contexts. PyRender 0.1.45's
+# pinned PyOpenGL lacks OSMesaCreateContextAttribs. Use EGL for headless Linux.
+if sys.platform.startswith('linux') and not os.getenv('DISPLAY'):
+  os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
+  if os.environ['PYOPENGL_PLATFORM'] == 'egl':
+    os.environ.setdefault('PYGLET_HEADLESS', 'true')
+    os.environ.setdefault('EGL_PLATFORM', 'surfaceless')
 import pyrender  # pylint: disable=wrong-import-position,ungrouped-imports
 
+def _register_byref_handler() -> None:
+  """PyOpenGL 3.1.0 expects builtins.CArgObject, now _ctypes.CArgObject."""
+  import OpenGL  # pylint: disable=import-outside-toplevel
+  if OpenGL.__version__ != '3.1.0':
+    return
+  from OpenGL.arrays import arraydatatype  # pylint: disable=import-outside-toplevel
+  from OpenGL.arrays import ctypesparameters  # pylint: disable=import-outside-toplevel
+
+  pointer = ctypes.byref(ctypes.c_uint())
+  try:
+    arraydatatype.ArrayDatatype.getHandler(pointer)
+  except TypeError:
+    ctypesparameters.CtypesParameterHandler().register([type(pointer)])
+
+
+_register_byref_handler()
 enpt = gnm_typing.enpt
 
 # Light direction for shading, in camera-space.
@@ -49,7 +72,8 @@ _LIGHT_INTENSITY = 3.34  # Empirically chosen.
 # Transparent black background for correct alpha blending.
 _BLACK = (0.0, 0.0, 0.0, 0.0)
 
-DEFAULT_RENDERER_FACTORY = pyrender.OffscreenRenderer
+# Public constant retained for compatibility with existing renderer factories.
+DEFAULT_RENDERER_FACTORY = pyrender.OffscreenRenderer  # pylint: disable=invalid-name
 
 
 class ProjectionMatrixCamera(pyrender.Camera):
@@ -556,7 +580,9 @@ def render(
 @functools.cache
 def _custom_fragment_file(fragment_shader: str) -> str:
   """Returns a custom fragment shader file with modified diffuse lighting."""
-  filepath = pyrender.shader_program.get_shader_path(fragment_shader)
+  # The PyPI build exposes resolved shader paths on ShaderProgram.
+  resolve = getattr(pyrender.shader_program, 'get_shader_path', None)
+  filepath = resolve(fragment_shader) if resolve else fragment_shader
   with open(filepath, 'r', encoding='utf-8') as f:
     mesh_frag_shader = f.readlines()
 
@@ -616,7 +642,9 @@ class CustomShaderCache(pyrender.shader_program.ShaderProgramCache):
     # Create new program with custom fragment shader
     program = pyrender.shader_program.ShaderProgram(
         vertex_shader=original_program.vertex_shader,
-        fragment_shader=_custom_fragment_file(fragment_shader),
+        fragment_shader=_custom_fragment_file(
+            getattr(original_program, 'fragment_shader', fragment_shader)
+        ),
         geometry_shader=original_program.geometry_shader,
         defines=original_program.defines,
     )
@@ -628,6 +656,10 @@ def _override_shader_cache(renderer: pyrender.OffscreenRenderer) -> None:
   """Overrides the shader cache with a custom cache."""
   # pylint: disable=protected-access
   if r := renderer._renderer:
+    # PyRender applies a Retina window scale and bilinear resize even to
+    # offscreen buffers. The requested size already includes supersampling.
+    if sys.platform == 'darwin' and hasattr(r, 'dpscale'):
+      r.dpscale = 1
     cache = r._program_cache
     r._program_cache = CustomShaderCache(cache)
   # pylint: enable=protected-access

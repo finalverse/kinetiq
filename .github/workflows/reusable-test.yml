@@ -41,12 +41,15 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: "pip"
 
-      - name: Install google-gnm package
+      - name: Install finalverse-kinetiq package
         env:
           EXTRAS: ${{ inputs.extras }}
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install ".[${EXTRAS}]"
+          python -m pip install uv==0.13.14
+          uv export --locked --no-emit-project --extra "${EXTRAS%,*}" --extra dev --extra agent -o deps.txt
+          uv pip install --system -r deps.txt
+          uv pip install --system --no-deps .
+          uv pip check --system
 
       - name: Run unit tests against installed wheel
         env:
@@ -60,6 +63,20 @@ jobs:
           # other packaged code) will be silently skipped here.
           SITE_PACKAGES="$(python -c 'import pathlib, sysconfig; print(pathlib.Path(sysconfig.get_path("purelib")).as_posix(), end="")')"
           cp conftest.py "${SITE_PACKAGES}/"
+          if [[ "$TEST_PATH" == "gnm/shape" ]]; then
+            cp -R tests "$RUNNER_TEMP/contracts"
+            cp tools/verify_models.py "$RUNNER_TEMP/"
+            (
+              cd "$RUNNER_TEMP"
+              kinetiq capabilities
+              python -m pytest -q contracts
+              if [[ "$RUNNER_OS" == "Linux" && "${{ matrix.python-version }}" == "3.12" ]]; then
+                for backend in numpy jax pytorch tensorflow; do
+                  python verify_models.py "$backend"
+                done
+              fi
+            )
+          fi
           cd "${SITE_PACKAGES}"
           if [[ -n "${IGNORE_SUBDIR}" ]]; then
             python -m pytest -vv --ignore="${TEST_PATH}/${IGNORE_SUBDIR}" "${TEST_PATH}"

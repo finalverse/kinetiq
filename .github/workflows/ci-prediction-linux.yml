@@ -1,4 +1,4 @@
-name: Prediction Linux
+name: KINETIQ Perception · Linux
 
 on:
   push:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   prediction-linux:
-    name: Prediction Linux
+    name: KINETIQ Perception · Linux
     uses: ./.github/workflows/reusable-test.yml
     with:
       os: ubuntu-latest

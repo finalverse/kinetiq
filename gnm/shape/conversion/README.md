@@ -1,4 +1,4 @@
-# GNM Conversion
+# KINETIQ Shape · Conversion
 
 `gnm.shape.conversion` converts GNM PCA expression coefficients to and from
 external animation rig standards.

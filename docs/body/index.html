@@ -3,35 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GNM Body &mdash; A Generative Anthropometric Model of the Human Body</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3C/svg%3E"
-  />
+  <title>KINETIQ Shape · Body preview &mdash; A Generative Anthropometric Model of the Human Body</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <meta
     name="description"
-    content="GNM Body: A Generative Anthropometric Model of the Human Body — disentangled skeleton scale, residual body, head, hand, and facial expression spaces, model formulation, linear basis gallery, and real-time browser demo."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
+    content="KINETIQ Shape · Body preview: A Generative Anthropometric Model of the Human Body — disentangled skeleton scale, residual body, head, hand, and facial expression spaces, model formulation, linear basis gallery, and real-time browser demo."
   />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="./body.css" />
+  <link rel="stylesheet" href="../research.css" />
 </head>
 <body id="top">
   <!-- Floating Translucent Glassmorphic Pill Navigation -->
   <header class="floating-nav-wrap">
-    <nav class="floating-nav" aria-label="GNM Body sections">
+    <nav class="floating-nav" aria-label="KINETIQ Shape · Body preview sections">
       <a class="nav-brand nav-back-arrow" href="../index.html#human-models">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5" />
           <path d="m11 18-6-6 6-6" />
         </svg>
-        <span>GNM Ecosystem</span>
+        <img width="24" height="24" src="../symbol.svg" alt=""><span>KINETIQ</span>
       </a>
       <span class="nav-divider" aria-hidden="true"></span>
       <div class="nav-items">
@@ -47,12 +38,12 @@
     <!-- Hero Title, Actions, Full-Width Teaser, & Section Overview -->
     <section class="head-hero" aria-labelledby="body-title">
       <div class="head-hero-header">
-        <h1 class="head-hero-title" id="body-title">GNM Body</h1>
+        <h1 class="head-hero-title" id="body-title">KINETIQ Shape · Body preview</h1>
         <p class="head-hero-subtitle">A Generative Anthropometric Model of the Human Body</p>
         <div class="head-hero-actions">
           <a
             class="btn btn-primary"
-            href="https://github.com/google/GNM"
+            href="https://github.com/finalverse/kinetiq"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -92,9 +83,10 @@
             preload="auto"
           ></video>
         </div>
+        <figcaption class="origin">Original GNM research demonstration · Google</figcaption>
       </figure>
 
-      <ul class="head-toc" aria-label="GNM Body sections overview">
+      <ul class="head-toc" aria-label="KINETIQ Shape · Body preview sections overview">
         <li>
           <a class="head-toc-link" href="#sec1">Shape Space</a>
           <span>Continuous morphing across the skeleton scale, residual body, head delta, hand delta, and facial expression spaces.</span>
@@ -129,7 +121,7 @@
         <p class="sec-lead">
           Continuous interpolation through 15 random samples across each identity subspace and the
           facial expression space. Note that the facial expression space is that of
-          <a href="../head/index.html">GNM Head</a> and thus fully compatible, however, the
+          <a href="../head/index.html">KINETIQ Shape · Head</a> and thus fully compatible, however, the
           identity space is not.
         </p>
       </div>
@@ -436,7 +428,7 @@
                   muted
                   playsinline
                   preload="auto"
-                  aria-label="Final posed GNM Body mesh in GNM blue"
+                  aria-label="Final posed GNM Body mesh in blue"
                 ></video>
               </div>
               <div class="eq-caption eq-c13c" data-part="final">
@@ -592,12 +584,12 @@
     <div class="site-footer-inner">
       <div class="footer-brand">
         <span class="nav-brand-dot" aria-hidden="true"></span>
-        <span>GNM Body &middot; Part of the GNM Ecosystem</span>
+        <span>KINETIQ Shape · Body preview &middot; Part of the Finalverse KINETIQ</span>
       </div>
       <div class="footer-links">
-        <a href="../index.html#human-models">&larr; GNM Ecosystem</a>
-        <a href="../head/index.html">GNM Head</a>
-        <a href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html#human-models">&larr; Finalverse KINETIQ</a>
+        <a href="../head/index.html">KINETIQ Shape · Head</a>
+        <a href="https://github.com/finalverse/kinetiq" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span>Apache 2.0</span>
       </div>
     </div>

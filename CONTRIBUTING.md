@@ -1,34 +1,28 @@
-# How to Contribute
+# Contributing to Finalverse KINETIQ
 
-We'd love to accept your patches and contributions to this project. There are
-just a few small guidelines you need to follow.
+Start with [development setup](docs/DEVELOPMENT.md). Use a focused branch,
+include the smallest reproducer and test the behavior you change. Describe
+model versions, coordinate conventions, platforms and limitations. Submit a
+pull request to finalverse/kinetiq for review.
 
-## Before you begin
+Keep licensing and authorship notices, mark modifications and credit source
+materials. Use synthetic or explicitly authorized fixtures. Do not submit
+portraits, private meshes, access tokens, checkpoint caches or build outputs.
+Report accessibility, representation and privacy concerns alongside numerical
+regressions. Treat other contributors with respect.
 
-## Contributor License Agreement
+For contributions directed to the original Google research project, consult
+[its contribution process](https://github.com/google/GNM/blob/main/CONTRIBUTING.md),
+including its Google CLA and community guidelines. The fork's process is
+independent.
 
-Contributions to this project must be accompanied by a
-[Contributor License Agreement](https://cla.developers.google.com/about) (CLA).
-You (or your employer) retain the copyright to your contribution; this simply
-gives us permission to use and redistribute your contributions as part of the
-project.
+## Community practice
 
-If you or your current employer have already signed the Google CLA (even if it
-was for a different project), you probably don't need to do it again.
-
-Visit <https://cla.developers.google.com/> to see your current agreements or to
-sign a new one.
-
-### Review our community guidelines
-
-This project follows
-[Google's Open Source Community Guidelines](https://opensource.google/conduct/).
-
-## Contribution process
-
-## Code Reviews
-
-All submissions, including submissions by project members, require a review. We
-use GitHub pull requests for this purpose. Consult
-[GitHub Help](https://help.github.com/articles/about-pull-requests/) for more
-information on using pull requests.
+Welcome first-time contributors and explain technical decisions in plain
+language. Critique methods and evidence. Avoid harassment, personal attacks,
+unwanted identification and unsolicited private datasets. Flag harmful
+content to maintainers privately. Reviewers should ask for a synthetic test,
+an updated schema or example for interface changes, and evidence for any
+accuracy or portability claim. Include keyboard and small-screen checks for
+interactive changes. Re-run the [release checks](docs/engineering/RELEASE_ENGINEERING.md)
+when changing package contents.

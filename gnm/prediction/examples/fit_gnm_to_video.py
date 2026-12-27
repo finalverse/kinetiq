@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-r"""Fits a 3D GNM Head to a video with Fitter (FirstOrderFitter).
+r"""KINETIQ Perception.
+
+Fits a 3D GNM Head to a video with Fitter (FirstOrderFitter).
 
 Example usage:
   python gnm/prediction/examples/fit_gnm_to_video.py \
@@ -227,7 +229,7 @@ def main(argv: Sequence[str]) -> None:
           fitter,
       )
   )
-  logging.info('Running video GNM Head fitting...')
+  logging.info('KINETIQ Perception · Fitting a head to video...')
   observations, fitted_parameters = pipeline.process(
       collection_module.Collection(),
       parameters_module.FittingParameters(),

@@ -12,14 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Finalverse for the KINETIQ distribution and SDK.
 [build-system]
-requires = ["setuptools>=77.0.3"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "google-gnm"
-version = "3.0.0"
-description = "GNM: Generative aNthropometric Model"
+name = "finalverse-kinetiq"
+version = "0.4.0.dev0"
+description = "Finalverse KINETIQ | Parametric human geometry, image-based head reconstruction and interactive 3D inspection"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -30,22 +31,34 @@ dependencies = [
     "imageio",
     "immutabledict",
     "importlib_resources",
-    "ipywidgets",
     "jaxtyping",
-    "notebook",
-    "numpy",
-    "opencv-python",
+    "numpy>=1.26",
+    "jsonschema>=4.23,<5",
     "opt-einsum",
     "rtree",
     "scipy",
-    "tensorflow",
     "tqdm",
     "trimesh",
     "typeguard==2.13.3",
     "typing_extensions",
 ]
 
+[project.urls]
+Repository = "https://github.com/finalverse/kinetiq"
+Documentation = "https://github.com/finalverse/kinetiq/tree/main/docs"
+Research = "https://arxiv.org/abs/2607.23687"
+
+[project.scripts]
+kinetiq = "kinetiq.cli:main"
+kinetiq-mcp = "kinetiq.mcp_server:main"
+
 [project.optional-dependencies]
+notebooks = ["notebook", "ipywidgets"]
+tensorflow = ["tensorflow"]
+agent = ["mcp>=1.20,<2"]
+image = ["opencv-python-headless", "pillow", "ai-edge-litert"]
+render = ["opencv-python-headless", "pyrender==0.1.45", "pyglet>=2.1,<3"]
+perception = ["finalverse-kinetiq[predict]"]
 jax = [
     "jax",
 ]
@@ -54,13 +67,14 @@ pytorch = [
 ]
 mitsuba = [
     "drjit",
+    "opencv-python-headless",
     "mitsuba",
 ]
 shape-all = [
-    "google-gnm[jax,pytorch,mitsuba]",
+    "finalverse-kinetiq[jax,pytorch,mitsuba,tensorflow,notebooks]",
 ]
 predict = [
-    "ai-edge-litert",
+    "finalverse-kinetiq[image,tensorflow]",
     "chex",
     "einops",
     "jax",
@@ -71,10 +85,10 @@ predict = [
     "pygltflib",
 ]
 predict-all = [
-    "google-gnm[predict,mitsuba]",
+    "finalverse-kinetiq[predict,mitsuba]",
 ]
 all = [
-    "google-gnm[shape-all,predict-all]",
+    "finalverse-kinetiq[shape-all,predict-all,agent]",
 ]
 dev = [
     "huggingface-hub",
@@ -85,7 +99,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["gnm*"]
+include = ["gnm*", "kinetiq*"]
 exclude = [
     "gnm.prediction.demos",
     "gnm.prediction.demos.*",
@@ -94,6 +108,7 @@ exclude = [
 ]
 
 [tool.setuptools.package-data]
+"kinetiq" = ["*.html", "*.js", "*.json", "py.typed"]
 "gnm.shape" = [
     "data/**/*.png",
     "data/**/*.jpg",

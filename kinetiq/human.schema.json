@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "variant"],
+  "properties": {
+    "schema": {"const": "kinetiq.human/1"},
+    "variant": {"enum": ["head", "body", "openxr_head"]},
+    "identity": {"$ref": "#/$defs/weights"},
+    "target": {"$ref": "#/$defs/weights"},
+    "mix": {"type": "number", "minimum": 0, "maximum": 1},
+    "expression": {"$ref": "#/$defs/weights"},
+    "pose": {
+      "type": "object", "maxProperties": 64,
+      "propertyNames": {"pattern": "^[a-zA-Z0-9_]{1,80}$"},
+      "additionalProperties": {"type": "array", "minItems": 3, "maxItems": 3,
+        "items": {"type": "number", "minimum": -1.57, "maximum": 1.57}}
+    }
+  },
+  "dependentRequired": {"mix": ["target"], "target": ["mix"]},
+  "if": {"properties": {"variant": {"const": "openxr_head"}}},
+  "then": {"properties": {"expression": {"additionalProperties": {"type":"number","minimum":0,"maximum":1}}}},
+  "$defs": {
+    "weights": {
+      "type": "object", "maxProperties": 32,
+      "propertyNames": {"pattern": "^[a-zA-Z0-9_]{1,80}$"},
+      "additionalProperties": {"type": "number", "minimum": -3, "maximum": 3}
+    }
+  }
+}

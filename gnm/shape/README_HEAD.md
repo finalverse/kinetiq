@@ -1,11 +1,12 @@
-# GNM Head
+# KINETIQ Shape · Head
+
+[Finalverse KINETIQ](../../README.md) · [SDK reference](../../docs/SDK.md) · [Installation](../../docs/INSTALLATION.md)
 
 [![Technical Report](https://img.shields.io/badge/arXiv-2607.23687-b31b1b.svg)](https://arxiv.org/abs/2607.23687)
-[![Project Webpage](https://img.shields.io/badge/Project-Webpage-blue.svg)](https://google.github.io/GNM/head/index.html)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/google/gnm/blob/main/LICENSE)
+[![Upstream demo](https://img.shields.io/badge/Project-Webpage-blue.svg)](https://google.github.io/GNM/head/index.html)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/finalverse/kinetiq/blob/main/LICENSE)
 
-Welcome to the GNM Head repository — a Generative Anthropometric Model of the
-Human Head (part of the [GNM Shape](README.md) package). GNM Head is an
+[KINETIQ Shape](README.md) provides GNM Head, an
 anatomically grounded 3D parametric statistical model learned from a large
 dataset of 3D scans, engineered for fine-grained, disentangled control over
 facial identity, expression, and articulated pose. It combines outer facial
@@ -15,8 +16,8 @@ identity components, 383 localized expression components, and a 4-joint
 articulated linear blend skinning (LBS) rig (neck, head, left eye, and right
 eye). Explore the interactive shape space, formulation, anatomical breakdown,
 and real-time 3D viewer on the
-[GNM Head webpage](https://google.github.io/GNM/head/index.html), or see the
-[GNM Shape README](README.md) for installation and basic model loading
+[original GNM Head webpage](https://google.github.io/GNM/head/index.html), or see the
+[KINETIQ Shape README](README.md) for installation and basic model loading
 instructions.
 
 ![GNM Head Teaser](assets/readme/teaser.gif)
@@ -42,13 +43,13 @@ To experiment with generating a human head mesh from custom identity,
 expression, joint rotations and global translation, please see
 `gnm/shape/demos/gnm_head_demo.ipynb`.
 
-![sampling](assets/readme/gnm_head_demo.gif)
+![sampling](assets/readme/kinetiq_head_demo.gif)
 
 ## Using the Semantic Sampler
 
 Generate meaningful identity and expression parameters using the
 `ExpressionSampler` and `IdentitySampler` (assuming `gnm_head` is loaded as
-shown in the [GNM Shape Getting Started](README.md#getting-started) guide).
+shown in the [KINETIQ Shape Getting Started](README.md#getting-started) guide).
 
 ### Expression Sampling
 
@@ -56,7 +57,7 @@ shown in the [GNM Shape Getting Started](README.md#getting-started) guide).
 from gnm.shape import semantic_sampler
 import trimesh
 
-gnm = gnm_head  # From GNM Shape Getting Started.
+gnm = gnm_head  # From KINETIQ Shape Getting Started.
 faces = gnm.triangles
 expr_sampler = semantic_sampler.ExpressionSampler()
 
@@ -100,7 +101,7 @@ mesh_identity.export("sampled_identity_face.obj")
 To experiment with identity and expression sampling and blending, please see
 `gnm/shape/demos/semantic_gnm_demo.ipynb`.
 
-![sampling](assets/readme/semantic_gnm_demo.gif)
+![sampling](assets/readme/semantic_kinetiq_demo.gif)
 
 ## XR Blocks Demo
 
@@ -298,10 +299,10 @@ To learn more about the technical details including the formal model definition,
 
 ## Contributing
 We'd love to accept your patches and contributions to this project! See
-[CONTRIBUTING.md](https://github.com/google/gnm/blob/main/CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/finalverse/kinetiq/blob/main/CONTRIBUTING.md)
 for more information on how to get started and how we handle external
 contributions.
 
 ## License
 This project is licensed under the Apache License, Version 2.0. See the
-[LICENSE](https://github.com/google/gnm/blob/main/LICENSE) file for details.
+[LICENSE](https://github.com/finalverse/kinetiq/blob/main/LICENSE) file for details.
