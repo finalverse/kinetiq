@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src blob:; script-src 'unsafe-inline'; img-src blob: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>KINETIQ · World Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#12212b;color:#f2f5ef;margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;gap:12px}
+header{height:64px;padding:0 26px;background:#111b24;border-bottom:1px solid #ffffff1f}
+header strong{letter-spacing:-1px;font-size:22px;font-weight:850}header span{color:#c4cfd3;border-left:1px solid #ffffff40;padding-left:20px;margin-left:8px}
+small,.eyebrow,footer,#fps{font:11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+header small{color:#9ce4d5;margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 358px;height:calc(100dvh - 64px)}
+#scene{position:relative;isolation:isolate;overflow:hidden;background:#315068}#stage,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(#0f203b55,transparent 25%,transparent 69%,#051727b3)}
+#place,footer,nav,#message{position:absolute;z-index:2;left:26px;right:26px}#place{pointer-events:none;top:26px;text-shadow:0 1px 7px #16233e66}
+h1{font-size:clamp(29px,3vw,50px);letter-spacing:-.04em;line-height:1.12;margin:4px 0 10px;font-weight:550}
+#place small{color:#f8f4e9}#place span{color:#f8f4e9}footer{bottom:21px;color:#e5edef;justify-content:space-between}
+nav{bottom:58px;justify-content:center;gap:4px}
+button{font:inherit;font-size:13px;line-height:1.2;font-weight:550;cursor:pointer;border:1px solid #c9cfcd;background:none;border-radius:9px;color:inherit;padding:10px 13px;transition:background .15s}
+button:hover{background:#dce6e1}button:focus-visible{outline:3px solid #e48046;outline-offset:2px}
+nav button{background:#0e1c29c9;border:1px solid #ffffff25;color:#fff;backdrop-filter:blur(14px)}
+nav button:hover,nav [aria-pressed=true]{background:#e5f0ec;color:#112231}
+#message{top:42%;margin:auto;width:max-content;max-width:85%;border-radius:10px;background:#102536de;padding:13px 18px}
+aside{background:#f5f4ed;color:#182a32;overflow:auto;padding:24px 23px 28px}
+.eyebrow,aside small{color:#526768}h2{font-size:24px;letter-spacing:-.04em;line-height:1.25;margin:7px 0 10px}
+p{color:#526264;margin:0 0 15px;font-size:14px}.row{justify-content:space-between}
+#phase{font-size:12px;font-weight:650;background:#d6e9e1;color:#225f52;border-radius:20px;padding:4px 10px;text-transform:capitalize}
+section{padding:21px 0 17px;border-bottom:1px solid #c8d2cb}
+#actions{display:flex;gap:7px;flex-wrap:wrap}
+#actions button:first-child{background:#163e3f;color:white;width:100%;padding:14px;text-align:left;display:flex;justify-content:space-between;font-size:15px;border:0}
+#actions button:first-child:after{content:"→"}#actions button:first-child:hover{background:#245953}
+.person{display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:10px;margin-top:14px}
+.person i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:white;background:#257867;font-style:normal;font-weight:650}
+.person b{font-size:15px}.person span{display:block;font-size:12px;color:#55666a}
+.person button{font-size:12px;padding:6px 9px}dl{display:grid;grid-template-columns:auto auto;font-size:13px;gap:6px;margin:10px 0 0}dt{color:#506468}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+form{display:flex;gap:4px;margin-top:10px}input{font:inherit;flex:1;min-width:0;border-radius:8px;border:1px solid #bccaca;padding:7px}
+#opinions p{font-size:13px;margin:0 0 6px}#opinions:not(:empty){border-left:3px solid #e28651;padding-left:9px;margin:10px 0 15px}
+#note{margin:12px 0 0;font-size:13px;color:#825733;overflow-wrap:anywhere}#note:empty{margin:0}
+details{padding-top:15px;color:#4a6060;font-size:13px}summary{cursor:pointer;font-weight:600}details p{font-size:13px;margin:9px 0 0}
+#log{text-transform:capitalize}button:disabled{opacity:.6;cursor:wait}
+@media(max-width:880px){main{display:block;height:auto}#scene{height:max(390px,56dvh)}aside{padding:22px;overflow:visible}header{padding:0 14px;height:55px;gap:6px}header span{padding-left:11px;margin-left:6px;font-size:13px}header strong{font-size:19px}header small{font-size:10px}
+#place,footer,nav{left:14px;right:14px}#place{top:14px}#place span{font-size:12px}footer{bottom:9px;font-size:9px}nav{bottom:35px}nav button{padding:9px;font-size:12px}}
+</style></head><body>
+<header><svg width="26" height="28" viewBox="0 0 100 100" fill="#ff7048" aria-hidden="true"><circle cx="31" cy="19" r="12"/><path d="M9 40H30L23 72Q20 85 6 90ZM30 87L37 53Q40 39 51 32L84 10L94 25L58 49L85 87H61L45 62Q42 82 30 87Z"/></svg><strong>KINETIQ</strong><span>World Studio</span><small>● Private</small></header>
+<main>
+<div id="scene">
+<div id="stage"></div>
+<div id="place"><small id="eyeline">Finalverse · 05</small><h1 id="world">Evening Pier</h1><span id="caption">Preparing the stage</span></div>
+<div id="message" role="status">Preparing the synthetic cast…</div>
+<nav aria-label="Camera"><button value="pair">Pair</button><button value="iris">Iris</button><button value="ren">Ren</button><button value="wide">Site</button><button id="play">Pause</button></nav>
+<footer><span>Drag to orbit · Scroll to zoom</span><span id="fps">WebGL</span></footer>
+</div>
+<aside>
+<div class="row"><small id="revision">Local edition</small><span id="phase">Loading</span></div>
+<section><h2 id="title">The lightkeepers</h2><p id="brief"></p><div id="opinions"></div><div id="actions"></div><p id="note" role="status"></p></section>
+<section><div class="row"><span class="eyebrow">Residents</span><small id="count"></small></div><div id="cast"></div></section>
+<section><div class="row"><span class="eyebrow">World ledger</span><small id="tick"></small></div><dl id="ledger"></dl></section>
+<details><summary>Direct in words</summary>
+<p>Try “say hello”, “propose lamps” or “ask the residents”. Review and click the suggested action to run it.</p>
+<form id="directions"><input id="intent" maxlength="100" aria-label="Direction" placeholder="Your direction" required><button>Suggest</button></form><p id="help" role="status"></p></details>
+<details><summary>Session history</summary><p id="log"></p></details>
+<details><summary>Permissions and privacy</summary><p id="policy"></p><p>Local synthetic trial. The edge lamps cost one simulated work unit. No payment, permanent installation or public sharing. Stop the host to revoke access.</p></details>
+</aside></main>
+<script>/* LIB */</script>
+<script>/* APP */</script></body></html>

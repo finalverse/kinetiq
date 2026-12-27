@@ -19,7 +19,7 @@ from .state import digest, validate
 WORLDS = ("Pier", "Inlet")
 RULES = {"registered": ["initialize"], "ready": ["activate"], "active": ["enter"],
          "resident": ["meet", "design", "advise", "place", "decline", "inspect",
-                      "remove", "switch", "suspend", "leave"],
+                      "remove", "switch", "switch-ren", "suspend", "leave"],
          "suspended": ["restore", "leave"], "departed": ["enter", "transfer", "retire"],
          "retired": []}
 ACTIONS = frozenset(op for ops in RULES.values() for op in ops) | {"read", "export", "register"}
@@ -146,7 +146,8 @@ class Harbor:
                 continue
             if op in ("place", "decline", "advise") and status != "review":
                 continue
-            if op == "advise" and (site["votes"] or self.gateway is None):
+            if op == "advise" and (self.gateway is None or any(
+                    v["choice"] != "unavailable" for v in site["votes"])):
                 continue
             if op in ("inspect", "remove") and status != "placed":
                 continue
@@ -208,9 +209,9 @@ class Harbor:
             if cancelled():
                 raise InterruptedError
             self.advance(data, op)
-            self.policy.require(op, world)
             if cancelled():
                 raise InterruptedError
+            self.policy.require(op, world)
             write(db, data, op, self.policy)
             return self.view(data)
 
@@ -231,8 +232,8 @@ class Harbor:
                 for p in person["projects"]:
                     p.update(cursor=0, cues=score(p["profile"]), audio=None, revision=p["revision"]+1)
         site = data["sites"][data["world"]]
-        if op == "switch":
-            person = people[0]
+        if op in ("switch", "switch-ren"):
+            person = people[int(op == "switch-ren")]
             i, _ = resolve(person)
             person["being"]["selected"] = person["forms"][1-i]["id"]
         destination = dict(initialize="ready", activate="active", enter="resident",
@@ -275,7 +276,7 @@ class Harbor:
                                    residency=[site["id"]] if member else [],
                                    cognition="souls/"+scope if member else "offline",
                                    relationships=[site["id"]+"/1-2"] if member and site["contacts"] else [])
-            if op in ("initialize", "activate", "enter", "transfer", "meet", "design", "switch", "restore"):
+            if op in ("initialize", "activate", "enter", "transfer", "meet", "design", "switch", "switch-ren", "restore"):
                 person["pose"] = animate(self.engine, person, op)
             elif not member:
                 person["pose"] = None

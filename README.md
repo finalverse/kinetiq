@@ -11,9 +11,20 @@ toolkit, built on Google’s open GNM research.
 
 [Installation](docs/INSTALLATION.md) · [SDK reference](docs/SDK.md) ·
 [Examples](examples) · [Build the interactive site](docs/DEVELOPMENT.md#website) ·
-[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_04_REPORT.md)
+[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_05_REPORT.md)
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
+
+## Meet two residents at Evening Pier
+
+**World Studio · 0.5.0.dev0** is a private experiment with two synthetic
+residents. Change either body, exchange a greeting, review a generated lighting
+proposal and revisit the scene after restart. Requires separately provisioned
+Finalverse libraries and the local model cache. The core SDK works independently.
+
+[Walkthrough](docs/engineering/KINETIQ_PHASE_05_REPORT.md) ·
+[Build the bridge](docs/architecture/FINALVERSE_CIVILIZATION_INTEGRATION.md) ·
+[What was tested](docs/engineering/KINETIQ_PHASE_05_VERIFICATION.md)
 
 ## Direct a performance
 

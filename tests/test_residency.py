@@ -140,3 +140,78 @@ def test_read_only(host):
         host.apply("initialize", None)
     with pytest.raises(FileExistsError):
         r.Harbor.create(host.path, r.Policy(["Pier"], r.ACTIONS), Fixture(), None)
+
+
+def test_projection_and_bounded_directions(host):
+    from kinetiq.harbor import Studio
+    studio = Studio(host)
+    step(host, "initialize activate enter")
+    state = studio.view()
+    assert studio.handle("/suggest", {"text": "Say hello!"}) == {"op": "meet"}
+    assert studio.view() == state
+    for text in ("approve trial", "say hello and place lamps", "pay", 12, ""):
+        with pytest.raises(ValueError):
+            studio.handle("/suggest", {"text": text})
+    with pytest.raises(ValueError):
+        studio.handle("/apply", {"op": "meet", "approval": state["plans"]["meet"], "grant": True})
+    before = host.snapshot()
+    for field in ("id", "selected", "project"):
+        assert field not in state["people"][0]
+    assert "private-memory" not in json.dumps(state)
+    assert set(state["site"]["records"][0]) == {"position"}
+    step(host, "switch-ren")
+    after = host.snapshot()
+    assert before["people"][0]["selected"] == after["people"][0]["selected"]
+    assert before["people"][1]["selected"] != after["people"][1]["selected"]
+    assert before["people"][1]["id"] == after["people"][1]["id"]
+
+
+def test_no_ambient_export_or_stale_take(host):
+    from kinetiq.harbor import Studio
+    studio = Studio(host)
+    key = studio.view()["people"][0]["key"]
+    host.policy = r.Policy(["Pier"], ["read"])
+    with pytest.raises(PermissionError):
+        studio.handle("/save", {"slot": 0, "key": key})
+    with pytest.raises(PermissionError):
+        studio.handle("/body", {"slot": 0, "key": "stale"})
+    with pytest.raises(ValueError):
+        studio.handle("/body", {"slot": -1, "key": key})
+    assert not (host.path.parent/"exports").exists()
+
+
+def test_advisors_cannot_approve(host, monkeypatch):
+    host.gateway = "fixture"
+    state = step(host, "initialize activate enter meet design")
+    monkeypatch.setattr(r, "consult", lambda _, role, n: dict(role=role, choice="trial"))
+    updated = step(host, "advise")
+    assert updated["site"]["units"] == 1
+    assert updated["site"]["status"] == "review"
+    with pytest.raises(PermissionError):
+        host.apply("place", state["plans"]["place"])
+    assert step(host, "decline")["site"]["status"] == "declined"
+
+
+def test_admission_busy_and_retry(host, monkeypatch):
+    host.gateway = "fixture"
+    step(host, "initialize activate enter meet design")
+    monkeypatch.setattr(r, "consult", lambda _, role, n: dict(role=role, choice="unavailable"))
+    assert "advise" in step(host, "advise")["plans"]
+    monkeypatch.setattr(r, "consult", lambda _, role, n: dict(role=role, choice="defer"))
+    assert "advise" not in step(host, "advise")["plans"]
+
+
+def test_revocation_during_evaluation(host):
+    policy = host.policy
+    state = host.snapshot()
+    flags = iter([False, True])
+
+    def checkpoint():
+        if next(flags):
+            policy.revoke()
+        return False
+
+    with pytest.raises(PermissionError):
+        host.apply("initialize", state["plans"]["initialize"], cancelled=checkpoint)
+    host.policy = r.Policy(["Pier"], ["read"])
+    assert host.snapshot()["state"] == "registered"
