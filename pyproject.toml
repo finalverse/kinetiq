@@ -19,7 +19,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finalverse-kinetiq"
-version = "0.5.0.dev0"
+version = "0.6.0.dev0"
 description = "Finalverse KINETIQ | Parametric human geometry, image-based head reconstruction and interactive 3D inspection"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -27,6 +27,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = [
     "absl-py",
+    "cryptography>=45,<52",
     "etils",
     "imageio",
     "immutabledict",

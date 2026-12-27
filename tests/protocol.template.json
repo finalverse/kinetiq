@@ -1,0 +1,291 @@
+{
+  "rules": {
+    "schema": "kinetiq.ferry.protocol/1",
+    "horizon": 120,
+    "closure_tick": 36,
+    "decision_windows": [
+      [
+        1,
+        35
+      ],
+      [
+        36,
+        75
+      ],
+      [
+        76,
+        120
+      ]
+    ],
+    "attempts_per_resident": 3,
+    "max_generated_tokens": 192,
+    "score": "first_verified_arrival_at_or_before_deadline"
+  },
+  "design_sha256": null,
+  "blocks": [
+    {
+      "seed": 601,
+      "closure_side": "west",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "calm",
+          "policy": "utility"
+        },
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "closure",
+          "policy": "utility"
+        }
+      ]
+    },
+    {
+      "seed": 602,
+      "closure_side": "east",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "closure",
+          "policy": "utility"
+        },
+        {
+          "condition": "calm",
+          "policy": "utility"
+        },
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        }
+      ]
+    },
+    {
+      "seed": 603,
+      "closure_side": "west",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "closure",
+          "policy": "utility"
+        },
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "calm",
+          "policy": "utility"
+        }
+      ]
+    },
+    {
+      "seed": 604,
+      "closure_side": "east",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "calm",
+          "policy": "utility"
+        },
+        {
+          "condition": "closure",
+          "policy": "utility"
+        },
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        }
+      ]
+    },
+    {
+      "seed": 605,
+      "closure_side": "east",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "calm",
+          "policy": "utility"
+        },
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "closure",
+          "policy": "utility"
+        }
+      ]
+    },
+    {
+      "seed": 606,
+      "closure_side": "west",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "closure",
+          "policy": "utility"
+        },
+        {
+          "condition": "calm",
+          "policy": "utility"
+        },
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        }
+      ]
+    },
+    {
+      "seed": 607,
+      "closure_side": "east",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "closure",
+          "policy": "utility"
+        },
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "calm",
+          "policy": "utility"
+        }
+      ]
+    },
+    {
+      "seed": 608,
+      "closure_side": "west",
+      "initial_sha256": null,
+      "deadlines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": null,
+        "E": null,
+        "F": null,
+        "G": null,
+        "H": null
+      },
+      "order": [
+        {
+          "condition": "closure",
+          "policy": "local_ai"
+        },
+        {
+          "condition": "calm",
+          "policy": "utility"
+        },
+        {
+          "condition": "closure",
+          "policy": "utility"
+        },
+        {
+          "condition": "calm",
+          "policy": "local_ai"
+        }
+      ]
+    }
+  ]
+}
