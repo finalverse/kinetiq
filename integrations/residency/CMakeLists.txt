@@ -25,3 +25,11 @@ endforeach()
 target_link_libraries(residence PRIVATE finalverse_anima finalverse_civilization
   finalverse_conductor finalverse_worldline finalverse_sdk finalverse_fvp
   finalverse_core SQLite3::SQLite3 CURL::libcurl)
+
+add_executable(cohort cohort.cpp)
+target_compile_features(cohort PRIVATE cxx_std_23)
+foreach(part core fvp civilization)
+  target_include_directories(cohort PRIVATE "${CORE}/${part}/include")
+  target_link_directories(cohort PRIVATE "${CORE_BUILD}/${part}")
+endforeach()
+target_link_libraries(cohort PRIVATE finalverse_anima finalverse_civilization finalverse_fvp finalverse_core CURL::libcurl)
