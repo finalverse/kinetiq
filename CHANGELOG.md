@@ -1,5 +1,12 @@
 # Change history
 
+## Finalverse KINETIQ 0.5.0.dev0 · Research preview
+
+- Add World Studio for a private pair, reversible lighting trials and two isolated editions.
+- Separate generated bodies, residents, local grants and scoped native cognition.
+- Include a native test bridge, counterfactual checks, throughput probe and admission failure tests.
+- Retain the Phase 04 Creator, SDK and installed research interfaces.
+
 ## Finalverse KINETIQ 0.4.0.dev0 · Private development
 
 - Add a persistent synthetic runtime and a budgeted CPU scheduler.

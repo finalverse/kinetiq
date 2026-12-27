@@ -80,6 +80,7 @@ def check(distribution=Path("dist")):
                          "kinetiq/state.py", "kinetiq/performer.py", "kinetiq/fixtures.json",
                          "kinetiq/world.html", "kinetiq/world.js", "kinetiq/world.py", "kinetiq/lab.py",
                          "kinetiq/sequence.py", "kinetiq/direct.py", "kinetiq/runtime.py",
+                         "kinetiq/harbor.py", "kinetiq/harbor.html", "kinetiq/harbor.js",
                          "kinetiq/being.py", "kinetiq/native.py", "kinetiq/residency.py",
                          "kinetiq/creator.html", "kinetiq/creator.js", "kinetiq/creator.py",
                          "kinetiq/embodied.py", "kinetiq/motion.py", "kinetiq/connect.py",
