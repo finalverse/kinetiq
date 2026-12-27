@@ -1,5 +1,12 @@
 # Change history
 
+## Finalverse KINETIQ 0.3.0.dev0 · Local development
+
+- Add a versioned synthetic performer state, registered Head transfer and looping articulation.
+- Introduce bounded sequence fitting, held-out benchmarks and synthetic fixture grants.
+- Add the perform MCP tool, offline motion Studio and opt-in Ollama rehearsal.
+- Retain the 0.2 projects and the research namespace. Body remains a preview.
+
 ## Finalverse KINETIQ 0.2.0.dev0 · Local development
 
 - The unpublished rebrand build used 1.0.0.dev0. Install this 0.2 milestone in

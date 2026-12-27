@@ -11,9 +11,39 @@ toolkit, built on Google’s open GNM research.
 
 [Installation](docs/INSTALLATION.md) · [SDK reference](docs/SDK.md) ·
 [Examples](examples) · [Build the interactive site](docs/DEVELOPMENT.md#website) ·
-[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_02_REPORT.md)
+[Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_03_REPORT.md)
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
+
+## Try the Human State Space
+
+In 0.3.0.dev0, fit a seeded Head to one articulated Body, change proportions
+and replay a greeting across identities. The Body model remains a research
+preview. Use the [local cache setup](docs/architecture/MCP_INTEGRATION.md) for
+v4 Head, OpenXR Head and Body. The SDK checks the cached weights before use.
+
+```python
+from kinetiq import profile
+from kinetiq.performer import Performer
+
+clip = Performer().bind(profile(seed=17, target=63, mix=.4, shoulders=.25))
+frame = clip.at(.5)
+print(frame.state["validation"])
+```
+
+After [staging the reviewed Three.js scripts](docs/DEVELOPMENT.md#website),
+run the first command to create a standalone editor or the second for live
+local assistance with an already installed Ollama and gemma4:e2b.
+
+```sh
+python -m kinetiq.world study.html
+python -m kinetiq.lab --ollama
+```
+
+Drag to orbit, compare two performers, adjust the smile and scrub the wave.
+Save a JSON profile for a [native rehearsal](docs/architecture/AGENTIC_KINETIQ_2.md).
+The portable editor uses interpolated display geometry. Its OBJ includes the
+suit silhouette. Native mesh exports contain the underlying model.
 
 ## Create. Understand. Embody.
 
