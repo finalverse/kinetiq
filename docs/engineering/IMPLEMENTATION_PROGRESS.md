@@ -77,3 +77,7 @@
   references, 12 brand pairs, the final wheel and hosted workflow syntax.
   Kept evidence and private review outputs in dist/phase2. See the
   [Phase 02 report](KINETIQ_PHASE_02_REPORT.md) for open gates.
+
+## Phase 04 · Living Human Engine
+
+- Verified f061373 and branched from the clean Phase 03 tree. Reran the 73 contracts, rehearsal, model and browser probes. Recorded the [intake and blocker register](KINETIQ_PHASE_04_AUDIT.md).
