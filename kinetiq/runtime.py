@@ -194,7 +194,7 @@ class Runtime:
                              head_rad=float(pose.angles[5, 1]))
         state["motion"] = dict(clip="score/1", seconds=self.duration/1000, phase=t/self.duration)
         state["appearance"]["garment"] = doc["garment"]
-        state["provenance"]["recipe"] = digest(dict(doc, cursor=0))
+        state["provenance"]["recipe"] = digest(dict(doc, cursor=0, loop=False))
         validate(STATE, state)
         return Sample(Mesh(vertices, b.triangles), joints, state)
 

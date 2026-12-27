@@ -157,6 +157,6 @@ def glb(runtime, *, cancelled=lambda:False):
         raise InterruptedError
     return buf.pack(dict(asset=dict(version="2.0",generator="KINETIQ Connect",
                                     extras=dict(source="synthetic",scope="private-review",
-                                                recipe=digest(dict(doc,cursor=0)))),
+                                                recipe=digest(dict(doc, cursor=0, loop=False)))),
                          scene=0,scenes=[dict(nodes=[0,n])],nodes=nodes,meshes=[mesh],skins=[skin],
                          animations=[anim],materials=[material],images=[image],textures=[dict(source=0)]))

@@ -30,10 +30,10 @@ def operation(engine, path, args):
     raise ValueError("Unsupported action")
 
 
-def server(page, engine):
+def server(page, engine, *, handle=operation, limit=4096):
     token = secrets.token_urlsafe()
     route = "/" + secrets.token_urlsafe()
-    content = page.replace(b"default-src 'none';", b"default-src 'none'; connect-src 'self';", 1)
+    content = page.replace(b"connect-src blob:;", b"", 1).replace(b"default-src 'none';", b"default-src 'none'; connect-src 'self' blob:;", 1)
 
     class Request(BaseHTTPRequestHandler):
         timeout = 5
@@ -64,9 +64,9 @@ def server(page, engine):
                 return self.reply(403)
             try:
                 size = int(self.headers.get("Content-Length", "0"))
-                if not 0 < size <= 4096 or "Transfer-Encoding" in self.headers:
+                if not 0 < size <= limit or "Transfer-Encoding" in self.headers:
                     return self.reply(413)
-                result = operation(engine, self.path, json.loads(self.rfile.read(size)))
+                result = handle(engine, self.path, json.loads(self.rfile.read(size)))
                 payload = json.dumps(result, allow_nan=False, separators=(",", ":")).encode()
             except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
                 return self.reply(422)

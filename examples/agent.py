@@ -36,6 +36,12 @@ async def run(folder):
             assert result["state"]["validation"]["status"] == "pass"
             assert (await step("validate", {"mesh": result["mesh"]}))["tiny_triangles"] == 0
             print(result["state"]["validation"])
+        if "sequence" in names:
+            from kinetiq.embodied import choreography
+            cues = choreography("wave, present, nod, listen")
+            result = await step("sequence", dict(profile=profile(), cues=cues, phase=.5))
+            assert result["state"]["pose"]["action"] == "present"
+            print("Sequence", result["state"]["pose"])
 
 
 if __name__ == "__main__":

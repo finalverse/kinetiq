@@ -46,18 +46,33 @@ for pos,power,size,tint in [((-3,-3,4),260,3.0,(1,.86,.7)), ((2,-3,3),150,4,(.67
     source_light = bpy.context.object
     source_light.data.energy,source_light.data.size,source_light.data.color = power,size,tint
     aim(source_light,(0,0,1.3))
-bpy.ops.object.camera_add(location=(.90,-3.9,1.56))
+# Derive a full-height studio frame from the actor, including raised hands.
+scene.frame_set(min(45,scene.frame_end))
+points = [character.matrix_world @ Vector(p) for p in
+          character.evaluated_get(bpy.context.evaluated_depsgraph_get()).bound_box]
+floor, top = min(p.z for p in points), max(p.z for p in points)
+center = (top+floor)/2
+bpy.ops.mesh.primitive_plane_add(size=200, location=(0,0,floor-.0005))
+ground = bpy.context.object
+ground.name = "Studio ground"
+material = bpy.data.materials.new("Graphite")
+material.diffuse_color = (.038, .064, .079, 1.)
+material.use_nodes = True
+material.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (.053,.092,.118,1)
+ground.data.materials.append(material)
+bpy.ops.object.camera_add(location=(.61,-(top-floor)*2.37,center+.48))
 scene.camera=bpy.context.object
 scene.camera.data.lens=68
-aim(scene.camera,(.10,0,1.19))
+aim(scene.camera,(.065,0,center))
 scene.world = bpy.data.worlds.new("Slate")
-scene.world.color = (.075,.11,.15)
+scene.world.use_nodes = True
+scene.world.node_tree.nodes.get("Background").inputs["Color"].default_value = (.075,.11,.15,1)
 scene.frame_set(min(45,scene.frame_end))
 scene.render.engine="CYCLES"
-scene.cycles.samples=8
+scene.cycles.samples=24
 scene.cycles.use_denoising=True
 scene.render.resolution_x=880
-scene.render.resolution_y=810
+scene.render.resolution_y=1120
 scene.render.resolution_percentage=100
 scene.render.filepath=str(directory/"frame.png")
 bpy.ops.file.pack_all()

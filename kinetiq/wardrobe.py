@@ -21,6 +21,12 @@ def surface(clip, garment):
         weight *= np.clip((.24-abs(x))/.064, 0, 1)
         result[:, 0] *= 1+.065*weight
         result[:, 2] += (result[:, 2]-.025)*.07*weight
+    # Give the interior cheek lining clearance when the smile is at its peak.
+    # Fade toward the back of the mouth and leave the lip contour untouched.
+    lining = clip.engine.body.vertex_group_indices("mouth_sock")
+    front = np.clip((rest[lining, 2]-.11)/.02, 0., 1.)
+    result[lining, 2] -= .0045*front
+    result[lining, 0] *= 1.-.065*front
     return result
 
 
@@ -109,6 +115,18 @@ def paint(fields, palette, garment):
     rgb[eye&(r<.006)] = (32,73,62)
     rgb[eye&(r<.003)] = (14,19,23)
     rgb[eye&(np.hypot(x-np.sign(x)*.031+.0015,y-1.606)<.001)] = (240,249,248)
+    # A quiet two-direction textile weave, zipper teeth and split enamel pin.
+    cloth_area = (y<1.42)&(y>.025)&(part<.25)
+    cloth_rgb = rgb[cloth_area].astype("f4")
+    knit = (np.cos(x[cloth_area]*810+z[cloth_area]*500)*np.cos(y[cloth_area]*970))
+    rgb[cloth_area] = np.clip(cloth_rgb*(1+.046*knit[:,None]),0,255)
+    rgb[top&(z>.082)&(u<.0045)&(np.sin(y*465)>.1)] = (248,205,114)
+    pin = top&(z>.045)&(np.hypot(x-.092,y-1.336)<.013)
+    rgb[pin&(np.hypot(x-.092,y-1.336)<.0095)] = navy
+    rgb[pin&(abs(x-.092+abs(y-1.336)-.003)<.002)] = gold
+    strand = (y>1.45)&(y>line)&(part<12.5)
+    rgb[strand] = np.clip(rgb[strand].astype("f4")+
+                          (3*np.sin(x[strand]*880+y[strand]*510))[:,None],0,255)
     return np.ascontiguousarray(rgb.transpose(1,0,2))
 
 
