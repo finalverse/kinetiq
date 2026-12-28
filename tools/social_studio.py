@@ -135,6 +135,8 @@ def assemble(data):
     draw = draw.replace(
         'i!==-1&&l.status!=="approach"', 'i!==-1&&l.status!=="approach"&&(t%1===0||g.light.crew[i]===a)'
     )
+    require(draw.count("pose(id,t,") == 1, "Changed rig adapter")
+    draw = draw.replace("pose(id,t,", "groundedPose(id,t,")
     draw = draw.replace("sky.position.copy", "crossPortrait();sky.position.copy")
     js = Path("kinetiq/before.js").read_text().replace("/*STAGE*/", stage + draw)
     page = Path("kinetiq/before.html").read_text().replace("/*ENGINE*/", lib).replace("/*APP*/", js)

@@ -17,6 +17,66 @@ const policy = (r) => r.scratch || r.policy + (r.fork ? " fresh" : "");
 const paired = (r) =>
   r.scratch ? pair.find((q) => q.report !== r) : worlds[r.match - 1];
 /*STAGE*/
+// Locate support vertices on each actual skinned shoe once. Keep only the
+// vertices that become lowest during stance, roll and toe-off. Nothing in
+// this presentation step changes the actor's authority, route or clock.
+const supportPoint = V();
+function height(mesh, index) {
+  supportPoint.fromBufferAttribute(mesh.geometry.attributes.position, index);
+  if (mesh.applyBoneTransform) mesh.applyBoneTransform(index, supportPoint);
+  else mesh.boneTransform(index, supportPoint);
+  return supportPoint.applyMatrix4(mesh.matrixWorld).y;
+}
+
+function prepareSoles() {
+  cast.forEach(({ body, bones }, id) => {
+    const points = new Map();
+    const rest = bones.hips.position.y,
+      spine = bones.spine_1.position.y;
+    body.traverse((m) => {
+      if (m.isSkinnedMesh) points.set(m, new Set());
+    });
+    for (let step = -4; step <= 4; step++) {
+      pose(id, (Math.asin(step / 4) - id) / 5.9, true, -1);
+      body.updateMatrixWorld(true);
+      for (const [mesh, indices] of points) {
+        mesh.skeleton.update();
+        let lowest = Infinity,
+          vertex;
+        for (let j = 0; j < mesh.geometry.attributes.position.count; j++) {
+          const y = height(mesh, j);
+          if (y < lowest) {
+            lowest = y;
+            vertex = j;
+          }
+        }
+        if (lowest < 0.15) indices.add(vertex);
+      }
+    }
+    cast[id].support = { points, rest, spine };
+  });
+}
+function groundedPose(id, time, moving, hand) {
+  const {
+    bones,
+    body,
+    support: { points, rest, spine },
+  } = cast[id];
+  bones.hips.position.y = rest;
+  bones.spine_1.position.y = spine;
+  pose(id, time, moving, hand);
+  body.updateMatrixWorld(true);
+  let lowest = Infinity;
+  for (const [mesh, indices] of points) {
+    for (const index of indices) lowest = Math.min(lowest, height(mesh, index));
+  }
+  if (!Number.isFinite(lowest) || Math.abs(lowest) > 0.08)
+    throw Error("Sole outside calibration range");
+  bones.hips.position.y = rest - lowest;
+  // Compensate at the lower spine when both hands must share a fixed load.
+  if (hand >= 0) bones.spine_1.position.y = spine + lowest;
+}
+
 const text = (id, v) => ($(id).textContent = v);
 const clock = (v) => (v == null ? "no boarding" : v + " s");
 function button(parent, label, onclick) {
@@ -475,6 +535,7 @@ function play() {
   requestAnimationFrame(update);
 }
 function run() {
+  prepareSoles();
   archive.models = null;
   people.forEach((a) => $("person").add(new Option("Resident " + a, a)));
   worlds.forEach(({ report: r }, i) =>

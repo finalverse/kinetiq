@@ -25,6 +25,41 @@ async function check() {
     await open(p, pathToFileURL(path.join(home, "Review.html")).href);
     await p.screenshot({ path: path.join(home, "Opening.png") });
     assert(await p.isDisabled("#fork"));
+    // Re-scan every rendered vertex, independently of the sparse support cache.
+    const foot = await p.evaluate(() => {
+      let error = 0,
+        samples = 0;
+      for (let i = 0; i < 8; i++) {
+        const { body } = cast[i];
+        const meshes = [];
+        body.traverse((m) => {
+          if (m.isSkinnedMesh) meshes.push(m);
+        });
+        for (let s = 0; s < 33; s++) {
+          const time = ((2 * Math.PI * s) / 32 + 4 * Math.PI - i) / 5.9;
+          groundedPose(i, time, s > 0, (s % 3) - 1);
+          body.updateMatrixWorld(true);
+          let floor = Infinity;
+          for (const m of meshes) {
+            m.skeleton.update();
+            const pos = m.geometry.attributes.position,
+              v = V();
+            for (let j = 0; j < pos.count; j++) {
+              v.fromBufferAttribute(pos, j);
+              if (m.applyBoneTransform) m.applyBoneTransform(j, v);
+              else m.boneTransform(j, v);
+              floor = Math.min(floor, v.applyMatrix4(m.matrixWorld).y);
+            }
+          }
+          samples++;
+          error = Math.max(error, Math.abs(floor));
+        }
+      }
+      draw();
+      return { error, samples };
+    });
+    console.log("support height", foot);
+    assert(foot.samples === 264 && foot.error < 0.001);
     await p.selectOption("#camera", "hands");
     await p.screenshot({ path: path.join(home, "Hands.png") });
     for (const [key, expected] of Object.entries({
