@@ -1,0 +1,116 @@
+import pytest
+from kinetiq.social.memory import revise, forget, forecast, seats
+from kinetiq.social.engine import Pier
+from kinetiq.social.policy import observation
+from kinetiq.ferry.world import scenario
+
+
+def fixture():
+    return dict(
+        bodies=[
+            dict(span=0.322192, grips=[dict(error=0, palm=[x, 1.06, 0.24]) for x in (0.34, -0.34)])
+            for _ in range(8)
+        ],
+        lamp={"mesh": "test"},
+    )
+
+
+def test_capacity_and_censoring():
+    for n in range(9):
+        assert sum(seats(range(n)).values()) == (2 if n >= 2 else 0)
+        assert not any(seats(range(n), False).values())
+        assert forecast({}, 1, n)["selected"]["p"] * n <= 2
+    book = {}
+    for day in range(1, 6):
+        e = dict(id=day, source="direct", day=day, peer="B", renew=0 if day < 4 else None)
+        revise(book, e)
+        revise(book, e)
+    with pytest.raises(ValueError):
+        revise(book, dict(e, renew=1))
+    assert forecast(book, 6, 8, "B")["renew"]["personal"]
+    assert forecast(book, 6, 8, "C")["renew"]["n"] == 3
+    assert forecast(book, 18, 8, "B")["renew"]["n"] == 0
+    assert forget(book, "B") == {}
+
+
+def prepared():
+    rig = fixture()
+    layout = scenario(3011, rig)
+    w = Pier(layout, rig)
+    for n in range(1, 17):
+        obs = w.begin(n)
+        picks = {a: dict(key="offer_east" if a in "DE" else "go_loop") for a in obs}
+        w.advance(obs, picks)
+    assert w.light["status"] == "carry"
+    # Move a willing newcomer within the controlled fixture.
+    w.people["A"].update(pos=[-2, 0], goal=None, path=[])
+    obs = w.begin(17)
+    picks = {a: dict(view=observation(w, a, v, {}, 1, True), key="relief") for a, v in obs.items()}
+    return w, obs, picks
+
+
+def test_simultaneous_bids_and_rejection():
+    w, obs, picks = prepared()
+    x = w.proposal(picks)
+    assert len(set(x["next"]) & set(x["old"])) == 1
+    start = w.light["pos"]
+    with pytest.raises(ValueError):
+        w.advance(obs, picks, dict(x, until=99))
+    w.advance(obs, picks, x)
+    obs = w.begin(18)
+    answers = w.replies()
+    assert len(answers) == 3
+    answers.pop(x["proposer"])
+    result = w.advance(obs, {}, answers=answers)
+    assert ["rejected"] in result["notes"] and start == w.light["pos"]
+    with pytest.raises(ValueError):
+        w.advance(w.begin(19), {}, answers=answers)
+
+
+def test_unilateral_exit_and_revoke():
+    w, obs, picks = prepared()
+    picks["D"]["key"] = "leave"
+    assert w.proposal(picks) is None
+    w.advance(obs, picks)
+    assert not w.deals and w.people["D"]["goal"] == "east"
+    w, obs, picks = prepared()
+    w.advance(obs, picks, w.proposal(picks))
+    w.begin(18, ["D"])
+    assert not w.pending and not w.deals and not w.people["D"]["path"]
+
+
+def test_exact_stance_and_first_legal_walk():
+    w, obs, picks = prepared()
+    for r in picks.values():
+        r["key"] = "finish"
+    w.advance(obs, picks)
+    for n in range(18, 121):
+        obs = w.begin(n)
+        if n == 36 and w.deals:
+            predicted = {a: observation(w, a, obs[a], {}, 1, True)["finish"] for a in w.deals}
+        w.advance(
+            obs,
+            {
+                a: dict(
+                    key="keep_east"
+                    if a in w.deals
+                    else ("go_finish" if b"go_finish" in obs[a] else "go_east")
+                )
+                for a in obs
+            },
+        )
+    assert w.light["paid"]
+    for a, eta in predicted.items():
+        assert w.people[a]["queue"] + 1 == eta
+
+
+def test_correction_and_stale_copy():
+    from kinetiq.social.memory import correct
+
+    book = {}
+    event = dict(id="visit", day=1, peer="B", source="direct", renew=0)
+    revise(book, event)
+    correct(book, event, dict(event, renew=None))
+    assert forecast(book, 2, 8, "B")["renew"]["n"] == 0
+    with pytest.raises(ValueError):
+        correct(book, event, dict(event, renew=1))
