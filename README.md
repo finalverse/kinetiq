@@ -15,6 +15,14 @@ toolkit, built on Google’s open GNM research.
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
 
+## Before You Let Go
+
+**World Studio · 0.8.0.dev0** follows two volunteers carrying a lamp to the ferry.
+Ask for relief, compare the consequences one second apart and see how the next passenger fares.
+Across 256 evenings, rules with memory matched the strongest local hybrid.
+[Read the results](docs/engineering/KINETIQ_PHASE_08_REPORT.md) ·
+[Verify the study](docs/engineering/KINETIQ_PHASE_08_VERIFICATION.md)
+
 ## The Second Crossing
 
 **World Studio · 0.7.0.dev0** follows a volunteer who can leave the lamp,

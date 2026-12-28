@@ -152,3 +152,41 @@ def test_history_does_not_travel():
     assert evening(spec, r, book) == evening(spec, r, blank())
     f, _ = evening(dict(spec, arm="U11"), r, book)
     assert b"RED-CANARY-872" not in encode(f)
+
+
+def test_shorter_shift_retains_right_to_leave():
+    w, obs, picks = prepared()
+    for a, pick in picks.items():
+        pick["key"] = "shorten" if a == "D" else "finish"
+        w.layout["trips"][a].update(deadline=118, care=1.0, speed=1.55)
+    terms = w.proposal(picks)
+    w.advance(obs, picks, terms)
+    obs = w.begin(18)
+    answers = w.replies()
+    assert all(x["accept"] for x in answers.values())
+    w.advance(obs, {}, answers=answers)
+    assert all(x.release == 25 for x in w.deals.values())
+    for tick in range(19, 26):
+        w.advance(w.begin(tick), {})
+    assert not w.deals and not w.light["paid"]
+
+
+def test_reach_and_revocation_cancel_old_terms():
+    from copy import deepcopy
+    from kinetiq.social.policy import candidates
+    w, obs, picks = prepared()
+    before = candidates(w, "D")
+    assert any(a == "A" for steps, a in before)
+    body = w.rig["bodies"][w.people["A"]["body"]]
+    body["grips"][1]["error"] = 1
+    assert all(a != "A" for steps, a in candidates(w, "D"))
+    w, obs, picks = prepared()
+    terms = w.proposal(picks)
+    w.advance(obs, picks, terms)
+    saved = deepcopy(w)
+    w.begin(18)
+    answers = w.replies()
+    saved.begin(18, ["D"])
+    with pytest.raises(ValueError):
+        saved.advance({}, {}, answers=answers)
+    assert not saved.deals and not saved.light["crew"]
