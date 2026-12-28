@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>Before You Let Go · KINETIQ World Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10212a;color:#f4f0e5;font:14px/1.45 system-ui,sans-serif;--sea:#94e7d3;--sun:#ffd195;--line:#32464d}
+[hidden]{display:none!important}
+header,footer,.row,nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:#0e1b22}
+strong,small{font:600 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--sea)}
+strong{color:white;letter-spacing:3px}h1,h2,p{margin:0}h1,h2{font:normal 25px Georgia,serif}h1{border-left:1px solid #5f7178;padding-left:16px;margin-left:7px}
+button,select{border:1px solid #455d65;border-radius:7px;background:#182e39;color:inherit;font:inherit;padding:7px 11px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{background:#22433f;color:var(--sea);border-color:var(--sea)}button:disabled{cursor:default;opacity:.52}
+main{display:grid;grid-template-columns:minmax(0,1fr) 355px}section{min-width:0}
+#stage{height:calc(100dvh - 171px);min-height:430px;position:relative;background:#18343f;overflow:hidden}
+canvas{display:block}#view{width:100%;height:100%;touch-action:none}
+#timer,#caption,#tag,#loading{position:absolute;color:#fffbef;left:20px;top:18px;background:#0a1b24ec;border-radius:9px;padding:10px 15px;pointer-events:none}
+#tag{left:auto;right:18px}#clock{font:28px ui-monospace,monospace;color:var(--sun)}#caption{top:auto;bottom:22px;max-width:90%;font-size:16px;padding:15px 21px;border-left:3px solid var(--sun)}
+#caption b{display:block;color:var(--sun);font:normal 28px/1.2 Georgia,serif;margin-bottom:5px}#loading{left:35%;top:43%}
+footer{padding:14px 18px}input{accent-color:var(--sun);flex:1;min-width:90px}#play{background:var(--sun);color:#10212a;min-width:74px}
+aside{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:13px;min-width:0;max-height:calc(100dvh - 70px);overflow:auto}
+article{padding-top:10px;border-top:1px solid var(--line)}#map{width:100%;background:#122933;border-radius:8px;margin:4px 0}
+p{margin-top:5px}#count{color:var(--sun);font-size:20px;margin-left:auto}.note,#job{font-size:12px;color:#b1c6ca}
+#event,#details{color:#ffdda4}#tick{font-family:ui-monospace,monospace}
+a{color:var(--sea)}#jumps button,article button,article select{padding:5px 8px;font-size:13px}
+table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:4px 2px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}td button{padding:2px 5px}
+#report{max-height:32dvh;overflow:auto}#special .row,#controls .row{margin-top:7px}
+@media(max-width:900px){main{display:flex;flex-direction:column}header,footer,aside{padding:10px}h1{font-size:20px}#stage{height:49dvh;min-height:310px}aside{border:0;max-height:none}
+button,select{font-size:13px;padding:6px 8px}#timer,#tag,#caption{padding:7px 10px;left:9px;top:9px;font-size:12px}#clock{font-size:21px}#tag{right:9px;left:auto;max-width:57%}#caption{bottom:10px;top:auto}#caption b{font-size:19px}input{min-width:45%}#map{max-height:190px;object-fit:contain}#world{max-width:64%}nav{width:100%}}
+#tabs{gap:6px}#tabs button{font-size:12px;padding:6px 9px}#headline{margin-top:5px}#details{color:#d7dfdb}#lines button{width:100%;text-align:left;margin:3px 0;font:13px system-ui}summary{cursor:pointer;color:var(--sea)}#reduce{min-width:0}#scene{color:var(--sun)}#controls button, #controls select{font-size:13px}#map{max-height:152px;object-fit:contain}#caption{border-radius:3px 10px 10px 3px}#story{min-height:119px}#clock{font-size:23px}#timer{padding:10px 14px}#controls{scroll-margin-top:10px}@media(max-width:560px){#caption{font-size:12px}#caption b{font-size:17px}#stage{height:47dvh}header{gap:8px;flex-wrap:wrap}h1{font-size:18px;padding-left:8px}#world{max-width:65vw}#tag{max-width:55%}#map{max-height:130px}}
+aside>*{flex-shrink:0}#story{min-height:0}#details{line-height:1.45}#lines{max-height:320px;overflow:auto}
+.mark{position:absolute;z-index:1;padding:4px 8px;transform:translate(-50%,-100%);border-radius:6px;font:600 12px system-ui;color:#eafdf6;background:#10212ade;border:1px solid #ffffff30;pointer-events:none;white-space:nowrap}
+.mark.focus{background:#98eed6;color:#10212a}#caption,#timer,#tag{z-index:2}
+@media(max-width:600px){.mark{font-size:10px;padding:3px 5px}#clock{font-size:19px}#timer{padding:6px 9px}}
+</style>
+<header><div class="row"><strong>Kinetiq</strong><h1>Before You Let Go</h1></div>
+<nav><select id="world" aria-label="World"></select><button id="swap">Swap pair</button></nav></header>
+<main><section><div id="stage"><canvas id="view" aria-label="Moving residents on the ferry pier"></canvas>
+<div id="timer"><small>Ferry leaves in</small><div id="clock"></div></div><div id="tag"></div><div id="caption"></div><div id="loading">Preparing the crossing…</div></div>
+<footer><button id="play">Play</button><input id="scrub" aria-label="Replay second" type="range" min="1" max="120" step=".1" value="1"><span id="tick"></span>
+<select id="camera" aria-label="Camera"><option value="lamp">Lamp</option><option value="hands">Hands</option><option value="follow">Follow</option><option value="air">Aerial</option><option value="ferry">Ferry</option></select>
+<button id="route" aria-pressed="true">Routes</button><button id="grip" aria-pressed="true">Grips</button></footer></section>
+<aside>
+<div class="row" id="tabs"><button data-key="regrip">The promise</button><button data-key="change">Take yesterday away</button><button data-key="boundary">One second later</button><button data-key="gain">AI gain</button><button data-key="refusal">Refusal</button><button data-key="harm">AI harm</button></div>
+<article id="story"><small id="scene"></small><h2 id="headline"></h2><p id="details"></p></article>
+<div><div class="row"><small>On time so far</small><span id="count"></span></div><canvas id="map" width="600" height="324" aria-label="Two paths at the same second"></canvas>
+<p id="pair" class="note"></p></div>
+<article id="controls"><div class="row"><select id="person" aria-label="Resident"></select><button id="start">Rewind</button><button id="original">Original</button></div>
+<p id="event"></p><p id="seen"></p><div class="row" id="jumps"></div></article>
+<details id="log"><summary>Event transcript</summary><div id="lines"></div></details>
+<details id="study"><summary>Study results · 256 evenings</summary><div id="report"></div></details>
+<article id="forks"><div class="row"><button id="fork">New private trial</button><button id="stop" hidden>Stop</button><label><input type="checkbox" id="reduce"> Reduce motion</label></div><p id="job"></p>
+<p class="note">Space plays or pauses. Arrows step one second. Drag to orbit. Synthetic adults, interpolated motion and estimated contacts.</p></article>
+</aside></main>
+<script>/*ENGINE*/</script><script>const archive=/*DATA*/;</script><script>/*APP*/</script></html>
