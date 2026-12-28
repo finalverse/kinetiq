@@ -76,16 +76,25 @@ def test_wider_body_and_replaced_rail():
 
 def test_missing_registry_witness(tmp_path):
     import sqlite3
+    import shutil
 
     path, trust = tmp_path / "trip", tmp_path / "keys"
     j = Journey.create(path, trust)
     j.depart("Inlet")
-    witness = trust / j.desk.world / "witness"
+    partial = tmp_path / "partial"
+    registry = j.desk.world
     j.close()
-    witness.rename(witness.with_suffix(".missing"))
+    # Simulate an incomplete backup. Windows can retain open SQLite files until GC.
+    shutil.copytree(
+        trust,
+        partial,
+        ignore=lambda folder, names: ["witness"] if str(folder) == str(trust / registry) else [],
+    )
+    witness = partial / registry / "witness"
+    assert (witness.parent / "pin").is_file() and not witness.exists()
     for mode in (True, False):
         with pytest.raises(sqlite3.OperationalError):
-            Journey(path, trust, readonly=mode)
+            Journey(path, partial, readonly=mode)
     assert not witness.exists()
 
 
