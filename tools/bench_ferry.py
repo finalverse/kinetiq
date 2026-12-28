@@ -38,7 +38,7 @@ def measure(binary, size):
         assert restored.n == 128 and min(last) and max(gaps) == size
         restored.close()
         return dict(population=size, souls=size<=64, service_gap=max(gaps), vault_bytes=(path/"trial/world").stat().st_size,
-                    p95_tick_ms=statistics.quantiles(ticks,n=100)[94], missed_1s=sum(ms>1000 for ms in ticks),
+                    p50_tick_ms=statistics.median(ticks), total_ms=sum(ticks), p95_tick_ms=statistics.quantiles(ticks,n=100)[94], missed_1s=sum(ms>1000 for ms in ticks),
                     recovery_ms=duration*1000, peak_host=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                     peak_child=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
 

@@ -114,3 +114,41 @@ def test_correction_and_stale_copy():
     assert forecast(book, 2, 8, "B")["renew"]["n"] == 0
     with pytest.raises(ValueError):
         correct(book, event, dict(event, renew=1))
+
+
+def test_observer_boundary():
+    from kinetiq.social.observer import observe, consume
+
+    frames = [dict(n=1, frame=dict(notes=[["reserve", "east", "private", "D"]]))]
+    permit = dict.fromkeys("ABCDEFGH", True)
+    assert not observe(frames, dict(permit, C=False))
+    (event,) = observe(frames, permit)
+    assert "private" not in str(event) and consume(event) == "offered"
+    with pytest.raises(ValueError):
+        consume(dict(event, rating=1))
+
+
+def test_conflict_and_closed_exit():
+    w, obs, picks = prepared()
+    for p in picks.values():
+        p["key"] = "relief"
+    x = w.proposal(picks)
+    assert x and x["proposer"] in picks
+    with pytest.raises(ValueError):
+        w.advance(obs, picks, dict(x, until=200))
+    w.closed = x["site"]
+    w.drop([], "closure")
+    assert all(not w.people[a]["path"] for a in x["old"])
+
+
+def test_history_does_not_travel():
+    from kinetiq.social.session import evening, blank
+    from kinetiq.ferry.intent import encode
+
+    book = blank()
+    book["A"]["marker"] = dict(day=1, source="direct", peer="B", renew=1, private="RED-CANARY-872")
+    r = fixture()
+    spec = dict(day=2, arm="U01", scope=7, layout=scenario(7, r), shock=None)
+    assert evening(spec, r, book) == evening(spec, r, blank())
+    f, _ = evening(dict(spec, arm="U11"), r, book)
+    assert b"RED-CANARY-872" not in encode(f)
