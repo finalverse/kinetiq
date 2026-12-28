@@ -1,5 +1,12 @@
 # Change history
 
+## Finalverse KINETIQ 0.7.0.dev0 · The Second Crossing
+
+- Give the local model and its deterministic twin the same deadline and work forecasts.
+- Stage messages, honor scoped withdrawals and separate voluntary work from rescue consent.
+- Verify 128 crossings and 40 private round trips between independently persisted editions.
+- Compare two futures from one choice in World Studio. Keep hybrid planning experimental.
+
 ## Finalverse KINETIQ 0.6.0.dev0 · The Last Ferry
 
 - Add a shared native roster, local decision barriers and a bounded two-person carry.

@@ -10,6 +10,7 @@
 | 04 · Next evidence | Extend the [motion baseline](architecture/KINETIQ_MOTION.md) with a consented speech alignment study, contact diagnostics, head and neck excursion checks across extreme seeds and an independently measured engine importer. |
 | 05 · Human World Infrastructure | [World Studio](engineering/KINETIQ_PHASE_05_REPORT.md) runs two synthetic actors against scoped native adapters. See the [integration matrix](engineering/KINETIQ_PHASE_05_INTEGRATION_MATRIX.md) for limits. |
 | 06 · Autonomous Civilization | [The Last Ferry](engineering/KINETIQ_PHASE_06_REPORT.md) compares 32 matched editions. Next, test deadline-aware offers against utility on fresh seeds. Require external issuers, full swept body validation and longer independent trials before deployment. |
+| 07 · Multi-world intelligence | [The Second Crossing](engineering/KINETIQ_PHASE_07_REPORT.md). Use rules for routing. Test explicit partner renewal costs, local lesson value and congestion uncertainty on disjoint fixtures before another frozen comparison. |
 | Later · Distributed worlds | Evaluate authority handoffs, spatial drift, LOD changes and load shedding across machines. Separate permission, streaming, animation and planning clocks. |
 
 New training requires appropriate derivative rights, representative evaluation

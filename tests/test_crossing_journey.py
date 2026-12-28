@@ -14,6 +14,8 @@ def test_at_most_one(tmp_path):
         j.remember("Pier", {})
     j.move("revoke", ticket)
     with pytest.raises(ValueError):
+        j.move("depart", ticket)
+    with pytest.raises(ValueError):
         j.move("accept", ticket)
     ticket = j.depart("Inlet")
     j.move("accept", ticket)
@@ -52,12 +54,14 @@ def test_public_only(tmp_path):
 
 
 def test_wider_body_and_replaced_rail():
-    from pathlib import Path
     import json
     from kinetiq.crossing.transfer import Inlet, plan
     from kinetiq.ferry.world import rehearsal
 
-    rig = json.loads(Path("studies/crossing-1/design.json").read_text())["rig"]
+    rig = dict(
+        bodies=[dict(span=span, grips=[dict(error=0), dict(error=0)]) for span in [0.380963, 0.322192] * 4],
+        lamp={"mesh": "test"},
+    )
     rows = plan(rig)
     assert len(rows) == 40
     assert rehearsal(rig["bodies"][1], "west", 0, [0, 1], 1)["ok"]
@@ -68,3 +72,35 @@ def test_wider_body_and_replaced_rail():
         assert "offer_east" in json.loads(obs["A"])["options"]
         if w.width == 2080:
             assert all("offer_west" not in json.loads(v)["options"] for v in obs.values())
+
+
+def test_missing_registry_witness(tmp_path):
+    import sqlite3
+    import shutil
+
+    path, trust = tmp_path / "trip", tmp_path / "keys"
+    j = Journey.create(path, trust)
+    j.depart("Inlet")
+    partial = tmp_path / "partial"
+    registry = j.desk.world
+    j.close()
+    # Simulate an incomplete backup. Windows can retain open SQLite files until GC.
+    shutil.copytree(
+        trust,
+        partial,
+        ignore=lambda folder, names: ["witness"] if str(folder) == str(trust / registry) else [],
+    )
+    witness = partial / registry / "witness"
+    assert (witness.parent / "pin").is_file() and not witness.exists()
+    for mode in (True, False):
+        with pytest.raises(sqlite3.OperationalError):
+            Journey(path, partial, readonly=mode)
+    assert not witness.exists()
+
+
+def test_registry_rejects_foreign_destination(tmp_path):
+    j = Journey.create(tmp_path / "trip", tmp_path / "keys")
+    with pytest.raises(ValueError):
+        j.move("depart", {"from": "Pier", "to": "elsewhere", "nonce": "fake"})
+    assert j.state["owner"] == "Pier"
+    j.close()
