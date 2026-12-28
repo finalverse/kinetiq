@@ -15,6 +15,15 @@ toolkit, built on Google’s open GNM research.
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
 
+## The Second Crossing
+
+**World Studio · 0.7.0.dev0** follows a volunteer who can leave the lamp,
+wait a second or finish the job. Inspect 128 paired worlds and 40 private
+round trips between Pier and Inlet. In the primary comparison rules got
+172 of 256 passengers across on time. The local hybrid got 130.
+[Study results](docs/engineering/KINETIQ_PHASE_07_REPORT.md) ·
+[Verify a private run](docs/engineering/KINETIQ_PHASE_07_VERIFICATION.md)
+
 ## The Last Ferry
 
 **World Studio · 0.6.0.dev0** follows eight synthetic passengers on the same pier.

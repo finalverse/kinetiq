@@ -105,3 +105,15 @@ def test_final_queue():
     assert "A" not in obs and "B" not in obs and json.loads(obs["C"])["next"] is None
     w.apply(obs, {})
     assert sum(p["arrived"] == 76 for p in w.people.values()) == 1
+
+
+def test_obstructed_carry_stops_before_impact():
+    w = pier()
+    for n in range(1, 17):
+        obs = w.begin(n)
+        w.apply(obs, dict(A="offer_east", H="offer_east") if n == 1 else {})
+    assert w.light["status"] == "carry"
+    w.people["D"]["pos"] = list(w.light["pos"])
+    f = w.apply(w.begin(17), {})
+    assert any(note[0] == "occupied" for note in f["notes"])
+    assert not f["contact"] and not w.light["paid"] and not w.deals

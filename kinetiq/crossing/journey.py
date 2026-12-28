@@ -1,6 +1,6 @@
 """A single witnessed owner cursor. Local edition logs never independently grant control."""
 
-from uuid import uuid4
+from uuid import uuid4, UUID
 from .trial import Trial, TRUST, sign, fingerprint
 from kinetiq.ferry.ledger import check
 from .verify import require
@@ -82,6 +82,7 @@ class Journey:
         self.desk = Trial(root / "registry", trust, readonly=readonly)
         self.identity = self.desk.actors[0]
         self.editions = {}
+        self.used = set()
         self.state = dict(owner="Pier", pending=None, ack=None)
         try:
             for place, (edition, local) in self.desk.spec["initial"]["editions"].items():
@@ -102,8 +103,19 @@ class Journey:
     def apply(self, op, data):
         s = self.state
         if op == "depart":
+            require(
+                type(data) is dict
+                and set(data) == {"to", "from", "nonce"}
+                and data["to"] in self.editions
+                and data["from"] in self.editions
+                and type(data["nonce"]) is str
+                and UUID(data["nonce"]).hex == data["nonce"]
+                and data["nonce"] not in self.used,
+                "Invalid or reused ticket",
+            )
             require(s["owner"] == data["from"] and s["ack"] is None and data["to"] != s["owner"], "Inactive")
-            s.update(owner=None, pending=data)
+            self.used.add(data["nonce"])
+            s.update(owner=None, pending=data.copy())
         elif op in ("accept", "revoke"):
             require(s["pending"] is not None and data == s["pending"], "Stale or consumed ticket")
             s.update(
@@ -123,6 +135,8 @@ class Journey:
         try:
             commit(self.desk, self.identity, op, data, hook=hook)
         except BaseException:
+            if op == "depart":
+                self.used.discard(data["nonce"])
             self.state = previous
             raise
 
