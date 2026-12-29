@@ -102,3 +102,61 @@ def test_history_parity_and_placebo():
     g, _ = original(dict(s, arm="U10"), rig, blank())
     assert [e["frame"]["people"] for e in f] == [e["frame"]["people"] for e in g]
     assert f == evening(dict(s, color="#123456"), rig, blank())[0]
+
+
+def test_host_projection():
+    from kinetiq.forms.recipe import appearance, preview_move
+    from kinetiq.ferry.intent import fingerprint
+
+    look = dict(
+        schema="finalverse.avatar/1",
+        family="echo",
+        seed=23,
+        height_cm=174,
+        build_pct=90,
+        color="#5234FA",
+        edge="#55ABFF",
+        greeting="wave",
+        gait="calm",
+        style="moss",
+        hat="none",
+    )
+    assert appearance(dict(look, controller="other")) == look
+    with pytest.raises(ValueError):
+        appearance(dict(look, seed=True))
+    args = (binding("pier", "T"), [1, 2, 3], [2, 3, 4], 1, "pin")
+
+    def host(req):
+        assert req["end"] == [2, 4, -3]
+        return dict(request=fingerprint(req), clear=True)
+
+    assert preview_move(*args, host) == "clear"
+    assert preview_move(*args) == "unverified"
+    assert preview_move(*args, lambda req: dict(request="old", clear=True)) == "unverified"
+
+
+def test_role_change_and_recovery(tmp_path):
+    from kinetiq.forms.dressing import change, recover, volunteer
+    from kinetiq.ferry.ledger import Trial
+
+    path, trust = tmp_path / "scene", tmp_path / "issuer"
+    t = Trial.create(path, trust, ["X"], dict(promise="lamp"), work=0)
+    initial = recover(t, "X")[0]
+    tx = authorize(initial, "echo", 1, 3, "owner")
+    change(t, t.session("X"), "stage", 1, tx)
+    t.close()
+    t = Trial(path, trust)
+    s = t.session("X")
+    with pytest.raises(ValueError):
+        change(t, s, "activate", 3, tx, holding=True)
+    c = change(t, s, "activate", 3, tx)
+    assert change(t, s, "activate", 3, tx) == c and t.n == 2
+    assert volunteer(c, 6, True, True) == "guide"
+    assert volunteer(c, 6, True, False) == "refuse"
+    assert t.spec["initial"]["promise"] == "lamp" and initial["stable_key"] == c["stable_key"]
+    d = change(t, s, "suspend", 4)
+    assert volunteer(d, 6, True, True) == "refuse"
+    t.revoke(s)
+    with pytest.raises(PermissionError):
+        change(t, s, "stage", 5, authorize(d, "carrier", 3, 6, "owner"))
+    t.close()
