@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>The Promise at the Crossing · KINETIQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7eedb;background:#0b191c;font:15px/1.45 -apple-system,BlinkMacSystemFont,sans-serif}
+header,.row,footer,nav{display:flex;align-items:center;gap:10px}header{height:72px;padding:0 2vw;justify-content:space-between;border-bottom:1px solid #284043}
+header b,small{letter-spacing:.16em;font-size:11px;font-weight:650;text-transform:uppercase;color:#96d8c3}header b{font-size:14px}header b:before{content:"◈";color:#ffc68d;margin-right:10px}header div{color:#96adad}
+button,select{appearance:none;background:#183135;border:1px solid #365257;border-radius:9px;color:#f6fcf8;padding:10px 14px;cursor:pointer;font:inherit;max-width:100%}
+button:hover,select:hover,button[aria-pressed=true]{border-color:#91d6bd;color:#abf5db;background:#214346}
+button:focus-visible,select:focus-visible{outline:3px solid #ffe7b3}
+.primary{background:#a2ecd4;font-weight:650;color:#0a2829;border-color:transparent}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,405px);height:calc(100dvh - 72px)}
+article{display:flex;flex-direction:column;min-width:0}#stage{isolation:isolate;position:relative;flex:1;overflow:hidden;background:#19363a}
+#view{width:100%;height:100%;display:block;touch-action:none;position:absolute}#stage>span{position:absolute;transform:translate(-50%,-100%);border-radius:25px;background:#102728d9;padding:2px 9px;font-size:13px;pointer-events:none}
+#loading{position:absolute;inset:42% 10% auto;text-align:center}
+#caption{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#071617e6;padding:12px 22px;border:1px solid #ffffff26;border-radius:12px;font-size:16px;width:max-content;max-width:90%;text-align:center;pointer-events:none}
+#caption b{display:block;color:#ffce94;font-weight:600}
+footer{padding:16px 20px;gap:12px}footer input{flex:1;min-width:56px;accent-color:#97e9d3}output{font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{position:absolute;inset:16px 18px auto;gap:6px;flex-wrap:wrap}nav>*{font-size:13px;background:#0a2225e6;padding:7px 11px}aside{border-left:1px solid #244144;background:#0f2225;overflow:auto;padding:24px}
+h1{font:normal clamp(28px,2.4vw,40px)/1.05 Georgia,serif;letter-spacing:-.028em;margin:8px 0 18px}
+h2{font-size:17px;font-weight:550;margin:8px 0}p{margin:7px 0 16px;color:#bed1cf}
+#world{width:100%;font-size:14px;padding-right:20px;background:linear-gradient(45deg,transparent 50%,#73c7b7 50%) right 12px center/7px 7px no-repeat,#183135}
+#plan{width:100%;display:block;border-radius:10px;margin:14px 0 10px}
+#alt{width:100%;margin:7px 0 16px;color:#ffce94;border-color:#826b48}
+hr{border:0;border-top:1px solid #315054;margin:15px 0}.row{flex-wrap:wrap;gap:7px}.row button{font-size:14px;padding:8px 10px}
+details{font-size:14px;margin-top:16px;color:#c4d9d7}summary{cursor:pointer}
+#timeline{white-space:pre-line}#mode{color:#ffca90}#out{font-size:14px;color:#a2ecd4}
+@media(max-width:800px){header{height:57px;padding:0 13px}header div{display:none}main{display:block;height:auto}article{height:63svh;min-height:392px}aside{padding:16px 20px}#plan{max-width:360px}footer{padding:9px;gap:6px;font-size:13px}footer button{padding:7px 10px}nav{inset:8px auto auto 8px;gap:4px}nav>*{padding:7px;font-size:12px}#caption{max-width:96%;font-size:13px;padding:7px 11px;bottom:8px}h1{font-size:27px}}
+</style>
+<header><b>KINETIQ</b><div>World Studio &nbsp; / &nbsp; Private river edition</div><button class=primary id=avatar>Try another form ↗</button></header>
+<main><article>
+<div id=stage><canvas id=view aria-label="3D river scene. Drag to orbit."></canvas>
+<nav><select aria-label="Camera" id=camera><option value=lamp>Lamp ▾</option><option value=hands>Grasp</option><option value=follow>Follow</option><option value=air>Overhead</option><option value=ferry>Ferry</option></select><select aria-label="Traveler" id=person></select><button id=grip aria-pressed=false>Grips</button><button id=route aria-pressed=false>Routes</button></nav>
+<div id=caption></div><div id=loading>Opening the river…</div></div>
+<footer><button id=play class=primary>Play</button><button id=back aria-label="Back one second">−1</button><input type=range min=1 max=120 step=1 id=scrub aria-label="World time"><button id=next aria-label="Forward one second">+1</button><output id=tick></output></footer>
+</article><aside>
+<small id=mode>One life, many forms</small>
+<h1>The Promise at the Crossing</h1>
+<select id=world aria-label="Choose one recorded or hypothetical world"></select>
+<canvas id=plan width=640 height=288 aria-label="Plan of the lamp, paths and space required"></canvas>
+<h2 id=title></h2><p id=desc></p>
+<div id=out></div><button id=alt>What if E stays?</button>
+<small>Explore the decisions</small>
+<div class=row id=chapters></div>
+<details><summary>Passenger record and events</summary><p id=timeline></p></details>
+<details><summary>About this study</summary><p>192 evenings, each with eight travelers. A uses the earlier rules. B checks a handoff in advance. C lets a local model select from B’s menu. An Echo has no grip. The study uses the same walking clock for everyone. Rehearsals and branches have no authority over these editions.</p>
+<p>Arrow keys step one second. Space toggles playback. Drag to orbit. Choose a camera to resume tracking.</p></details>
+</aside></main>
+<script>/*ENGINE*/</script><script>const archive=/*DATA*/;</script><script>/*APP*/</script></html>

@@ -183,7 +183,7 @@
      <table><thead><tr><th>Rehearsal</th><th id="prev"></th><th id="next"></th></tr></thead><tbody id="diff"></tbody></table>
      <p id="reason"></p><p id="promise"></p>
      <label>My contribution <select id="role" aria-label="Choose my contribution"></select></label>
-     <button id="explain">Why can I still help?</button>
+     <div class="row"><button id="idea" hidden>Try local AI idea</button><button id="nativeLook">Save for River</button></div><button id="explain">Why can I still help?</button>
     </section>
     <section>
      <details><summary>Returning to the river</summary><p id="log"></p>
@@ -932,6 +932,48 @@
                   : "The 0.5 m handle is beyond my reach."),
       );
     };
+    if (Array.isArray(archive.idea) && archive.idea.length === 2) {
+      $("idea").hidden = false;
+      $("idea").onclick = () => {
+        const [variant, pace] = archive.idea;
+        change({ kind: "echo", variant, pace });
+        say(
+          "Local AI rehearsal · An airborne survey keeps your trim and greeting. Use Undo to decline.",
+        );
+      };
+    }
+    $("nativeLook").onclick = () => {
+      const look = {
+        schema: "finalverse.avatar/1",
+        family: draft.kind === "carrier" ? "human" : draft.kind,
+        seed: draft.variant,
+        height_cm: Math.round((174 * draft.size) / 100),
+        build_pct: draft.size,
+        edge: draft.edge,
+        color: ["#168482", "#236DA5", "#B05262"][draft.variant],
+        greeting: "pulse",
+        gait:
+          draft.kind === "rooted"
+            ? "sway"
+            : draft.kind === "echo"
+              ? "glide"
+              : draft.pace > 55
+                ? "brisk"
+                : "calm",
+        style: ["linen", "moss", "ember"][draft.variant],
+        hat: "none",
+      };
+      const link = document.createElement("a");
+      link.download = "River-look.json";
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(look)], { type: "application/json" }),
+      );
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      say(
+        "Appearance only. Open the look in River to preview it. Your promise stays here.",
+      );
+    };
     $("explain").onclick = () => say("Lumi · " + explain());
     $("ask").onclick = () => {
       const cmd = $("say").value.toLowerCase(),
@@ -1074,7 +1116,7 @@
       a.href = URL.createObjectURL(
         new Blob([JSON.stringify(draft)], { type: "application/json" }),
       );
-      a.download = "River-look.json";
+      a.download = "Studio-variant.json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     };
