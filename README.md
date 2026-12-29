@@ -15,6 +15,15 @@ toolkit, built on Google’s open GNM research.
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
 
+## The Promise at the Crossing
+
+**World Studio · 0.9.0.dev0** lets a guest rehearse the same promise as a carrier,
+a flying Echo or a rooted witness. Compare 192 matched evenings and one voluntary
+handoff in a separate learning trial. The earlier controller remains the reference.
+[Results](docs/engineering/KINETIQ_PHASE_09_REPORT.md) ·
+[Verification](docs/engineering/KINETIQ_PHASE_09_VERIFICATION.md) ·
+[Integration](docs/engineering/KINETIQ_09_BOUNDARIES.md)
+
 ## Before You Let Go
 
 **World Studio · 0.8.0.dev0** follows two volunteers carrying a lamp to the ferry.
