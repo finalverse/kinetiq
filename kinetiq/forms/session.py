@@ -142,6 +142,10 @@ def evening(spec, rig, books, choose=None, save=None, intervene=None):
                 evidence=fingerprint(books[a]),
                 changed=source == "live" and key != baseline,
             )
+        if n == 1 and spec.get("form") == "opportunity":
+            picks[focal]["body_review"] = dict(
+                prior=prior, choice="echo" if willing else "decline", grant=tx if willing else None
+            )
         terms = None
         if call and all(p["key"] in ("finish", "relief") for p in picks.values()):
             terms = next((plans[a] for a in w.order() if a in picks and picks[a]["key"] == "relief"), None)
