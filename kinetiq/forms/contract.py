@@ -88,7 +88,9 @@ def authorize(current, kind, expected, tick, lease):
         or tick < 1
     ):
         raise ValueError("No authority")
-    intent = dict(prior=fingerprint(current), kind=kind, form=recipe(kind)["revision"], at=tick, lease=lease)
+    intent = dict(
+        prior=fingerprint(current), kind=kind, form=recipe(kind)["revision"], at=tick, lease=lease
+    )
     return dict(intent, id=fingerprint(intent))
 
 
@@ -101,4 +103,4 @@ def activate(current, tx, tick, *, holding):
         or authorize(current, tx["kind"], current["revision"], tick, tx["lease"]) != tx
     ):
         raise ValueError("Stale grant or occupied grip")
-    return dict(current, revision=current["revision"] + 1, kind=tx["kind"], last=tx["id"])
+    return dict(current, revision=current["revision"] + 1, kind=tx["kind"], last=tx["id"], suspended=False)
