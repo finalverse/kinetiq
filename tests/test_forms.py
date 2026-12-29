@@ -42,7 +42,7 @@ def fixtures():
 
 
 def test_custody_moves_before_service():
-    from tools.forms_control import demo
+    from kinetiq.forms.controls import demo
 
     frames = demo(fixtures())
     notes = [r[0] for e in frames for r in e["frame"]["notes"]]
@@ -59,7 +59,7 @@ def test_custody_moves_before_service():
 
 
 def test_blocked_and_refused(monkeypatch):
-    from tools.forms_control import control, exercise
+    from kinetiq.forms.controls import control, exercise
     from kinetiq.forms.session import evening, blank
     from kinetiq.forms.river import River
 
@@ -94,7 +94,7 @@ def test_blocked_and_refused(monkeypatch):
 def test_history_parity_and_placebo():
     from kinetiq.forms.session import evening, blank
     from kinetiq.social.session import evening as original
-    from tools.forms_control import control
+    from kinetiq.forms.controls import control
 
     rig = fixtures()
     s = dict(control(rig), arm="A")
