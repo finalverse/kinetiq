@@ -30,3 +30,75 @@ def test_one_life():
     assert activate(nxt, tx, 11, holding=False) == nxt
     with pytest.raises(ValueError):
         activate(binding("other", "visit"), tx, 10, holding=False)
+
+
+def fixtures():
+    return dict(
+        bodies=[
+            dict(form=str(i), span=0.38, grips=[dict(error=0, palm=[x, 1.06, 0.24]) for x in (0.34, -0.34)])
+            for i in range(8)
+        ]
+    )
+
+
+def test_custody_moves_before_service():
+    from kinetiq.forms.controls import demo
+
+    frames = demo(fixtures())
+    notes = [r[0] for e in frames for r in e["frame"]["notes"]]
+    assert notes[:8] == ["reserve", "grip", "propose", "ground", "amended", "grip", "regrip", "resume"]
+    assert "use" in notes and notes.count("settle") == 1
+    assert min(e["frame"].get("margin", 1) for e in frames) >= 0
+    at = next(i for i, e in enumerate(frames) if e["terms"])
+    x = frames[at]["terms"]
+    assert (
+        frames[at]["frame"]["people"][x["incoming"]][0]
+        != frames[at + 1]["frame"]["people"][x["incoming"]][0]
+    )
+    assert len(frames[at + 1]["answers"]) == 3
+
+
+def test_blocked_and_refused(monkeypatch):
+    from kinetiq.forms.controls import control, exercise
+    from kinetiq.forms.session import evening, blank
+    from kinetiq.forms.river import River
+
+    rig = fixtures()
+    s = control(rig)
+    answer = River.replies
+    for failure in ("late", "wrong", "silent", "closure", "decline"):
+
+        def change(w):
+            votes = answer(w)
+            if votes:
+                if failure == "late":
+                    w.pending = dict(w.pending, by=w.t - 1)
+                if failure == "closure":
+                    w.closed = "east"
+                if failure == "wrong":
+                    votes["D"]["terms"] = "other"
+                if failure == "silent":
+                    return {}
+                if failure == "decline":
+                    votes["D"]["accept"] = False
+            return votes
+
+        monkeypatch.setattr(River, "replies", change)
+        f, _ = evening(s, rig, blank(), intervene=exercise)
+        assert any(e["terms"] for e in f)
+        assert not any(r[0] == "amended" for e in f for r in e["frame"]["notes"])
+    with pytest.raises(ValueError):
+        vacate([0, 0], [0, 0], 1, 1)
+
+
+def test_history_parity_and_placebo():
+    from kinetiq.forms.session import evening, blank
+    from kinetiq.social.session import evening as original
+    from kinetiq.forms.controls import control
+
+    rig = fixtures()
+    s = dict(control(rig), arm="A")
+    f, _ = evening(s, rig, blank())
+    g, _ = original(dict(s, arm="U10"), rig, blank())
+    assert [e["frame"]["people"] for e in f] == [e["frame"]["people"] for e in g]
+    assert f == evening(dict(s, color="#123456"), rig, blank())[0]
