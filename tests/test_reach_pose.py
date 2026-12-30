@@ -3,7 +3,7 @@
 import math
 import numpy as np
 import pytest
-from tools.reach_posture import joint, rest
+from kinetiq.reach_posture import joint, rest
 
 
 def test_bend_preserves_physical_lengths():
