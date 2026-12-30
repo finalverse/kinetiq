@@ -35,8 +35,9 @@ def work(f, rig):
     return dict(id="pier-unit", crew=l["owners"], site=l["side"], tick=f["n"], mesh=rig["lamp"]["mesh"])
 
 
-def run(path, spec, rig, books, model=None, hook=lambda x: None, cancel=lambda: False):
-    t = Trial.create(path, TRUST, ACTORS, envelope(spec, books))
+def run(path, spec, rig, books, model=None, hook=lambda x: None, cancel=lambda: False,
+        *, anchors=None, binary=None, executor=None):
+    t = Trial.create(path, anchors or TRUST, ACTORS, envelope(spec, books))
     sessions = {a: t.session(a) for a in ACTORS}
     start = time()
     buffer = []
@@ -105,8 +106,8 @@ def run(path, spec, rig, books, model=None, hook=lambda x: None, cancel=lambda: 
 
     try:
         keys = [fingerprint([t.world, spec["scope"], a])[:32] for a in ACTORS]
-        with Cell(BINARY, t.world, keys) as native:
-            _, lessons = evening(spec, rig, books, choose, save)
+        with Cell(binary or BINARY, t.world, keys) as native:
+            _, lessons = (executor or evening)(spec, rig, books, choose, save)
         proof = sign(
             t.signers["access"],
             dict(head=t.head, world=t.world, spec=fingerprint(t.spec), start=start, end=time()),

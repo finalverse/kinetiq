@@ -69,10 +69,10 @@ def decision(d):
     return "leave" if d["exit"] < d["finish"] + risk else "finish"
 
 
-def evening(spec, rig, books, choose=None, save=None, intervene=None):
+def evening(spec, rig, books, choose=None, save=None, intervene=None, *, station=None):
     arm = spec["arm"]
     day = spec["day"]
-    w = River(spec["layout"], rig, spec["shock"])
+    w = station if station is not None else River(spec["layout"], rig, spec["shock"])
     focal = ACTORS[int(fingerprint([spec["scope"], "visitor"])[:8], 16) % 8]
     prior = binding(str(spec["scope"]), focal)
     frames = []
@@ -105,6 +105,8 @@ def evening(spec, rig, books, choose=None, save=None, intervene=None):
                 )
             )
         )
+        if station is not None and early:
+            call = station.review_now()
         if call:
             w.reviewed = True
             obs = {a: w.observe(a) for a in w.light["crew"]}
@@ -149,6 +151,8 @@ def evening(spec, rig, books, choose=None, save=None, intervene=None):
         terms = None
         if call and all(p["key"] in ("finish", "relief") for p in picks.values()):
             terms = next((plans[a] for a in w.order() if a in picks and picks[a]["key"] == "relief"), None)
+        if station is not None and terms:
+            terms = station.intervention(terms)
         answers = w.replies()
         forecast = dict(n=n, picks=picks, terms=terms, answers=answers)
         if save:

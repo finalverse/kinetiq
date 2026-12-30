@@ -154,8 +154,8 @@ def measure(frames, spec, rig):
     ), dict(paid=paid, users=users, queue=queue, margins=margins, progress=moved)
 
 
-def inspect(path, spec, rig, books):
-    t = Trial(path, TRUST, readonly=True)
+def inspect(path, spec, rig, books, *, anchors=None, executor=None):
+    t = Trial(path, anchors or TRUST, readonly=True)
     try:
         require(
             t.spec["initial"] == envelope(spec, books) and t.actors == list(ACTORS), "Different history"
@@ -216,7 +216,7 @@ def inspect(path, spec, rig, books):
             )
             return r["source"], r["proposed"], r["ms"]
 
-        replay, lessons = evening(spec, rig, books, recorded)
+        replay, lessons = (executor or evening)(spec, rig, books, recorded)
         for n in (60, 120):
             active = sum(not p[3] for p in replay[n - 1]["frame"]["people"].values())
             replay[n - 1]["native"] = [n // 60, 8, active, 832, 0, 0]
