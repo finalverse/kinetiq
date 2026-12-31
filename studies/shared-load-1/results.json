@@ -1,0 +1,115 @@
+{
+  "trials": 480,
+  "seeds": [
+    401,
+    448
+  ],
+  "conditions": {
+    "strangers": {
+      "timely": 0.6562,
+      "installed": 0.75,
+      "refused": 19,
+      "spilled": 5,
+      "stops": 0.885,
+      "seconds": 100.2,
+      "effort_kns": 13.81,
+      "bystander_seconds": 131.1,
+      "late_seconds": 10.0,
+      "late_people": 18
+    },
+    "rehearsal": {
+      "timely": 0.4896,
+      "installed": 0.7188,
+      "refused": 27,
+      "spilled": 0,
+      "stops": 0.708,
+      "seconds": 110.5,
+      "effort_kns": 12.05,
+      "bystander_seconds": 162.9,
+      "late_seconds": 14.9,
+      "late_people": 31
+    },
+    "pause": {
+      "timely": 0.4479,
+      "installed": 0.6667,
+      "refused": 27,
+      "spilled": 5,
+      "stops": 0.521,
+      "seconds": 110.5,
+      "effort_kns": 12.31,
+      "bystander_seconds": 163.8,
+      "late_seconds": 11.2,
+      "late_people": 34
+    },
+    "familiar": {
+      "timely": 0.6979,
+      "installed": 0.8021,
+      "refused": 19,
+      "spilled": 0,
+      "stops": 0.875,
+      "seconds": 95.5,
+      "effort_kns": 13.13,
+      "bystander_seconds": 120.4,
+      "late_seconds": 10.0,
+      "late_people": 15
+    },
+    "home_method": {
+      "timely": 0.4583,
+      "installed": 0.7083,
+      "refused": 27,
+      "spilled": 1,
+      "stops": 0.844,
+      "seconds": 112.7,
+      "effort_kns": 12.26,
+      "bystander_seconds": 169.3,
+      "late_seconds": 15.5,
+      "late_people": 33
+    }
+  },
+  "primary": {
+    "name": "rehearsal minus equal pause, timely safe installation",
+    "estimate": [
+      0.0417,
+      -0.0208,
+      0.1042
+    ]
+  },
+  "secondary": {
+    "rehearsal minus strangers": [
+      -0.1667,
+      -0.2604,
+      -0.0729
+    ],
+    "familiar minus rehearsal": [
+      0.2083,
+      0.125,
+      0.2917
+    ],
+    "home_method minus rehearsal": [
+      -0.0312,
+      -0.0729,
+      0.0
+    ],
+    "pause minus strangers": [
+      -0.2083,
+      -0.3021,
+      -0.125
+    ]
+  },
+  "by_load": {
+    "open and light": {
+      "strangers": 0.7917,
+      "rehearsal": 0.625,
+      "pause": 0.5,
+      "familiar": 0.8958,
+      "home_method": 0.6042
+    },
+    "heavy": {
+      "strangers": 0.5208,
+      "rehearsal": 0.3542,
+      "pause": 0.3958,
+      "familiar": 0.5,
+      "home_method": 0.3125
+    }
+  }
+}

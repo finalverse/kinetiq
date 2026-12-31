@@ -15,6 +15,14 @@ toolkit, built on Google’s open GNM research.
 
 ![Original GNM research visualization of parametric heads and bodies](gnm/shape/assets/readme/kinetiq_shape_teaser.gif)
 
+## The First Shared Load
+
+Two people who have never worked together carry one litter. A short rehearsal kept every
+open load level and still cost more time than it saved. Palms stay within 2.6 mm of the
+pole on the skinned mesh.
+[Results](docs/engineering/KINETIQ_PHASE_13_REPORT.md) ·
+[Protocol](studies/shared-load-1/protocol.md)
+
 ## The Promise at the Crossing
 
 **World Studio · 0.9.0.dev0** lets a guest rehearse the same promise as a carrier,

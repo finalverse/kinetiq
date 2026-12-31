@@ -1,0 +1,17 @@
+{
+ "bodies": 12,
+ "trials": 96,
+ "frames": 12826,
+ "samples": 7407851,
+ "palm_mm": {
+  "p50": 0.806,
+  "p95": 2.613,
+  "max": 4.786
+ },
+ "slide_along_pole_mm": 0.0,
+ "roll_about_pole_mm_per_frame": 0.793,
+ "arm_too_short": 0,
+ "wrist_bend_deg": 61.0,
+ "seconds_between_frames": 0.5,
+ "surface": "linear blend skinning of the private runtime meshes, evaluated on the CPU"
+}
