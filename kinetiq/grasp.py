@@ -83,7 +83,7 @@ class Body:
         for i in skin["joints"]:
             for c in data["nodes"][i].get("children", []):
                 parents[data["nodes"][c]["name"]] = data["nodes"][i]["name"]
-        return cls(
+        body = cls(
             values(mesh["attributes"]["POSITION"]),
             values(mesh["indices"]).reshape(-1, 3),
             np.hstack([values(mesh["attributes"][f"JOINTS_{i}"]) for i in sets]),
@@ -92,6 +92,22 @@ class Body:
             {k: v for k, v in parents.items() if v in names},
             dict(zip(names, at[:, :3, 3])),
         )
+        body.check()
+        return body
+
+    def check(self):
+        """Metres, y up, left on the left and the skin the right way out, or no measurement at all."""
+        for side in SIDES:
+            if f"{side}_arm" not in self.rest:
+                raise ValueError(f"No {side} arm")
+            arm = np.linalg.norm(self.rest[f"{side}_hand"] - self.rest[f"{side}_arm"])
+            if not 0.35 < arm < 0.85:
+                raise ValueError(f"An arm of {arm:.3g} is not in metres")
+        if self.rest["left_arm"][0] <= self.rest["right_arm"][0]:
+            raise ValueError("The body is mirrored")
+        p, q, r = self.vertices[self.faces].transpose(1, 0, 2)
+        if np.einsum("ij,ij->", p, np.cross(q, r)) <= 0:
+            raise ValueError("The skin is inside out")
 
     def reshaped(self, stretch, girth=1.0):
         """Another adult from the same topology. Bones change length, not only size.

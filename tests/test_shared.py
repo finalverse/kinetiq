@@ -53,7 +53,7 @@ def mitten():
                 for j in range(m - 1):
                     q = start + i * m + j
                     quad = [(q, q + 1, q + m), (q + 1, q + m + 1, q + m)]
-                    f += quad if face * (np.cross(b - a, wide) @ up) > 0 else [t[::-1] for t in quad]
+                    f += quad if face * (np.cross(b - a, wide) @ up) < 0 else [t[::-1] for t in quad]
     return Body(v, f, np.array(w)[:, None], np.ones((len(v), 1)), names, parents, rest)
 
 
@@ -163,3 +163,17 @@ def test_summary_keeps_both_loads_of_a_seed_together():
         trial(DEVELOPMENT[0], 0, "encouraged")
     with pytest.raises(ValueError):
         task(True, 0)
+
+
+def test_a_body_in_millimetres_or_in_a_mirror_is_not_measured():
+    good = mitten()
+    good.check()
+
+    def altered(scale, faces):
+        k = np.asarray(scale, float)
+        joints = np.argmax(good.weights, axis=1)[:, None]
+        return Body(good.vertices * k, faces, joints, np.ones((len(joints), 1)), good.names, good.parents, {n: v * k for n, v in good.rest.items()})
+
+    for scale, faces, said in ((1000, good.faces, "metres"), (0.01, good.faces, "metres"), ((-1, 1, 1), good.faces[:, ::-1], "mirrored"), (1, good.faces[:, ::-1], "inside out")):
+        with pytest.raises(ValueError, match=said):
+            altered(scale, faces).check()

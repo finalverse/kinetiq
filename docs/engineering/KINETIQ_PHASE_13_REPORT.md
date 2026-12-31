@@ -50,6 +50,8 @@ Six private synthetic meshes and six more adults with other bone lengths and gir
 
 `kinetiq/visit.py` lets a body move between two authorities that share no record. The arriving claim can be read and changes no limit. Each dock measures for itself, and a carrier is cleared only after a load was seated there. Moving the person exactly once belongs to the hosts.
 
+An agreement to lift names two measured bodies and one load. Each carrier answers alone. A displaced grip, another hand, another partner or another load voids it, and both are asked again under the new limits. This agreement was added after the study and was not part of its trials.
+
 ## Limits
 
 This is a rehearsal of invented bodies with authored strength. It is not a study of ergonomics and says nothing about real workers. Constants were fixed on 24 development seeds. Finger contact, GPU readback and visual approval remain open.
