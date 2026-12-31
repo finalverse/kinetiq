@@ -1,5 +1,12 @@
 # Change history
 
+## Finalverse KINETIQ 13 · The First Shared Load
+
+- Fit skinned palms to a pole and measure the contact on the mesh. 2.6 mm at the 95th percentile.
+- Add twelve measured carriers and a 480-trial study of rehearsal against an equal pause.
+- Let a body visit another authority with a claim that opens nothing.
+- Pillow has no release that fixes GHSA-rr9w-vmjp-9cg9. A test keeps `ImageMath` out.
+
 ## Finalverse KINETIQ 0.7.0.dev0 · The Second Crossing
 
 - Give the local model and its deterministic twin the same deadline and work forecasts.
