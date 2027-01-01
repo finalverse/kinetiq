@@ -246,17 +246,42 @@ class Hand:
         best = least_squares(gap, [0.005, 0.035, 0, 0, 0.5, 0.5, 0.5, 0.5], bounds=(low + [0.0] * 4, high + [1.4] * 4), loss="soft_l1", f_scale=0.003)
         self.centre, self.line = place(best.x)
         curl = closed(best.x)
+        # KINETIQ 14: each finger wraps the pole with all three hinges at once. The
+        # pads of every finger bone are asked to touch, penetration costs four times
+        # a gap, and the sides of the finger may not enter the pole either. KINETIQ 13
+        # closed one hinge at a time, which left the far pads 9 to 14 mm off a 40 mm pole.
         for f in FINGERS:
-            for k in (2, 3):
-                mine = self.owned(f, (2,) if k == 2 else (3, 4))
-                pad = self.body.normals[mine] @ self.axes[:, 1] > 0.5
+            mine = self.owned(f, (1, 2, 3, 4))
+            pad = self.body.normals[mine] @ self.axes[:, 1] > 0.5
+            far = self.owned(f, (3, 4))
+            tip = np.isin(mine, far) & pad
 
-                def miss(x, f=f, k=k, mine=mine, pad=pad):
-                    bent = dict(curl, **{f: [x[0] if j == k - 1 else a for j, a in enumerate(curl[f])]})
-                    d = self.off(bent, mine)
-                    return np.where(d < 0, 2 * d, np.where(pad, 0.3 * d, 0))
+            def wrap(x, f=f, mine=mine, pad=pad, tip=tip):
+                d = self.off(dict(curl, **{f: [x[0], x[1], x[2]]}), mine)
+                return np.where(d < 0, 4 * d, np.where(tip, 1.0 * d, np.where(pad, 0.6 * d, 0)))
 
-                curl[f][k - 1] = float(least_squares(miss, [0.9], bounds=([0], [1.8])).x[0])
+            start = [max(curl[f][0], 0.3), 1.0, 0.8]
+            curl[f] = [float(v) for v in least_squares(wrap, start, bounds=([0.0, 0.0, 0.0], [1.7, 1.9, 1.4]), loss="soft_l1", f_scale=0.002).x]
+        # Then the pole and all twelve hinges settle together: the bearing strip and
+        # the pads of every finger bone share one pole. A rigid palm cannot put the
+        # first finger bones on a 40 mm pole while the strip alone places it; moving
+        # the pole a few millimetres toward the fingers puts both within 5 mm.
+        pad_all = np.concatenate([self.owned(f, (2, 3, 4)) for f in FINGERS])
+        pad_all = pad_all[self.body.normals[pad_all] @ self.axes[:, 1] > 0.5]
+        shared = np.union1d(self.strip, pad_all)
+        counts = np.isin(shared, self.strip) | np.isin(shared, pad_all)
+
+        def settle(x):
+            c, a = place(x[:4])
+            bent = dict(curl, **{f: [x[4 + 3 * i], x[5 + 3 * i], x[6 + 3 * i]] for i, f in enumerate(FINGERS)})
+            d = distance(self.curled(bent, shared), c, a, self.radius)
+            return np.where(d < 0, 2 * d, np.where(counts, d, 0))
+
+        x0 = np.clip(list(best.x[:4]) + [v for f in FINGERS for v in curl[f]], low + [0.0] * 12, high + [1.7, 1.9, 1.5] * 4)
+        joint = least_squares(settle, x0, bounds=(low + [0.0] * 12, high + [1.7, 1.9, 1.5] * 4))
+        self.centre, self.line = place(joint.x[:4])
+        for i, f in enumerate(FINGERS):
+            curl[f] = [float(v) for v in joint.x[4 + 3 * i: 7 + 3 * i]]
         mine = self.owned("thumb", (2, 3, 4))
 
         def over(x):
