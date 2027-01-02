@@ -282,3 +282,36 @@ def test_previous_label_did_not_bind_another_operator():
         "two_operators",
     )
     assert len(row["bodies"]) == 2 and len(bench.operators) == 1
+
+
+def test_high_arc_keeps_the_elbow_to_the_working_side():
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from kinetiq.relay.contact import swivel
+
+    hand = SimpleNamespace(
+        centre=np.array([0.08, 0, 0]), wrist=np.zeros(3), axes=np.eye(3)
+    )
+    arm = SimpleNamespace(
+        hand=hand,
+        along=np.array([0.0, 0.0, 1.0]),
+        side="right",
+        upper=np.array([0.27, 0, 0]),
+        lower=np.array([0.24, 0, 0]),
+    )
+    sh = np.array([-0.04, 1.38, 0.81])
+    pose = swivel(arm, sh, np.array([0, 1.30, 0.52]), arm.along, 0.0)
+    assert pose["elbow"][0] > sh[0]
+    assert pose["elbow"][1] < sh[1] + 0.15
+    assert pose["wrist_bend"] < 90
+
+
+def test_reject_unsupported_or_invalid_stance_before_ik():
+    from kinetiq.relay.contact import Interface, measure
+
+    with pytest.raises(ValueError):
+        measure(None, Interface(), [0, 0, 0.71])
+    with pytest.raises(ValueError):
+        Interface(kind="brake")

@@ -209,10 +209,11 @@ def swivel(arm, shoulder, target, axis, roll):
 
     h = arm.hand
     radial = target - shoulder
+    side = 1 if getattr(arm, "side", "right") == "right" else -1
     # Bias the palm downward near the top of a vertical crank. A radial
     # reference alone can flip by half a turn as the pin passes the shoulder.
     if abs(axis[2]) > 0.99:
-        radial = radial - np.array([0.0, 0.120, 0.0])
+        radial = radial - np.array([side * 0.150, 0.080, 0.0])
     if np.linalg.norm(np.cross(axis, radial)) < 1e-7:
         raise ValueError("singular roll reference")
     rot = turn(axis, roll) @ frame(axis, radial) @ frame(arm.along, h.axes[:, 0]).T
@@ -225,6 +226,11 @@ def swivel(arm, shoulder, target, axis, roll):
     x = (a * a - b * b + length * length) / (2 * length)
     direction = rot @ h.axes[:, 0]
     pole = e * (e @ direction) - direction
+    # A pure wrist optimum can put the elbow above the face at top dead
+    # centre. Keep an outward, slightly lowered guide in the elbow plane.
+    if abs(axis[2]) > 0.99:
+        guide = np.array([side, -0.25, 0.25])
+        pole += 1.4 * (guide - e * (e @ guide))
     if np.linalg.norm(pole) < 1e-7:
         raise ValueError("singular elbow plane")
     elbow = shoulder + e * x + unit(pole) * math.sqrt(max(0.0, a * a - x * x))
