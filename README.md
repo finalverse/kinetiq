@@ -9,6 +9,7 @@ Hand the same mesh to a Python pipeline, an artist or an interactive viewer.
 KINETIQ is Finalverse's independent human modeling and digital embodiment
 toolkit, built on Google’s open GNM research.
 
+[The Second Hand · cooperative motion](docs/second-hand.md) ·
 [Installation](docs/INSTALLATION.md) · [SDK reference](docs/SDK.md) ·
 [Examples](examples) · [Build the interactive site](docs/DEVELOPMENT.md#website) ·
 [Migration](docs/MIGRATION.md) · [Verification](docs/engineering/KINETIQ_PHASE_05_REPORT.md)

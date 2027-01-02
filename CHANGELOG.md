@@ -1,5 +1,18 @@
 # Change history
 
+## KINETIQ 15 · The Second Hand · unreleased
+
+- Rehearse a supported two-stage relay with separate actors, a restartable event stream and an independent reader.
+- Fit a continuous elbow path to a station and measure signed skin offsets on CPU or through a Metal callback.
+- Adapt a bounded lesson to a new stance. Keep local inference optional and record every fallback.
+- Run the locked audit separately from package verification. A flagged advisory still fails CI.
+
+## KINETIQ 14 · The Hand on the Wheel
+
+- Measure crank, lever and rope stations and record work, contact and commitment outcomes.
+- The original two-operator label changed labor accounting while both calls received one operator. See the [interpretation note](docs/second-hand.md).
+- These milestone numbers follow the research series. The SDK package stays on its existing development version.
+
 ## Finalverse KINETIQ 13 · The First Shared Load
 
 - Fit skinned palms to a pole and measure the contact on the mesh. 2.6 mm at the 95th percentile.
