@@ -87,6 +87,10 @@ def check(distribution=Path("dist")):
                          "kinetiq/wardrobe.py", "kinetiq/before.html", "kinetiq/before.js",
                          "kinetiq/promise.html", "kinetiq/promise.js", "kinetiq/ward09.js",
                          "kinetiq/forms/river.py", "kinetiq/forms/audit.py", "kinetiq/forms/study.py",
+                         "kinetiq/relay/__init__.py", "kinetiq/relay/__main__.py",
+                         "kinetiq/relay/bench.py", "kinetiq/relay/service.py",
+                         "kinetiq/relay/contact.py", "kinetiq/relay/technique.py",
+                         "kinetiq/relay/verify.py",
                          "kinetiq/social/engine.py", "kinetiq/social/audit.py", "kinetiq/social/study.py",
                          "gnm/shape/gnm_numpy.py", "gnm/prediction/predictors/gmr.py"):
                 if path not in names:

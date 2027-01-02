@@ -95,6 +95,11 @@ jobs:
     steps:
       - name: Verify Python matrix succeeded
         run: |
-          if [[ "${{ needs.test-matrix.result }}" != "success" ]]; then
+          result="${{ needs.test-matrix.result }}"
+          echo "Python matrix on ${{ inputs.os }} finished with $result." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$result" == "cancelled" ]]; then
+            echo "::error::Incomplete matrix. Check runner acquisition annotations before diagnosing test failures."
+          fi
+          if [[ "$result" != "success" ]]; then
             exit 1
           fi
